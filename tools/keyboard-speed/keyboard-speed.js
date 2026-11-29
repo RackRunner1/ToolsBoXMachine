@@ -174,7 +174,7 @@ inputEl.addEventListener("keydown", (e) => {
 cardEl.addEventListener("click", () => inputEl.focus());
 
 restartBtn.addEventListener("click", reset);
-resultsClose.addEventListener("click", () => resultsModal.classList.remove("show"));
+resultsClose.addEventListener("click", reset);
 resultsRestart.addEventListener("click", reset);
 
 window.addEventListener("resize", () => {
