@@ -116,6 +116,35 @@
         font-size: 0.9rem;
       }
 
+      .typing-live-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      .live-card {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .live-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        font-family: var(--font-mono);
+      }
+
+      .live-label {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        margin-top: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
       .results-modal {
         display: none;
         position: fixed;
@@ -258,6 +287,21 @@
     </div>
 
     <div class="typing-layout">
+      <div class="typing-live-cards">
+        <div class="live-card">
+          <div class="live-value" id="live-wpm">0</div>
+          <div class="live-label">WPM</div>
+        </div>
+        <div class="live-card">
+          <div class="live-value" id="live-acc">100%</div>
+          <div class="live-label">Accuracy</div>
+        </div>
+        <div class="live-card">
+          <div class="live-value" id="live-time">0.0s</div>
+          <div class="live-label">Time</div>
+        </div>
+      </div>
+
       <div class="typing-card" id="typing-card">
         <div class="typing-text" id="typing-text"></div>
         <div class="typing-caret" id="typing-caret"></div>
@@ -274,11 +318,6 @@
 
       <div class="typing-meta">
         <button class="btn btn-primary" id="restart-btn">Restart</button>
-        <div class="typing-stats-live">
-          <span>WPM <strong id="live-wpm">0</strong></span>
-          <span>Accuracy <strong id="live-acc">100%</strong></span>
-          <span>Time <strong id="live-time">0.0s</strong></span>
-        </div>
       </div>
 
     </div>
