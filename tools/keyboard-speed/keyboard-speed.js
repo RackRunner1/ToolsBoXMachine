@@ -177,6 +177,18 @@ restartBtn.addEventListener("click", reset);
 resultsClose.addEventListener("click", reset);
 resultsRestart.addEventListener("click", reset);
 
+// Close (and reset) when clicking on the backdrop
+resultsModal.addEventListener("click", (e) => {
+  if (e.target === resultsModal) reset();
+});
+
+// Close (and reset) with Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && resultsModal.classList.contains("show")) {
+    reset();
+  }
+});
+
 window.addEventListener("resize", () => {
   // recompute caret position after layout changes
   requestAnimationFrame(updateCaret);
