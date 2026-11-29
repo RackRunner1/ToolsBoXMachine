@@ -47,7 +47,7 @@ function renderText() {
   textEl.innerHTML = "";
   spans = chars.map((ch, i) => {
     const span = document.createElement("span");
-    span.textContent = ch === " " ? "\u00A0" : ch;
+    span.textContent = ch === " " ? " " : ch;
     if (i < pos) {
       if (status[i] === 1) span.classList.add("done");
       else span.classList.add("wrong");
