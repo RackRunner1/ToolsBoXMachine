@@ -35,8 +35,12 @@ let totalKeystrokes = 0;
 let timerId = null;
 
 function generateText() {
-  const text = TEXTS[Math.floor(Math.random() * TEXTS.length)];
-  return text;
+  // Avoid reusing the exact same text twice in a row
+  let idx = Math.floor(Math.random() * TEXTS.length);
+  if (TEXTS.length > 1 && TEXTS[idx] === target) {
+    idx = (idx + 1 + Math.floor(Math.random() * (TEXTS.length - 1))) % TEXTS.length;
+  }
+  return TEXTS[idx];
 }
 
 function renderText() {
