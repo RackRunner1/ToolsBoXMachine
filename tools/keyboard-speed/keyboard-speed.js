@@ -115,6 +115,25 @@ function reset() {
   setTimeout(() => inputEl.focus(), 50);
 }
 
+function restartCurrentText() {
+  pos = 0;
+  status = new Array(chars.length).fill(0);
+  started = false;
+  finished = false;
+  startTime = 0;
+  restartBtn.disabled = true;
+  correctKeystrokes = 0;
+  totalKeystrokes = 0;
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  renderText();
+  updateLiveStats();
+  resultsModal.classList.remove("show");
+  setTimeout(() => inputEl.focus(), 50);
+}
+
 function finish() {
   if (finished) return;
   finished = true;
@@ -182,7 +201,7 @@ cardEl.addEventListener("click", () => inputEl.focus());
 
 restartBtn.addEventListener("click", () => {
   if (restartBtn.disabled) return;
-  reset();
+  restartCurrentText();
 });
 changeTextBtn.addEventListener("click", reset);
 resultsClose.addEventListener("click", reset);
