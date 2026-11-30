@@ -244,6 +244,13 @@
         border-radius: 0.5rem;
       }
 
+      #restart-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        filter: grayscale(0.6);
+        pointer-events: none;
+      }
+
       @media (max-width: 600px) {
         .typing-text {
           font-size: 1.2rem;
@@ -321,7 +328,7 @@
       </div>
 
       <div class="typing-meta">
-        <button class="btn btn-primary" id="restart-btn">Restart</button>
+        <button class="btn btn-primary" id="restart-btn" disabled>Restart</button>
       </div>
 
     </div>

@@ -100,6 +100,7 @@ function reset() {
   started = false;
   finished = false;
   startTime = 0;
+  restartBtn.disabled = true;
   correctKeystrokes = 0;
   totalKeystrokes = 0;
   if (timerId) {
@@ -138,6 +139,7 @@ function startTimer() {
   started = true;
   startTime = performance.now();
   timerId = setInterval(updateLiveStats, 200);
+  restartBtn.disabled = false;
 }
 
 inputEl.addEventListener("input", (e) => {
@@ -177,7 +179,10 @@ inputEl.addEventListener("keydown", (e) => {
 
 cardEl.addEventListener("click", () => inputEl.focus());
 
-restartBtn.addEventListener("click", reset);
+restartBtn.addEventListener("click", () => {
+  if (restartBtn.disabled) return;
+  reset();
+});
 resultsClose.addEventListener("click", reset);
 resultsRestart.addEventListener("click", reset);
 
