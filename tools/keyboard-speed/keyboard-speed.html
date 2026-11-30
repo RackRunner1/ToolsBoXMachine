@@ -251,6 +251,12 @@
         pointer-events: none;
       }
 
+      #change-text-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
       @media (max-width: 600px) {
         .typing-text {
           font-size: 1.2rem;
@@ -329,7 +335,13 @@
 
       <div class="typing-meta">
         <button class="btn btn-primary" id="restart-btn" disabled>Restart</button>
-        <button class="btn btn-secondary" id="change-text-btn">Change the Text</button>
+        <button class="btn btn-secondary" id="change-text-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          Change the Text
+        </button>
       </div>
 
     </div>
