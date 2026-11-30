@@ -9,6 +9,7 @@ const caretEl = document.getElementById("typing-caret");
 const cardEl = document.getElementById("typing-card");
 const inputEl = document.getElementById("typing-input");
 const restartBtn = document.getElementById("restart-btn");
+const changeTextBtn = document.getElementById("change-text-btn");
 const resultsModal = document.getElementById("results-modal");
 const resultsClose = document.getElementById("results-close");
 const resultsRestart = document.getElementById("results-restart");
@@ -183,6 +184,7 @@ restartBtn.addEventListener("click", () => {
   if (restartBtn.disabled) return;
   reset();
 });
+changeTextBtn.addEventListener("click", reset);
 resultsClose.addEventListener("click", reset);
 resultsRestart.addEventListener("click", reset);
 
