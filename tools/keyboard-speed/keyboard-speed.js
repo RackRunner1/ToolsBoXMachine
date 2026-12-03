@@ -59,6 +59,7 @@ let correctKeystrokes = 0;
 let totalKeystrokes = 0;
 let timerId = null;
 let currentLang = LANGUAGES[0];
+let composing = false;
 
 function generateText() {
   const texts = currentLang.texts;
@@ -193,6 +194,7 @@ function reset() {
   restartBtn.disabled = true;
   correctKeystrokes = 0;
   totalKeystrokes = 0;
+  composing = false;
   if (timerId) {
     clearInterval(timerId);
     timerId = null;
@@ -213,6 +215,7 @@ function restartCurrentText() {
   restartBtn.disabled = true;
   correctKeystrokes = 0;
   totalKeystrokes = 0;
+  composing = false;
   if (timerId) {
     clearInterval(timerId);
     timerId = null;
@@ -251,9 +254,7 @@ function startTimer() {
   restartBtn.disabled = false;
 }
 
-inputEl.addEventListener("input", (e) => {
-  const val = inputEl.value;
-  inputEl.value = "";
+function handleTypedValue(val) {
   if (finished) return;
   if (val.length === 0) return;
   if (!started) startTimer();
@@ -271,9 +272,30 @@ inputEl.addEventListener("input", (e) => {
   renderText();
   updateLiveStats();
   if (pos >= chars.length) finish();
+}
+
+inputEl.addEventListener("compositionstart", () => {
+  composing = true;
+});
+
+// Dead keys (^, ´, ¨, ~...) and IMEs emit intermediate characters while
+// composing. Only count the final committed character, never the accent alone.
+inputEl.addEventListener("compositionend", () => {
+  composing = false;
+  const val = inputEl.value;
+  inputEl.value = "";
+  handleTypedValue(val);
+});
+
+inputEl.addEventListener("input", (e) => {
+  if (composing || e.isComposing) return;
+  const val = inputEl.value;
+  inputEl.value = "";
+  handleTypedValue(val);
 });
 
 inputEl.addEventListener("keydown", (e) => {
+  if (composing || e.isComposing) return;
   if (e.key === "Backspace") {
     e.preventDefault();
     if (finished) return;
