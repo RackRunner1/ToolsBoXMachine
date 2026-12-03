@@ -263,12 +263,136 @@
         gap: 0.5rem;
       }
 
+      .lang-select {
+        position: relative;
+        margin-left: auto;
+      }
+
+      .lang-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 0.85rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 0.75rem;
+        color: var(--text-color);
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .lang-trigger:hover {
+        background: var(--card-hover-bg);
+        border-color: #334155;
+      }
+
+      .lang-trigger[aria-expanded="true"] {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      }
+
+      .lang-flag {
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .lang-code {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+      }
+
+      .lang-chevron {
+        color: #94a3b8;
+        transition: transform 0.2s ease;
+      }
+
+      .lang-trigger[aria-expanded="true"] .lang-chevron {
+        transform: rotate(180deg);
+      }
+
+      .lang-menu {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 0.5rem);
+        z-index: 30;
+        min-width: 230px;
+        padding: 0.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid var(--card-border);
+        border-radius: 0.9rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transform: translateY(6px);
+        pointer-events: none;
+        transition:
+          opacity 0.16s ease,
+          transform 0.16s ease;
+      }
+
+      .lang-menu.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .lang-option {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.55rem 0.65rem;
+        background: transparent;
+        border: none;
+        border-radius: 0.6rem;
+        color: #cbd5e1;
+        font: inherit;
+        font-size: 0.95rem;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .lang-option:hover,
+      .lang-option:focus-visible {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--text-color);
+        outline: none;
+      }
+
+      .lang-option[aria-selected="true"] {
+        background: rgba(59, 130, 246, 0.2);
+        color: var(--text-color);
+      }
+
+      .lang-option .lang-check {
+        margin-left: auto;
+        color: var(--primary-color);
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .lang-option[aria-selected="true"] .lang-check {
+        opacity: 1;
+      }
+
       @media (max-width: 600px) {
         .typing-text {
           font-size: 1.2rem;
         }
         .typing-card {
           padding: 1.25rem;
+        }
+        .lang-select {
+          margin-left: 0;
         }
       }
     </style>
@@ -348,6 +472,24 @@
           </svg>
           Generate New Text
         </button>
+
+        <div class="lang-select" id="lang-select">
+          <button
+            type="button"
+            class="lang-trigger"
+            id="lang-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Select text language"
+          >
+            <span class="lang-flag" id="lang-flag">🇬🇧</span>
+            <span class="lang-code" id="lang-code">EN</span>
+            <svg class="lang-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Text languages"></div>
+        </div>
       </div>
 
     </div>

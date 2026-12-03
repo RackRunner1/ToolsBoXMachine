@@ -4,6 +4,8 @@ const TEXTS = [
   "Reading a good book can transport you to another world. The characters become friends, and their journeys feel like your own. When the last page is turned, you carry a piece of that story with you for a long time.",
 ];
 
+const LANGUAGES = [{ code: "EN", name: "English", flag: "🇬🇧", texts: TEXTS }];
+
 const textEl = document.getElementById("typing-text");
 const caretEl = document.getElementById("typing-caret");
 const cardEl = document.getElementById("typing-card");
@@ -13,6 +15,12 @@ const changeTextBtn = document.getElementById("change-text-btn");
 const resultsModal = document.getElementById("results-modal");
 const resultsClose = document.getElementById("results-close");
 const resultsRestart = document.getElementById("results-restart");
+
+const langSelect = document.getElementById("lang-select");
+const langTrigger = document.getElementById("lang-trigger");
+const langFlag = document.getElementById("lang-flag");
+const langCode = document.getElementById("lang-code");
+const langMenu = document.getElementById("lang-menu");
 
 const liveWpm = document.getElementById("live-wpm");
 const liveAcc = document.getElementById("live-acc");
@@ -34,15 +42,80 @@ let startTime = 0;
 let correctKeystrokes = 0;
 let totalKeystrokes = 0;
 let timerId = null;
+let currentLang = LANGUAGES[0];
 
 function generateText() {
+  const texts = currentLang.texts;
   // Avoid reusing the exact same text twice in a row
-  let idx = Math.floor(Math.random() * TEXTS.length);
-  if (TEXTS.length > 1 && TEXTS[idx] === target) {
-    idx = (idx + 1 + Math.floor(Math.random() * (TEXTS.length - 1))) % TEXTS.length;
+  let idx = Math.floor(Math.random() * texts.length);
+  if (texts.length > 1 && texts[idx] === target) {
+    idx = (idx + 1 + Math.floor(Math.random() * (texts.length - 1))) % texts.length;
   }
-  return TEXTS[idx];
+  return texts[idx];
 }
+
+function updateLangTrigger() {
+  langFlag.textContent = currentLang.flag;
+  langCode.textContent = currentLang.code;
+}
+
+function openLangMenu() {
+  renderLangMenu();
+  langMenu.classList.add("show");
+  langTrigger.setAttribute("aria-expanded", "true");
+}
+
+function closeLangMenu() {
+  langMenu.classList.remove("show");
+  langTrigger.setAttribute("aria-expanded", "false");
+}
+
+function selectLanguage(lang) {
+  const changed = lang.code !== currentLang.code;
+  currentLang = lang;
+  updateLangTrigger();
+  closeLangMenu();
+  if (changed) reset();
+  else inputEl.focus();
+}
+
+function renderLangMenu() {
+  langMenu.innerHTML = "";
+  LANGUAGES.forEach((lang) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "lang-option";
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", String(lang.code === currentLang.code));
+
+    const flag = document.createElement("span");
+    flag.className = "lang-flag";
+    flag.textContent = lang.flag;
+
+    const name = document.createElement("span");
+    name.textContent = lang.name;
+
+    const check = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    check.setAttribute("class", "lang-check");
+    check.setAttribute("width", "14");
+    check.setAttribute("height", "14");
+    check.setAttribute("viewBox", "0 0 24 24");
+    check.setAttribute("fill", "none");
+    check.setAttribute("stroke", "currentColor");
+    check.setAttribute("stroke-width", "3");
+    check.setAttribute("stroke-linecap", "round");
+    check.setAttribute("stroke-linejoin", "round");
+    check.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m5 12 5 5 9-9");
+    check.appendChild(path);
+
+    option.append(flag, name, check);
+    option.addEventListener("click", () => selectLanguage(lang));
+    langMenu.appendChild(option);
+  });
+}
+
 
 function renderText() {
   textEl.innerHTML = "";
@@ -207,6 +280,37 @@ changeTextBtn.addEventListener("click", reset);
 resultsClose.addEventListener("click", reset);
 resultsRestart.addEventListener("click", reset);
 
+langTrigger.addEventListener("click", () => {
+  if (langMenu.classList.contains("show")) closeLangMenu();
+  else openLangMenu();
+});
+
+// Close the language dropdown when clicking anywhere outside it
+document.addEventListener("click", (e) => {
+  if (!langSelect.contains(e.target)) closeLangMenu();
+});
+
+// Keyboard support for the language dropdown
+document.addEventListener("keydown", (e) => {
+  if (!langMenu.classList.contains("show")) return;
+  if (e.key === "Escape") {
+    closeLangMenu();
+    langTrigger.focus();
+    return;
+  }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const options = Array.from(langMenu.querySelectorAll(".lang-option"));
+    if (options.length === 0) return;
+    const idx = options.indexOf(document.activeElement);
+    const next =
+      e.key === "ArrowDown"
+        ? options[(idx + 1) % options.length]
+        : options[(idx - 1 + options.length) % options.length];
+    next.focus();
+  }
+});
+
 // Close (and reset) when clicking on the backdrop
 resultsModal.addEventListener("click", (e) => {
   if (e.target === resultsModal) reset();
@@ -224,4 +328,6 @@ window.addEventListener("resize", () => {
   requestAnimationFrame(updateCaret);
 });
 
+updateLangTrigger();
+renderLangMenu();
 reset();
