@@ -1,10 +1,26 @@
-const TEXTS = [
+const EN_TEXTS = [
   "The quick brown fox jumps over the lazy dog near the riverbank while the sun sets behind the distant hills. Birds return to their nests and the wind carries the scent of pine through the quiet forest. It is a calm evening, perfect for a slow walk home.",
   "Technology has changed the way we communicate, work, and learn. Every day, new tools appear that make tasks easier and faster. Yet the most important skills remain simple: focus, patience, and the willingness to keep improving one step at a time.",
   "Reading a good book can transport you to another world. The characters become friends, and their journeys feel like your own. When the last page is turned, you carry a piece of that story with you for a long time.",
 ];
 
-const LANGUAGES = [{ code: "EN", name: "English", flag: "🇬🇧", texts: TEXTS }];
+const FR_TEXTS = [
+  "Le renard brun rapide saute par-dessus le chien paresseux près de la rivière pendant que le soleil se couche derrière les collines. Les oiseaux regagnent leurs nids et le vent porte l'odeur des pins dans la forêt tranquille. C'est une soirée calme, parfaite pour une promenade.",
+  "La technologie a changé notre façon de communiquer, de travailler et d'apprendre. Chaque jour, de nouveaux outils apparaissent et rendent les tâches plus simples et plus rapides. Pourtant, les compétences essentielles restent les mêmes : la concentration, la patience et l'envie de progresser pas à pas.",
+  "Lire un bon livre peut vous transporter dans un autre monde. Les personnages deviennent des amis et leurs aventures semblent être les vôtres. Lorsque la dernière page est tournée, vous emportez un morceau de cette histoire avec vous pendant longtemps.",
+];
+
+const ES_TEXTS = [
+  "El rápido zorro marrón salta sobre el perro perezoso junto al río mientras el sol se pone detrás de las colinas lejanas. Los pájaros vuelven a sus nidos y el viento lleva el aroma de los pinos por el bosque tranquilo. Es una tarde serena, perfecta para dar un paseo.",
+  "La tecnología ha cambiado la forma en que nos comunicamos, trabajamos y aprendemos. Cada día aparecen nuevas herramientas que hacen las tareas más fáciles y rápidas. Sin embargo, las habilidades más importantes siguen siendo sencillas: la concentración, la paciencia y las ganas de mejorar paso a paso.",
+  "Leer un buen libro puede transportarte a otro mundo. Los personajes se convierten en amigos y sus aventuras se sienten como propias. Cuando se pasa la última página, te llevas un pedazo de esa historia contigo durante mucho tiempo.",
+];
+
+const LANGUAGES = [
+  { code: "EN", name: "English", flag: "🇬🇧", texts: EN_TEXTS },
+  { code: "FR", name: "Français", flag: "🇫🇷", texts: FR_TEXTS },
+  { code: "ES", name: "Español", flag: "🇪🇸", texts: ES_TEXTS },
+];
 
 const textEl = document.getElementById("typing-text");
 const caretEl = document.getElementById("typing-caret");
