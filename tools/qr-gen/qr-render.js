@@ -1,4 +1,4 @@
-// Géométrie des points, marqueurs, placement et logo reprise de qr-code-styling
+// Dot geometry, finder patterns, placement and logo adapted from qr-code-styling
 // (MIT, © Denys Kozak, https://github.com/kozakdenys/qr-code-styling), version 1.9.2.
 
 const IMAGE_SIZE = 0.4;
