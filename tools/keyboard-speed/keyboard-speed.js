@@ -37,6 +37,8 @@ const langTrigger = document.getElementById("lang-trigger");
 const langFlag = document.getElementById("lang-flag");
 const langCode = document.getElementById("lang-code");
 const langMenu = document.getElementById("lang-menu");
+const langSearch = document.getElementById("lang-search");
+const langOptions = document.getElementById("lang-options");
 
 const liveWpm = document.getElementById("live-wpm");
 const liveAcc = document.getElementById("live-acc");
@@ -59,6 +61,7 @@ let correctKeystrokes = 0;
 let totalKeystrokes = 0;
 let timerId = null;
 let currentLang = LANGUAGES[0];
+let langQuery = "";
 let composing = false;
 
 function generateText() {
@@ -77,9 +80,13 @@ function updateLangTrigger() {
 }
 
 function openLangMenu() {
+  langQuery = "";
+  langSearch.value = "";
   renderLangMenu();
   langMenu.classList.add("show");
   langTrigger.setAttribute("aria-expanded", "true");
+  // The search field is ready to type in as soon as the dropdown opens
+  langSearch.focus({ preventScroll: true });
 }
 
 function closeLangMenu() {
@@ -96,9 +103,32 @@ function selectLanguage(lang) {
   else inputEl.focus();
 }
 
+function normalizeSearch(value) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
 function renderLangMenu() {
-  langMenu.innerHTML = "";
-  LANGUAGES.forEach((lang) => {
+  langOptions.innerHTML = "";
+  const query = normalizeSearch(langQuery);
+  const matches = LANGUAGES.filter(
+    (lang) =>
+      normalizeSearch(lang.name).includes(query) ||
+      normalizeSearch(lang.code).includes(query)
+  );
+
+  if (matches.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "lang-empty";
+    empty.textContent = "No language found";
+    langOptions.appendChild(empty);
+    return;
+  }
+
+  matches.forEach((lang) => {
     const option = document.createElement("button");
     option.type = "button";
     option.className = "lang-option";
@@ -129,7 +159,7 @@ function renderLangMenu() {
 
     option.append(flag, name, check);
     option.addEventListener("click", () => selectLanguage(lang));
-    langMenu.appendChild(option);
+    langOptions.appendChild(option);
   });
 }
 
@@ -323,6 +353,20 @@ langTrigger.addEventListener("click", () => {
   else openLangMenu();
 });
 
+langSearch.addEventListener("input", () => {
+  langQuery = langSearch.value;
+  renderLangMenu();
+});
+
+// Enter in the search field selects the first matching language
+langSearch.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const first = langOptions.querySelector(".lang-option");
+    if (first) first.click();
+  }
+});
+
 // Close the language dropdown when clicking anywhere outside it
 document.addEventListener("click", (e) => {
   if (!langSelect.contains(e.target)) closeLangMenu();
@@ -338,14 +382,17 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
-    const options = Array.from(langMenu.querySelectorAll(".lang-option"));
+    const options = Array.from(langOptions.querySelectorAll(".lang-option"));
     if (options.length === 0) return;
     const idx = options.indexOf(document.activeElement);
-    const next =
-      e.key === "ArrowDown"
-        ? options[(idx + 1) % options.length]
-        : options[(idx - 1 + options.length) % options.length];
+    let next;
+    if (e.key === "ArrowDown") {
+      next = idx < 0 ? options[0] : options[(idx + 1) % options.length];
+    } else {
+      next = idx < 0 ? options[options.length - 1] : options[(idx - 1 + options.length) % options.length];
+    }
     next.focus();
+    next.scrollIntoView({ block: "nearest" });
   }
 });
 
