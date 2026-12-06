@@ -1235,7 +1235,7 @@ canvas {
   width: 100%;
   max-width: 1200px;
   margin: 1rem auto 4rem;
-  padding: 2rem;
+  padding: 1.5rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 1.5rem;
@@ -1255,7 +1255,7 @@ canvas {
 
 .suggestions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 1rem;
 }
 
@@ -1316,7 +1316,7 @@ canvas {
 
 @media (max-width: 768px) {
   .suggestions-panel {
-    margin: 1rem 1.5rem 3rem;
+    margin: 1rem auto 3rem;
     padding: 1.5rem;
     border-radius: 1.25rem;
   }
@@ -1339,13 +1339,13 @@ canvas {
 
 @media (max-width: 480px) {
   .suggestions-panel {
-    margin: 1rem 0.75rem 2.5rem;
+    margin: 1rem auto 2.5rem;
     padding: 1.25rem;
     border-radius: 1rem;
   }
 
   .suggestions-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 0.65rem;
   }
 

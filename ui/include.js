@@ -164,6 +164,21 @@ const TOOL_CATALOG = {
   },
 };
 
+// Main layout of each tool. The suggestions panel copies its width so the
+// panel lines up with the tool instead of spanning the whole viewport.
+const TOOL_LAYOUTS = {
+  blur: ".blur-tool-layout",
+  calculator: ".calculator-container",
+  clock: ".clock-layout",
+  "emoji-keyboard": ".emoji-container",
+  "keyboard-speed": ".typing-layout",
+  "new-year-countdown": ".ny-wrap",
+  note: ".notes-layout",
+  "password-gen": ".blur-tool-layout",
+  "qr-gen": ".blur-tool-layout",
+  timer: ".blur-tool-layout",
+};
+
 // Related tools for each tool page, most relevant first. Two to four entries
 // are shown so the row never feels padded with irrelevant suggestions.
 const TOOL_SUGGESTIONS = {
@@ -216,6 +231,23 @@ function renderToolSuggestions() {
   `;
 
   footerEl.before(section);
+
+  const layoutSelector = TOOL_LAYOUTS[toolKey];
+  const layout = layoutSelector ? document.querySelector(layoutSelector) : null;
+  if (!layout) return;
+
+  const syncPanelWidth = () => {
+    const width = Math.round(layout.getBoundingClientRect().width);
+    if (width > 0) section.style.maxWidth = `${width}px`;
+  };
+
+  syncPanelWidth();
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(syncPanelWidth).observe(layout);
+  } else {
+    window.addEventListener("resize", syncPanelWidth);
+  }
 }
 
 async function includeHTML() {
