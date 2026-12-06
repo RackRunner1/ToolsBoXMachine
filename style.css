@@ -1229,3 +1229,149 @@ canvas {
     font-size: 0.8rem;
   }
 }
+
+/* Suggestions panel shown at the bottom of every tool page. */
+.suggestions-panel {
+  width: 100%;
+  max-width: 1200px;
+  margin: 1rem auto 4rem;
+  padding: 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.suggestions-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text-color);
+  letter-spacing: -0.01em;
+}
+
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.suggestion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  min-width: 0;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  color: var(--text-color);
+  text-decoration: none;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+  background: var(--card-hover-bg);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.suggestion-card:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.suggestion-card-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.suggestion-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.suggestion-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+  .suggestions-panel {
+    margin: 1rem auto 3rem;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .suggestions-panel {
+    margin: 1rem 1.5rem 3rem;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .suggestions-title {
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .suggestions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .suggestion-card {
+    padding: 1rem;
+    border-radius: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .suggestions-panel {
+    margin: 1rem 0.75rem 2.5rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .suggestion-card {
+    padding: 1rem;
+  }
+
+  .suggestion-card-emoji {
+    font-size: 1.6rem;
+  }
+
+  .suggestion-card-title {
+    font-size: 0.95rem;
+  }
+
+  .suggestion-card-desc {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-card {
+    transition: none;
+  }
+
+  .suggestion-card:hover {
+    transform: none;
+  }
+}

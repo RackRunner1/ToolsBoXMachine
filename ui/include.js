@@ -99,9 +99,130 @@ function stickFooterToBottom() {
   }
 }
 
+// Tool metadata used by the "Suggestions" panel shown at the bottom of every
+// tool page. Keep descriptions in sync with the cards on the homepage.
+const TOOL_CATALOG = {
+  blur: {
+    href: "/tools/blur/blur",
+    emoji: "🎨",
+    title: "Blur Image",
+    description: "Protect privacy by blurring sensitive parts.",
+  },
+  calculator: {
+    href: "/tools/calculator/calculator",
+    emoji: "🧮",
+    title: "Calculator",
+    description: "Perform basic arithmetic calculations.",
+  },
+  clock: {
+    href: "/tools/clock/clock",
+    emoji: "🕐",
+    title: "Clock",
+    description: "A customizable clock with analog and digital display.",
+  },
+  "emoji-keyboard": {
+    href: "/tools/emoji-keyboard/emoji-keyboard",
+    emoji: "😀",
+    title: "Emoji Keyboard",
+    description: "Browse and copy emojis with one click.",
+  },
+  "keyboard-speed": {
+    href: "/tools/keyboard-speed/keyboard-speed",
+    emoji: "⌨️",
+    title: "Typing Speed Test",
+    description: "Measure your typing speed and accuracy.",
+  },
+  "new-year-countdown": {
+    href: "/tools/new-year-countdown/new-year-countdown",
+    emoji: "🎆",
+    title: "New Year Countdown",
+    description: "Time until and since New Year, in your timezone.",
+  },
+  note: {
+    href: "/tools/note/note",
+    emoji: "📝",
+    title: "Notes",
+    description: "Create, save, and manage your notes.",
+  },
+  "password-gen": {
+    href: "/tools/password-gen/password-gen",
+    emoji: "🔐",
+    title: "Password Generator",
+    description: "Generate secure passwords or passphrases.",
+  },
+  "qr-gen": {
+    href: "/tools/qr-gen/qr-gen",
+    emoji: "📱",
+    title: "QR Generator",
+    description: "Create custom QR codes for any link or text.",
+  },
+  timer: {
+    href: "/tools/timer/timer",
+    emoji: "⏱️",
+    title: "Pomodoro Timer",
+    description: "Stay focused with timed work sessions.",
+  },
+};
+
+// Related tools for each tool page, most relevant first. Two to four entries
+// are shown so the row never feels padded with irrelevant suggestions.
+const TOOL_SUGGESTIONS = {
+  blur: ["password-gen", "qr-gen"],
+  calculator: ["note", "timer", "clock"],
+  clock: ["timer", "new-year-countdown"],
+  "emoji-keyboard": ["note", "keyboard-speed"],
+  "keyboard-speed": ["note", "emoji-keyboard", "timer", "clock"],
+  "new-year-countdown": ["clock", "timer", "note"],
+  note: ["emoji-keyboard", "keyboard-speed", "timer", "calculator"],
+  "password-gen": ["blur", "qr-gen"],
+  "qr-gen": ["blur", "password-gen", "note"],
+  timer: ["clock", "new-year-countdown", "keyboard-speed", "note"],
+};
+
+function getCurrentToolKey() {
+  const match = window.location.pathname.match(/\/tools\/([^/]+)(?:\/|\.html)?/);
+  return match ? match[1] : null;
+}
+
+function renderToolSuggestions() {
+  const footerEl = document.getElementById("footer-placeholder");
+  const toolKey = getCurrentToolKey();
+  if (!footerEl || !toolKey) return;
+
+  const keys = TOOL_SUGGESTIONS[toolKey];
+  if (!keys || !keys.length) return;
+
+  const cards = keys
+    .map((key) => TOOL_CATALOG[key])
+    .filter(Boolean)
+    .map(
+      (tool) => `
+        <a class="suggestion-card" href="${tool.href}">
+          <span class="suggestion-card-emoji" aria-hidden="true">${tool.emoji}</span>
+          <span class="suggestion-card-title">${tool.title}</span>
+          <span class="suggestion-card-desc">${tool.description}</span>
+        </a>`
+    )
+    .join("");
+
+  if (!cards) return;
+
+  const section = document.createElement("section");
+  section.className = "suggestions-panel";
+  section.setAttribute("aria-labelledby", "suggestions-title");
+  section.innerHTML = `
+    <h2 class="suggestions-title" id="suggestions-title">Suggestions</h2>
+    <div class="suggestions-grid">${cards}</div>
+  `;
+
+  footerEl.before(section);
+}
+
 async function includeHTML() {
   const navbarEl = document.getElementById("navbar-placeholder");
   const footerEl = document.getElementById("footer-placeholder");
+
+  renderToolSuggestions();
 
   const promises = [];
 
