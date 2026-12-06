@@ -107,24 +107,58 @@ function copyEmoji(emoji, cell) {
   });
 }
 
+let supportRenderId = 0;
+
+function scheduleIdle(callback) {
+  if ("requestIdleCallback" in window) requestIdleCallback(callback, { timeout: 300 });
+  else setTimeout(callback, 16);
+}
+
 function buildEmojiCell(emoji) {
   const cell = document.createElement("div");
-  cell.className = "emoji-cell" + (isEmojiSupported(emoji) ? "" : " unsupported");
+  cell.className = "emoji-cell";
+  cell.dataset.emoji = emoji;
   cell.textContent = emoji;
-  cell.addEventListener("click", () => copyEmoji(emoji, cell));
   return cell;
 }
 
+function scheduleSupportCheck(items, cells, id) {
+  let index = 0;
+  const step = () => {
+    if (id !== supportRenderId) return;
+    const end = Math.min(index + 50, items.length);
+    for (; index < end; index++) {
+      if (!isEmojiSupported(items[index])) {
+        cells[index].classList.add("unsupported");
+      }
+    }
+    if (index < items.length) scheduleIdle(step);
+  };
+  scheduleIdle(step);
+}
+
 function renderGrid(items) {
+  const id = ++supportRenderId;
   const fragment = document.createDocumentFragment();
-  for (const emoji of items) {
-    fragment.appendChild(buildEmojiCell(emoji));
+  const cells = new Array(items.length);
+  for (let i = 0; i < items.length; i++) {
+    const cell = buildEmojiCell(items[i]);
+    cells[i] = cell;
+    fragment.appendChild(cell);
   }
   grid.innerHTML = "";
   grid.appendChild(fragment);
+  scheduleSupportCheck(items, cells, id);
 }
 
+grid.addEventListener("click", (event) => {
+  const cell = event.target.closest(".emoji-cell");
+  if (!cell) return;
+  copyEmoji(cell.dataset.emoji, cell);
+});
+
 function renderMessage(text) {
+  supportRenderId++;
   pager.hidden = true;
   grid.innerHTML = '<div class="emoji-grid-message">' + text + "</div>";
 }
@@ -269,6 +303,7 @@ function filterEmojis(query) {
   }
 
   const id = ++viewId;
+  supportRenderId++;
   pager.hidden = true;
   grid.innerHTML = '<div class="emoji-grid-message">Loading search data...</div>';
   Promise.all([loadEmojiNames(), loadAllEmojis()]).then(() => {
