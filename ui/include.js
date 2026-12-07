@@ -188,7 +188,7 @@ const TOOL_SUGGESTIONS = {
   calculator: ["note", "timer", "clock"],
   clock: ["timer", "new-year-countdown"],
   "emoji-keyboard": ["note", "keyboard-speed"],
-  "keyboard-speed": ["note", "emoji-keyboard", "timer", "clock"],
+  "keyboard-speed": ["note", "emoji-keyboard"],
   "new-year-countdown": ["clock", "timer", "note"],
   note: ["emoji-keyboard", "keyboard-speed", "timer", "calculator"],
   "password-gen": ["blur", "qr-gen"],
