@@ -164,19 +164,21 @@ const TOOL_CATALOG = {
   },
 };
 
-// Main layout of each tool. The suggestions panel copies its width so the
-// panel lines up with the tool instead of spanning the whole viewport.
+// Main layout of each tool. The suggestions panel copies the width of the
+// visible tool content so it lines up with the cards instead of the page.
+// `contentBox` removes the layout's horizontal padding (most tools use a
+// padded wrapper); the calculator is itself the visible card.
 const TOOL_LAYOUTS = {
-  blur: ".blur-tool-layout",
-  calculator: ".calculator-container",
-  clock: ".clock-layout",
-  "emoji-keyboard": ".emoji-container",
-  "keyboard-speed": ".typing-layout",
-  "new-year-countdown": ".ny-wrap",
-  note: ".notes-layout",
-  "password-gen": ".blur-tool-layout",
-  "qr-gen": ".blur-tool-layout",
-  timer: ".blur-tool-layout",
+  blur: { selector: ".blur-tool-layout", contentBox: true },
+  calculator: { selector: ".calculator-container" },
+  clock: { selector: ".clock-layout", contentBox: true },
+  "emoji-keyboard": { selector: ".emoji-container", contentBox: true },
+  "keyboard-speed": { selector: ".typing-layout", contentBox: true },
+  "new-year-countdown": { selector: ".ny-wrap", contentBox: true },
+  note: { selector: ".notes-layout", contentBox: true },
+  "password-gen": { selector: ".blur-tool-layout", contentBox: true },
+  "qr-gen": { selector: ".blur-tool-layout", contentBox: true },
+  timer: { selector: ".blur-tool-layout", contentBox: true },
 };
 
 // Related tools for each tool page, most relevant first. Two to four entries
@@ -232,12 +234,21 @@ function renderToolSuggestions() {
 
   footerEl.before(section);
 
-  const layoutSelector = TOOL_LAYOUTS[toolKey];
-  const layout = layoutSelector ? document.querySelector(layoutSelector) : null;
+  const layoutConfig = TOOL_LAYOUTS[toolKey];
+  const layout = layoutConfig
+    ? document.querySelector(layoutConfig.selector)
+    : null;
   if (!layout) return;
 
   const syncPanelWidth = () => {
-    const width = Math.round(layout.getBoundingClientRect().width);
+    const styles = window.getComputedStyle(layout);
+    const horizontalPadding = layoutConfig.contentBox
+      ? (parseFloat(styles.paddingLeft) || 0) +
+        (parseFloat(styles.paddingRight) || 0)
+      : 0;
+    const width = Math.round(
+      layout.getBoundingClientRect().width - horizontalPadding
+    );
     if (width > 0) section.style.maxWidth = `${width}px`;
   };
 
