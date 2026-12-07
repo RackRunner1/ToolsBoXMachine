@@ -259,8 +259,8 @@ function loadScript(src) {
 function loadEmojiNames() {
   if (!emojiNamesPromise) {
     emojiNamesPromise = Promise.all([
-      loadScript("./emoji-names.js?v=1"),
-      loadScript("./emoji-keywords.js?v=1"),
+      loadScript("./emoji-names.js"),
+      loadScript("./emoji-keywords.js"),
     ]).then(() => {
       const names = window.__emojiNames || {};
       const keywords = window.__emojiKeywords || {};
