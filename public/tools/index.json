@@ -53,7 +53,7 @@
   ],
   "endpoints": [
     {
-      "url": "/tools/index.json",
+      "url": "/public/tools/index.json",
       "title": "Tools Index (JSON)",
       "format": "JSON",
       "description": "Full tool catalog with metadata"
@@ -90,7 +90,7 @@
       "description": "Task-specific skill index"
     },
     {
-      "url": "/seo/llms-full.txt",
+      "url": "/public/seo/llms-full.txt",
       "title": "Full Documentation",
       "format": "Text",
       "description": "Complete documentation dump"

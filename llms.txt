@@ -19,12 +19,12 @@ TBXM is an open-source toolbox running entirely client-side. All processing happ
 
 ## Machine-Readable Endpoints
 
-- [Tools Index (JSON)](/tools/index.json): Full tool catalog with metadata
+- [Tools Index (JSON)](/public/tools/index.json): Full tool catalog with metadata
 - [Sitemap](/sitemap.xml): XML sitemap for crawlers
 - [Robots.txt](/robots.txt): Crawl rules and bot permissions
 - [MCP Server Card](/.well-known/mcp/server-card.json): MCP tool definitions
 - [Agent Skills](/.well-known/agent-skills/index.json): Task-specific skill index
-- [Full Documentation](/seo/llms-full.txt): Complete documentation dump
+- [Full Documentation](/public/seo/llms-full.txt): Complete documentation dump
 
 ## Content Signals
 

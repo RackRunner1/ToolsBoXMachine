@@ -97,10 +97,10 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 
 | Endpoint | Format | Description |
 |---|---|---|
-| /tools/index.json | JSON | Full tool catalog with metadata |
+| /public/tools/index.json | JSON | Full tool catalog with metadata |
 | /sitemap.xml | XML | XML sitemap for crawlers |
 | /llms.txt | Text | LLM-friendly site summary |
 | /robots.txt | Text | Crawl rules and bot permissions |
 | /.well-known/mcp/server-card.json | JSON | MCP tool definitions |
 | /.well-known/agent-skills/index.json | JSON | Task-specific skill index |
-| /seo/llms-full.txt | Text | Complete documentation dump |
+| /public/seo/llms-full.txt | Text | Complete documentation dump |

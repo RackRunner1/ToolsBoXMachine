@@ -100,13 +100,11 @@ function stickFooterToBottom() {
 }
 
 // The tool catalog (metadata and related tools) lives in
-// public/tools/index.json, which is served as /tools/index.json. The same
-// promise is reused by the navbar search and the "Suggestions" panel so the
-// file is fetched once per page.
-const LOCAL_HOSTNAMES = ["localhost", "127.0.0.1", "::1", "[::1]", ""];
-const CATALOG_URLS = LOCAL_HOSTNAMES.includes(window.location.hostname)
-  ? ["/public/tools/index.json", "/tools/index.json"]
-  : ["/tools/index.json", "/public/tools/index.json"];
+// public/tools/index.json, which is served as /public/tools/index.json. The
+// same promise is reused by the navbar search and the "Suggestions" panel so
+// the file is fetched once per page. The second URL is a fallback for servers
+// whose document root is the public/ folder.
+const CATALOG_URLS = ["/public/tools/index.json", "/tools/index.json"];
 
 let catalogPromise = null;
 
