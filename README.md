@@ -58,7 +58,7 @@ tbxm/
 ├── pages/                  # Static pages (about, privacy, terms, philosophy)
 ├── public/                 # Machine-readable endpoints (JSON, MCP, agent-skills)
 ├── og/                     # Generated Open Graph images
-├── scripts/                # Dev scripts (OG image generation)
+├── scripts/                # Dev scripts (OG image and catalog generation)
 └── .github/workflows/      # CI/CD (OG generation, releases)
 ```
 

@@ -1,80 +1,27 @@
-document.addEventListener("components-loaded", () => {
+document.addEventListener("components-loaded", async () => {
   const searchInput = document.getElementById("tool-search");
   const searchDropdown = document.getElementById("search-dropdown");
   const searchResults = document.getElementById("search-results");
 
-  const tools = [
-    {
-      name: "Blur Image",
-      emoji: "🎨",
-      desc: "Protect privacy by blurring sensitive parts.",
-      keywords: "image privacy hide anonymize secure",
-      url: "/tools/blur/blur",
-    },
-    {
-      name: "Calculator",
-      emoji: "🧮",
-      desc: "Perform quick calculations with ease.",
-      keywords: "math compute arithmetic calculate numbers",
-      url: "/tools/calculator/calculator",
-    },
-    {
-      name: "Password Gen",
-      emoji: "🔐",
-      desc: "Generate secure passwords or passphrases.",
-      keywords: "security secret key safe password",
-      url: "/tools/password-gen/password-gen",
-    },
-    {
-      name: "QR Generator",
-      emoji: "📱",
-      desc: "Create custom QR codes for any link or text.",
-      keywords: "link phone scan share code barcode",
-      url: "/tools/qr-gen/qr-gen",
-    },
-    {
-      name: "Pomodoro Timer",
-      emoji: "⏱️",
-      desc: "Stay focused with timed work sessions.",
-      keywords: "pomodoro timer time clock focus break study work productivity",
-      url: "/tools/timer/timer",
-    },
-    {
-      name: "Emoji Keyboard",
-      emoji: "😀",
-      desc: "Browse and copy emojis with one click.",
-      keywords: "emoji emoticon smiley symbol copy paste picker keyboard",
-      url: "/tools/emoji-keyboard/emoji-keyboard",
-    },
-    {
-      name: "Notes",
-      emoji: "📝",
-      desc: "Create, save, and manage your notes.",
-      keywords: "note notes text write diary jot record save",
-      url: "/tools/note/note",
-    },
-    {
-      name: "Clock",
-      emoji: "🕐",
-      desc: "A customizable clock with analog and digital display.",
-      keywords: "clock time analog digital timezone world watch",
-      url: "/tools/clock/clock",
-    },
-    {
-      name: "Typing Speed Test",
-      emoji: "⌨️",
-      desc: "Measure your typing speed and accuracy.",
-      keywords: "typing keyboard speed wpm accuracy test",
-      url: "/tools/keyboard-speed/keyboard-speed",
-    },
-    {
-      name: "New Year Countdown",
-      emoji: "🎆",
-      desc: "Live days, hours and minutes until January 1st, in your timezone.",
-      keywords: "new year countdown days until new year timer january celebration fireworks clock new years eve",
-      url: "/tools/new-year-countdown/new-year-countdown",
-    },
-  ];
+  const tools = [];
+
+  // Tool metadata comes from the shared catalog loaded by ui/include.js.
+  // The promise is already resolved when components-loaded is dispatched.
+  const catalog = window.loadToolCatalog
+    ? await window.loadToolCatalog()
+    : null;
+
+  if (catalog && Array.isArray(catalog.tools)) {
+    catalog.tools.forEach((tool) => {
+      tools.push({
+        name: tool.name,
+        emoji: tool.emoji,
+        desc: tool.description,
+        keywords: [tool.category, ...(tool.keywords || [])].join(" "),
+        url: tool.url,
+      });
+    });
+  }
 
   function positionDropdown() {
     const rect = searchInput.getBoundingClientRect();

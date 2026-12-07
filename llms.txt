@@ -13,9 +13,9 @@ TBXM is an open-source toolbox running entirely client-side. All processing happ
 - [Pomodoro Timer](/tools/timer/timer): Stay focused with timed work sessions
 - [Emoji Keyboard](/tools/emoji-keyboard/emoji-keyboard): Browse and copy emojis with one click
 - [Notes](/tools/note/note): Create, save, and manage notes
-- [Clock](/tools/clock/clock): Display the current time
-- [Typing Speed Test](/tools/keyboard-speed/keyboard-speed): Measure your typing speed and accuracy
+- [Clock](/tools/clock/clock): A customizable clock with analog and digital display
 - [New Year Countdown](/tools/new-year-countdown/new-year-countdown): Live countdown with the days, hours, minutes and seconds until January 1st, in your timezone
+- [Typing Speed Test](/tools/keyboard-speed/keyboard-speed): Measure your typing speed and accuracy
 
 ## Machine-Readable Endpoints
 

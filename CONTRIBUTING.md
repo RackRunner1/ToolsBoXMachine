@@ -163,8 +163,8 @@ Commit signing (GPG/SSH) is **recommended** but not mandatory.
 1. Create a folder `tools/<tool-name>/`.
 2. Add at least an HTML file and a JS file.
 3. Follow the structure of existing tools (navbar/footer included via `ui/include.js`).
-4. Update `index.html` (tool card) and `llms.txt` / `public/` if relevant.
-5. Update `sitemap.xml` if needed.
+4. Add the tool to `public/tools/index.json` (metadata, keywords, details and related tools) and add its card to `index.html`.
+5. `llms.txt`, `sitemap.xml` and `public/seo/llms-full.txt` are generated from `public/tools/index.json` by `scripts/generate-catalog.py` (run it manually, or let the daily "Update catalog files" Action do it).
 6. Folder name in kebab-case, consistent with the tool slug.
 
 ## Testing

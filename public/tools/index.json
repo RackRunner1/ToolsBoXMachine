@@ -6,6 +6,163 @@
   "maintainer": "RackRunner",
   "repository": "https://github.com/RackRunner1/ToolsBoXMachine",
   "license": "Unlicense",
+  "tagline": "No tracking, no accounts required.",
+  "summary": "TBXM is an open-source toolbox running entirely client-side. All processing happens in the browser. No data ever leaves your device.",
+  "overview": "ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utility tools. Every tool runs entirely client-side. No data is sent to any server. Built for privacy, speed, and simplicity.",
+  "categories": {
+    "image": "Image Editing",
+    "productivity": "Productivity",
+    "security": "Security",
+    "utility": "Utility"
+  },
+  "technical": [
+    {
+      "label": "Rendering",
+      "value": "Static HTML + vanilla JavaScript"
+    },
+    {
+      "label": "Hosting",
+      "value": "Self-hosted on our own server (static site, no logs)"
+    },
+    {
+      "label": "No frameworks",
+      "value": "Pure HTML, CSS, JS with no React and no build step"
+    },
+    {
+      "label": "Privacy",
+      "value": "All data processed in-browser via localStorage"
+    },
+    {
+      "label": "Accessibility",
+      "value": "Responsive design, keyboard navigable"
+    }
+  ],
+  "contentSignals": [
+    {
+      "label": "ai-train",
+      "value": "allowed (open source, Unlicense)"
+    },
+    {
+      "label": "ai-input",
+      "value": "allowed (all tools run client-side)"
+    },
+    {
+      "label": "search",
+      "value": "index"
+    }
+  ],
+  "endpoints": [
+    {
+      "url": "/tools/index.json",
+      "title": "Tools Index (JSON)",
+      "format": "JSON",
+      "description": "Full tool catalog with metadata"
+    },
+    {
+      "url": "/sitemap.xml",
+      "title": "Sitemap",
+      "format": "XML",
+      "description": "XML sitemap for crawlers"
+    },
+    {
+      "url": "/llms.txt",
+      "title": "llms.txt",
+      "format": "Text",
+      "description": "LLM-friendly site summary",
+      "self": true
+    },
+    {
+      "url": "/robots.txt",
+      "title": "Robots.txt",
+      "format": "Text",
+      "description": "Crawl rules and bot permissions"
+    },
+    {
+      "url": "/.well-known/mcp/server-card.json",
+      "title": "MCP Server Card",
+      "format": "JSON",
+      "description": "MCP tool definitions"
+    },
+    {
+      "url": "/.well-known/agent-skills/index.json",
+      "title": "Agent Skills",
+      "format": "JSON",
+      "description": "Task-specific skill index"
+    },
+    {
+      "url": "/seo/llms-full.txt",
+      "title": "Full Documentation",
+      "format": "Text",
+      "description": "Complete documentation dump"
+    }
+  ],
+  "pages": [
+    {
+      "url": "/",
+      "name": "Home",
+      "sitemap": {
+        "lastmod": "2026-11-25",
+        "changefreq": "weekly",
+        "priority": "1.0"
+      }
+    },
+    {
+      "url": "/pages/philosophy",
+      "name": "Philosophy",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    },
+    {
+      "url": "/pages/about",
+      "name": "About",
+      "llms": {
+        "title": "About Us",
+        "description": "Learn more about TBXM"
+      },
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    },
+    {
+      "url": "/pages/app",
+      "name": "ToolsBoXApp",
+      "llms": {
+        "title": "ToolsBoXApp",
+        "description": "TBXM as a local Linux app, works offline"
+      },
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.7"
+      }
+    },
+    {
+      "url": "/pages/privacy",
+      "name": "Privacy Policy",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    },
+    {
+      "url": "/pages/legal",
+      "name": "Legal Notice",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    },
+    {
+      "url": "/pages/terms",
+      "name": "Terms of Service",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    }
+  ],
   "tools": [
     {
       "id": "blur",
@@ -15,7 +172,11 @@
       "url": "/tools/blur/blur",
       "category": "image",
       "clientSide": true,
-      "keywords": ["image", "blur", "privacy", "censor", "pixelate"]
+      "keywords": ["image", "blur", "privacy", "censor", "pixelate", "hide", "anonymize", "secure"],
+      "details": {
+        "Input": "Image file (local)",
+        "Output": "Blurred image (downloadable)"
+      }
     },
     {
       "id": "calculator",
@@ -25,7 +186,10 @@
       "url": "/tools/calculator/calculator",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["math", "calculate", "arithmetic", "numbers"]
+      "keywords": ["math", "calculate", "compute", "arithmetic", "numbers"],
+      "details": {
+        "Operations": "Addition, subtraction, multiplication, division"
+      }
     },
     {
       "id": "password",
@@ -35,7 +199,10 @@
       "url": "/tools/password-gen/password-gen",
       "category": "security",
       "clientSide": true,
-      "keywords": ["password", "security", "generate", "passphrase", "random"]
+      "keywords": ["password", "security", "generate", "passphrase", "random", "secret", "key", "safe"],
+      "details": {
+        "Options": "Length, character types, passphrases"
+      }
     },
     {
       "id": "qr",
@@ -45,7 +212,11 @@
       "url": "/tools/qr-gen/qr-gen",
       "category": "utility",
       "clientSide": true,
-      "keywords": ["qr", "code", "barcode", "scan", "link"]
+      "keywords": ["qr", "code", "barcode", "scan", "link", "phone", "share"],
+      "details": {
+        "Input": "URL or text",
+        "Output": "QR code image (downloadable)"
+      }
     },
     {
       "id": "timer",
@@ -55,7 +226,10 @@
       "url": "/tools/timer/timer",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["timer", "pomodoro", "focus", "productivity", "clock"]
+      "keywords": ["timer", "pomodoro", "focus", "productivity", "clock", "time", "break", "study", "work"],
+      "details": {
+        "Features": "Custom durations, break intervals, notifications"
+      }
     },
     {
       "id": "emoji",
@@ -65,7 +239,10 @@
       "url": "/tools/emoji-keyboard/emoji-keyboard",
       "category": "utility",
       "clientSide": true,
-      "keywords": ["emoji", "emoticon", "copy", "paste", "keyboard"]
+      "keywords": ["emoji", "emoticon", "smiley", "symbol", "copy", "paste", "picker", "keyboard"],
+      "details": {
+        "Features": "Search, categories, click-to-copy"
+      }
     },
     {
       "id": "note",
@@ -75,7 +252,11 @@
       "url": "/tools/note/note",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["note", "text", "write", "save", "diary"]
+      "keywords": ["note", "notes", "text", "write", "save", "diary", "jot", "record"],
+      "details": {
+        "Storage": "localStorage (no server)",
+        "Features": "Create, edit, delete notes"
+      }
     },
     {
       "id": "clock",
@@ -85,7 +266,10 @@
       "url": "/tools/clock/clock",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["clock", "time", "analog", "digital", "timezone", "world clock"]
+      "keywords": ["clock", "time", "analog", "digital", "timezone", "world", "watch"],
+      "details": {
+        "Features": "Real-time clock display, analog and digital display"
+      }
     },
     {
       "id": "new-year-countdown",
@@ -95,7 +279,16 @@
       "url": "/tools/new-year-countdown/new-year-countdown",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["new year countdown", "countdown to new year", "days until new year", "new year timer", "january 1", "time since new year", "celebration"]
+      "keywords": ["new year countdown", "countdown to new year", "days until new year", "new year timer", "january 1", "time since new year", "celebration", "new years eve", "fireworks"],
+      "details": {
+        "Features": "Timezone-aware countdown, time since New Year, year progress bar, fullscreen mode",
+        "Content": "New Year dates from 2026 to 2036, start times by timezone, FAQ"
+      },
+      "sitemap": {
+        "lastmod": "2026-11-25",
+        "changefreq": "daily",
+        "priority": "0.9"
+      }
     },
     {
       "id": "keyboard-speed",
@@ -105,7 +298,22 @@
       "url": "/tools/keyboard-speed/keyboard-speed",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["typing", "keyboard", "speed", "wpm", "accuracy", "test"]
+      "keywords": ["typing", "keyboard", "speed", "wpm", "accuracy", "test"],
+      "details": {
+        "Features": "WPM and accuracy stats, animated caret, results modal"
+      }
     }
-  ]
+  ],
+  "suggestions": {
+    "blur": ["password", "qr"],
+    "calculator": ["note", "timer", "clock"],
+    "clock": ["timer", "new-year-countdown"],
+    "emoji": ["note", "keyboard-speed"],
+    "keyboard-speed": ["note", "emoji"],
+    "new-year-countdown": ["clock", "timer", "note"],
+    "note": ["emoji", "keyboard-speed", "timer", "calculator"],
+    "password": ["blur", "qr"],
+    "qr": ["blur", "password", "note"],
+    "timer": ["clock", "new-year-countdown", "keyboard-speed", "note"]
+  }
 }

@@ -99,70 +99,35 @@ function stickFooterToBottom() {
   }
 }
 
-// Tool metadata used by the "Suggestions" panel shown at the bottom of every
-// tool page. Keep descriptions in sync with the cards on the homepage.
-const TOOL_CATALOG = {
-  blur: {
-    href: "/tools/blur/blur",
-    emoji: "🎨",
-    title: "Blur Image",
-    description: "Protect privacy by blurring sensitive parts.",
-  },
-  calculator: {
-    href: "/tools/calculator/calculator",
-    emoji: "🧮",
-    title: "Calculator",
-    description: "Perform basic arithmetic calculations.",
-  },
-  clock: {
-    href: "/tools/clock/clock",
-    emoji: "🕐",
-    title: "Clock",
-    description: "A customizable clock with analog and digital display.",
-  },
-  "emoji-keyboard": {
-    href: "/tools/emoji-keyboard/emoji-keyboard",
-    emoji: "😀",
-    title: "Emoji Keyboard",
-    description: "Browse and copy emojis with one click.",
-  },
-  "keyboard-speed": {
-    href: "/tools/keyboard-speed/keyboard-speed",
-    emoji: "⌨️",
-    title: "Typing Speed Test",
-    description: "Measure your typing speed and accuracy.",
-  },
-  "new-year-countdown": {
-    href: "/tools/new-year-countdown/new-year-countdown",
-    emoji: "🎆",
-    title: "New Year Countdown",
-    description: "Time until and since New Year, in your timezone.",
-  },
-  note: {
-    href: "/tools/note/note",
-    emoji: "📝",
-    title: "Notes",
-    description: "Create, save, and manage your notes.",
-  },
-  "password-gen": {
-    href: "/tools/password-gen/password-gen",
-    emoji: "🔐",
-    title: "Password Generator",
-    description: "Generate secure passwords or passphrases.",
-  },
-  "qr-gen": {
-    href: "/tools/qr-gen/qr-gen",
-    emoji: "📱",
-    title: "QR Generator",
-    description: "Create custom QR codes for any link or text.",
-  },
-  timer: {
-    href: "/tools/timer/timer",
-    emoji: "⏱️",
-    title: "Pomodoro Timer",
-    description: "Stay focused with timed work sessions.",
-  },
-};
+// The tool catalog (metadata and related tools) lives in
+// public/tools/index.json, which is served as /tools/index.json. The same
+// promise is reused by the navbar search and the "Suggestions" panel so the
+// file is fetched once per page.
+const LOCAL_HOSTNAMES = ["localhost", "127.0.0.1", "::1", "[::1]", ""];
+const CATALOG_URLS = LOCAL_HOSTNAMES.includes(window.location.hostname)
+  ? ["/public/tools/index.json", "/tools/index.json"]
+  : ["/tools/index.json", "/public/tools/index.json"];
+
+let catalogPromise = null;
+
+function loadToolCatalog() {
+  if (!catalogPromise) {
+    catalogPromise = (async () => {
+      for (const url of CATALOG_URLS) {
+        try {
+          const response = await fetch(url, { cache: "no-cache" });
+          if (response.ok) return await response.json();
+        } catch {
+          // Try the next location, then render pages without the catalog.
+        }
+      }
+      return null;
+    })();
+  }
+  return catalogPromise;
+}
+
+window.loadToolCatalog = loadToolCatalog;
 
 // Main layout of each tool. The suggestions panel copies the width of the
 // visible tool content so it lines up with the cards instead of the page.
@@ -172,52 +137,40 @@ const TOOL_LAYOUTS = {
   blur: { selector: ".blur-tool-layout", contentBox: true },
   calculator: { selector: ".calculator-container" },
   clock: { selector: ".clock-layout", contentBox: true },
-  "emoji-keyboard": { selector: ".emoji-container", contentBox: true },
+  emoji: { selector: ".emoji-container", contentBox: true },
   "keyboard-speed": { selector: ".typing-layout", contentBox: true },
   "new-year-countdown": { selector: ".ny-wrap", contentBox: true },
   note: { selector: ".notes-layout", contentBox: true },
-  "password-gen": { selector: ".blur-tool-layout", contentBox: true },
-  "qr-gen": { selector: ".blur-tool-layout", contentBox: true },
+  password: { selector: ".blur-tool-layout", contentBox: true },
+  qr: { selector: ".blur-tool-layout", contentBox: true },
   timer: { selector: ".blur-tool-layout", contentBox: true },
 };
 
-// Related tools for each tool page, most relevant first. Two to four entries
-// are shown so the row never feels padded with irrelevant suggestions.
-const TOOL_SUGGESTIONS = {
-  blur: ["password-gen", "qr-gen"],
-  calculator: ["note", "timer", "clock"],
-  clock: ["timer", "new-year-countdown"],
-  "emoji-keyboard": ["note", "keyboard-speed"],
-  "keyboard-speed": ["note", "emoji-keyboard"],
-  "new-year-countdown": ["clock", "timer", "note"],
-  note: ["emoji-keyboard", "keyboard-speed", "timer", "calculator"],
-  "password-gen": ["blur", "qr-gen"],
-  "qr-gen": ["blur", "password-gen", "note"],
-  timer: ["clock", "new-year-countdown", "keyboard-speed", "note"],
-};
+function getCurrentTool(catalog) {
+  if (!catalog || !Array.isArray(catalog.tools)) return null;
 
-function getCurrentToolKey() {
-  const match = window.location.pathname.match(/\/tools\/([^/]+)(?:\/|\.html)?/);
-  return match ? match[1] : null;
+  const path = window.location.pathname
+    .replace(/\.html$/, "")
+    .replace(/\/$/, "");
+  return catalog.tools.find((tool) => tool.url === path) || null;
 }
 
-function renderToolSuggestions() {
+function renderToolSuggestions(catalog) {
   const footerEl = document.getElementById("footer-placeholder");
-  const toolKey = getCurrentToolKey();
-  if (!footerEl || !toolKey) return;
+  const tool = getCurrentTool(catalog);
+  if (!footerEl || !tool) return;
 
-  const keys = TOOL_SUGGESTIONS[toolKey];
-  if (!keys || !keys.length) return;
-
-  const cards = keys
-    .map((key) => TOOL_CATALOG[key])
+  const relatedIds = catalog.suggestions?.[tool.id] || [];
+  const toolsById = new Map(catalog.tools.map((item) => [item.id, item]));
+  const cards = relatedIds
+    .map((id) => toolsById.get(id))
     .filter(Boolean)
     .map(
-      (tool) => `
-        <a class="suggestion-card" href="${tool.href}">
-          <span class="suggestion-card-emoji" aria-hidden="true">${tool.emoji}</span>
-          <span class="suggestion-card-title">${tool.title}</span>
-          <span class="suggestion-card-desc">${tool.description}</span>
+      (item) => `
+        <a class="suggestion-card" href="${item.url}">
+          <span class="suggestion-card-emoji" aria-hidden="true">${item.emoji}</span>
+          <span class="suggestion-card-title">${item.name}</span>
+          <span class="suggestion-card-desc">${item.description}</span>
         </a>`
     )
     .join("");
@@ -234,7 +187,7 @@ function renderToolSuggestions() {
 
   footerEl.before(section);
 
-  const layoutConfig = TOOL_LAYOUTS[toolKey];
+  const layoutConfig = TOOL_LAYOUTS[tool.id];
   const layout = layoutConfig
     ? document.querySelector(layoutConfig.selector)
     : null;
@@ -265,7 +218,7 @@ async function includeHTML() {
   const navbarEl = document.getElementById("navbar-placeholder");
   const footerEl = document.getElementById("footer-placeholder");
 
-  renderToolSuggestions();
+  const catalogPromise = loadToolCatalog();
 
   const promises = [];
 
@@ -327,6 +280,9 @@ async function includeHTML() {
   );
 
   await Promise.all(promises);
+
+  // Render the suggestions before measuring the footer again.
+  renderToolSuggestions(await catalogPromise);
 
   // Stick the footer to the bottom on short pages, including on resize/rotation.
   stickFooterToBottom();
