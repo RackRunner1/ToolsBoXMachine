@@ -306,7 +306,7 @@
   ],
   "suggestions": {
     "blur": ["password", "qr"],
-    "calculator": ["note", "timer", "clock"],
+    "calculator": ["note"],
     "clock": ["timer", "new-year-countdown"],
     "emoji": ["note", "keyboard-speed"],
     "keyboard-speed": ["note", "emoji"],
