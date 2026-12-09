@@ -231,9 +231,8 @@ function decodeImage(source, width, height) {
     result = decodeCanvas(width, height);
   }
 
-  setStageImageMode();
-
   if (!result) {
+    setStageImageMode();
     resetResult();
     setStatus(
       "No QR code found in this image. Make sure the code is sharp, well lit, and fully visible.",
@@ -242,8 +241,7 @@ function decodeImage(source, width, height) {
     return;
   }
 
-  drawLocationOverlay(result.location, canvas.width, canvas.height);
-  renderResult(parsePayload(result.data));
+  showDecodedResult(result.data, { location: result.location });
 }
 
 async function decodeFile(file) {
@@ -365,6 +363,29 @@ function renderRegeneratedQR(raw) {
   return true;
 }
 
+function showDecodedResult(raw, { location = null, action = "detected" } = {}) {
+  const parsed = parsePayload(raw);
+  const rebuilt = renderRegeneratedQR(parsed.raw);
+
+  // If the payload cannot be re-encoded (extremely long content), keep the
+  // original image with the detection frame as a fallback.
+  if (!rebuilt && location) {
+    drawLocationOverlay(location, canvas.width, canvas.height);
+    setStageImageMode();
+  }
+
+  renderResult(parsed);
+
+  if (rebuilt) {
+    setStatus(`QR code ${action}: ${parsed.label}. QR code regenerated.`, "success");
+  } else {
+    setStatus(
+      "QR code detected, but its content is too large to rebuild as a QR code.",
+      "error"
+    );
+  }
+}
+
 async function startCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     setStatus(
@@ -462,19 +483,7 @@ function scanCameraFrame(timestamp) {
 
   cameraLoopActive = false;
   closeCameraModal(false);
-
-  const parsed = parsePayload(result.data);
-  const rebuilt = renderRegeneratedQR(parsed.raw);
-  renderResult(parsed);
-
-  if (rebuilt) {
-    setStatus(`QR code scanned: ${parsed.label}. QR code regenerated.`, "success");
-  } else {
-    setStatus(
-      "QR code scanned, but its content is too large to rebuild as a QR code.",
-      "error"
-    );
-  }
+  showDecodedResult(result.data, { action: "scanned" });
 }
 
 function toggleCamera() {
