@@ -16,10 +16,19 @@ const ES_TEXTS = [
   "Leer un buen libro puede transportarte a otro mundo. Los personajes se convierten en amigos y sus aventuras se sienten como propias. Cuando se pasa la última página, te llevas un pedazo de esa historia contigo durante mucho tiempo.",
 ];
 
+const ZH_TEXTS = [
+  "清晨的阳光穿过树林，照在安静的小路上。远处的山峦被薄雾笼罩，几只小鸟在枝头轻声歌唱。这是散步的好时候，让人感到平静而放松。",
+  "科技改变了我们交流、工作和学习的方式。每天都有新的工具让事情变得更快更容易。然而最重要的能力依然简单：专注、耐心，以及愿意一点一点进步的心态。",
+  "读一本好书可以带你进入另一个世界。书中的人物像朋友一样，他们的旅程仿佛也是你的旅程。合上最后一页时，这段故事会陪伴你很久很久。",
+];
+
+// charsPerWord is the divisor used to turn keystrokes into a speed value.
+// Latin scripts count 5 characters as a word; Chinese is measured in characters.
 const LANGUAGES = [
-  { code: "EN", name: "English", flag: "🇬🇧", texts: EN_TEXTS },
-  { code: "FR", name: "Français", flag: "🇫🇷", texts: FR_TEXTS },
-  { code: "ES", name: "Español", flag: "🇪🇸", texts: ES_TEXTS },
+  { code: "EN", name: "English", flag: "🇬🇧", texts: EN_TEXTS, charsPerWord: 5, unit: "WPM", aliases: ["anglais"] },
+  { code: "FR", name: "Français", flag: "🇫🇷", texts: FR_TEXTS, charsPerWord: 5, unit: "WPM", aliases: ["french"] },
+  { code: "ES", name: "Español", flag: "🇪🇸", texts: ES_TEXTS, charsPerWord: 5, unit: "WPM", aliases: ["spanish", "espagnol"] },
+  { code: "ZH", name: "中文", flag: "🇨🇳", texts: ZH_TEXTS, charsPerWord: 1, unit: "CPM", aliases: ["chinese", "chinois", "zhongwen"] },
 ];
 
 const textEl = document.getElementById("typing-text");
@@ -41,10 +50,12 @@ const langSearch = document.getElementById("lang-search");
 const langOptions = document.getElementById("lang-options");
 
 const liveWpm = document.getElementById("live-wpm");
+const liveWpmLabel = document.getElementById("live-wpm-label");
 const liveAcc = document.getElementById("live-acc");
 const liveTime = document.getElementById("live-time");
 
 const resWpm = document.getElementById("res-wpm");
+const resWpmLabel = document.getElementById("res-wpm-label");
 const resAcc = document.getElementById("res-acc");
 const resTime = document.getElementById("res-time");
 const resErrors = document.getElementById("res-errors");
@@ -77,6 +88,8 @@ function generateText() {
 function updateLangTrigger() {
   langFlag.textContent = currentLang.flag;
   langCode.textContent = currentLang.code;
+  liveWpmLabel.textContent = currentLang.unit;
+  resWpmLabel.textContent = currentLang.unit;
 }
 
 function openLangMenu() {
@@ -114,10 +127,10 @@ function normalizeSearch(value) {
 function renderLangMenu() {
   langOptions.innerHTML = "";
   const query = normalizeSearch(langQuery);
-  const matches = LANGUAGES.filter(
-    (lang) =>
-      normalizeSearch(lang.name).includes(query) ||
-      normalizeSearch(lang.code).includes(query)
+  const matches = LANGUAGES.filter((lang) =>
+    [lang.name, lang.code, ...(lang.aliases || [])].some((value) =>
+      normalizeSearch(value).includes(query)
+    )
   );
 
   if (matches.length === 0) {
@@ -193,6 +206,17 @@ function updateCaret() {
   caretEl.style.top = spanRect.bottom - cardRect.top - 6 + "px";
   caretEl.style.width = Math.max(2, spanRect.width) + "px";
   caretEl.style.opacity = "1";
+  // Keep the hidden input at the caret so IME candidate windows (Chinese,
+  // Japanese...) pop up where the user is typing instead of the card corner.
+  inputEl.style.left = caretEl.style.left;
+  inputEl.style.top = caretEl.style.top;
+}
+
+function computeSpeed(elapsedSeconds) {
+  const minutes = elapsedSeconds / 60;
+  return minutes > 0
+    ? Math.round((correctKeystrokes / currentLang.charsPerWord) / minutes)
+    : 0;
 }
 
 function updateLiveStats() {
@@ -203,8 +227,7 @@ function updateLiveStats() {
     return;
   }
   const elapsed = (performance.now() - startTime) / 1000;
-  const minutes = elapsed / 60;
-  const wpm = minutes > 0 ? Math.round((correctKeystrokes / 5) / minutes) : 0;
+  const wpm = computeSpeed(elapsed);
   const acc = totalKeystrokes > 0
     ? Math.round((correctKeystrokes / totalKeystrokes) * 100)
     : 100;
@@ -264,8 +287,7 @@ function finish() {
     timerId = null;
   }
   const elapsed = (performance.now() - startTime) / 1000;
-  const minutes = elapsed / 60;
-  const wpm = minutes > 0 ? Math.round((correctKeystrokes / 5) / minutes) : 0;
+  const wpm = computeSpeed(elapsed);
   const acc = totalKeystrokes > 0
     ? Math.round((correctKeystrokes / totalKeystrokes) * 100)
     : 100;
