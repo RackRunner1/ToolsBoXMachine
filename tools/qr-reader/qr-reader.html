@@ -294,50 +294,6 @@
         overflow: auto;
       }
 
-      .qr-tips {
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        list-style: none;
-        color: #94a3b8;
-        font-size: 0.82rem;
-        line-height: 1.45;
-      }
-
-      .qr-tips li {
-        position: relative;
-        padding-left: 1rem;
-      }
-
-      .qr-tips li::before {
-        content: "";
-        position: absolute;
-        top: 0.45em;
-        left: 0;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--primary-color);
-      }
-
-      .qr-privacy {
-        display: flex;
-        gap: 0.6rem;
-        align-items: flex-start;
-        padding: 0.8rem;
-        border: 1px solid rgba(34, 197, 94, 0.2);
-        border-radius: 0.75rem;
-        background: rgba(34, 197, 94, 0.06);
-        color: #86efac;
-        font-size: 0.78rem;
-        line-height: 1.45;
-      }
-
-      .qr-privacy svg {
-        flex: 0 0 auto;
-        margin-top: 0.1rem;
-      }
-
       .qr-dropzone {
         padding: 1.5rem 1rem;
       }
@@ -689,35 +645,6 @@
           </div>
         </div>
 
-        <div class="sidebar-section">
-          <h3>2. What we detect</h3>
-          <ul class="qr-tips">
-            <li>URLs and website links</li>
-            <li>Wi-Fi network names and passwords</li>
-            <li>Contacts, phone numbers, emails and SMS</li>
-            <li>Locations, calendar events and one-time passwords</li>
-            <li>Plain text and anything else</li>
-          </ul>
-        </div>
-
-        <div class="qr-privacy">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-          <span>Everything is decoded locally. Your images never leave your device.</span>
-        </div>
       </div>
 
       <div class="blur-main">
