@@ -34,6 +34,14 @@
       "tags": ["qr", "code", "barcode", "link"]
     },
     {
+      "id": "qr-reader",
+      "name": "QR Code Reader",
+      "description": "Scan and decode QR codes to reveal their type and content",
+      "url": "/tools/qr-reader/qr-reader",
+      "category": "utility",
+      "tags": ["qr", "reader", "scanner", "decode", "wifi", "url"]
+    },
+    {
       "id": "pomodoro-timer",
       "name": "Pomodoro Timer",
       "description": "Stay focused with timed work sessions",

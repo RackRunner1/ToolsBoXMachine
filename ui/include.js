@@ -141,6 +141,7 @@ const TOOL_LAYOUTS = {
   note: { selector: ".notes-layout", contentBox: true },
   password: { selector: ".blur-tool-layout", contentBox: true },
   qr: { selector: ".blur-tool-layout", contentBox: true },
+  "qr-reader": { selector: ".blur-tool-layout", contentBox: true },
   timer: { selector: ".blur-tool-layout", contentBox: true },
 };
 

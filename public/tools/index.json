@@ -219,6 +219,20 @@
       }
     },
     {
+      "id": "qr-reader",
+      "name": "QR Code Reader",
+      "emoji": "🔍",
+      "description": "Scan and decode QR codes to see what is inside",
+      "url": "/tools/qr-reader/qr-reader",
+      "category": "utility",
+      "clientSide": true,
+      "keywords": ["qr", "reader", "scanner", "scan", "decode", "wifi", "url", "barcode", "camera", "image"],
+      "details": {
+        "Input": "QR code image, clipboard paste, or camera feed",
+        "Output": "Detected QR type and decoded content"
+      }
+    },
+    {
       "id": "timer",
       "name": "Pomodoro Timer",
       "emoji": "⏱️",
@@ -313,7 +327,8 @@
     "new-year-countdown": ["clock", "timer", "note"],
     "note": ["emoji", "keyboard-speed", "timer", "calculator"],
     "password": ["blur", "qr"],
-    "qr": ["blur", "password", "note"],
+    "qr": ["qr-reader", "blur", "password", "note"],
+    "qr-reader": ["qr", "blur", "note"],
     "timer": ["clock", "new-year-countdown", "keyboard-speed", "note"]
   }
 }

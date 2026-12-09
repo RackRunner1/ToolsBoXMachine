@@ -31,6 +31,7 @@ No `package.json`, no build step, no dependencies. Open `index.html` in a browse
 | Calculator | Perform basic arithmetic calculations |
 | Password Generator | Generate secure passwords or passphrases |
 | QR Code Generator | Create custom QR codes for any link or text |
+| QR Code Reader | Scan and decode QR codes to see what is inside |
 | Pomodoro Timer | Stay focused with timed work sessions |
 | Emoji Keyboard | Browse and copy emojis with one click |
 | Notes | Create, save, and manage notes locally |
@@ -54,6 +55,7 @@ tbxm/
 │   ├── note/
 │   ├── password-gen/
 │   ├── qr-gen/
+│   ├── qr-reader/
 │   └── timer/
 ├── pages/                  # Static pages (about, privacy, terms, philosophy)
 ├── public/                 # Machine-readable endpoints (JSON, MCP, agent-skills)

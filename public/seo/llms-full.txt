@@ -41,6 +41,14 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 - **Input:** URL or text
 - **Output:** QR code image (downloadable)
 
+### QR Code Reader
+- **URL:** /tools/qr-reader/qr-reader
+- **Description:** Scan and decode QR codes to see what is inside
+- **Category:** Utility
+- **Client-side:** Yes
+- **Input:** QR code image, clipboard paste, or camera feed
+- **Output:** Detected QR type and decoded content
+
 ### Pomodoro Timer
 - **URL:** /tools/timer/timer
 - **Description:** Stay focused with timed work sessions

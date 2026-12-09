@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Upload, paste, or scan a QR code to see exactly what it contains. Detect URLs, Wi-Fi networks, contacts, events and more. Free and private, runs in your browser."
+    />
+    <title>QR Code Reader: Scan &amp; Decode QR Codes (TBXM)</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="QR Code Reader: Scan &amp; Decode QR Codes (TBXM)" />
+    <meta property="og:url" content="https://www.tbxm.org/tools/qr-reader/qr-reader" />
+    <meta property="og:image" content="https://www.tbxm.org/og/qr-reader.png" />
+    <meta
+      property="og:description"
+      content="🔍 Scan and decode QR codes to see the URL, Wi-Fi details, contact or text hidden inside."
+    />
+
+    <link rel="icon" href="../../.assets/logo/fav.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../style.css" />
+
+    <style>
+      .qr-reader-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        padding: 1rem;
+        border: 2px dashed var(--card-border);
+        border-radius: 1rem;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 45%),
+          rgba(15, 23, 42, 0.45);
+        overflow: hidden;
+        transition:
+          border-color 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .qr-reader-stage.dragover {
+        border-color: var(--primary-color);
+        background: rgba(59, 130, 246, 0.1);
+      }
+
+      .qr-reader-stage.has-image,
+      .qr-reader-stage.camera-active {
+        min-height: 0;
+        border-style: solid;
+        border-color: rgba(59, 130, 246, 0.35);
+        background: #0b1220;
+      }
+
+      .qr-reader-stage canvas,
+      .qr-reader-stage video {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 560px;
+        object-fit: contain;
+        border-radius: 0.75rem;
+        background: #fff;
+        cursor: default;
+      }
+
+      .qr-reader-stage video {
+        background: #000;
+      }
+
+      .qr-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        padding: 2rem 1rem;
+        color: #64748b;
+        text-align: center;
+      }
+
+      .qr-empty-state svg {
+        color: #334155;
+      }
+
+      .qr-empty-state strong {
+        color: #94a3b8;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .qr-empty-state p {
+        max-width: 34ch;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .qr-reader-stage [hidden] {
+        display: none;
+      }
+
+      .qr-status {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        padding: 0 0.25rem;
+        color: #94a3b8;
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+
+      .qr-status::before {
+        content: "";
+        flex: 0 0 auto;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #475569;
+      }
+
+      .qr-status.success {
+        color: #86efac;
+      }
+
+      .qr-status.success::before {
+        background: #22c55e;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+      }
+
+      .qr-status.error {
+        color: #fca5a5;
+      }
+
+      .qr-status.error::before {
+        background: #ef4444;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+      }
+
+      .qr-result {
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--card-border);
+        animation: fadeIn 0.35s ease-out;
+      }
+
+      .qr-result-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .qr-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        background: rgba(59, 130, 246, 0.12);
+        color: #bfdbfe;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .qr-badge-emoji {
+        font-size: 0.95rem;
+        line-height: 1;
+      }
+
+      .qr-result-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .qr-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .qr-action:hover {
+        background: rgba(59, 130, 246, 0.15);
+        border-color: rgba(59, 130, 246, 0.45);
+        color: #dbeafe;
+      }
+
+      .qr-action[hidden] {
+        display: none;
+      }
+
+      .qr-fields {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 0.7rem 1rem;
+        margin-top: 1.1rem;
+      }
+
+      .qr-field-label {
+        padding-top: 0.12rem;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .qr-field-value {
+        color: #e2e8f0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .qr-field-value.multiline {
+        white-space: pre-wrap;
+      }
+
+      .qr-field-value.mono {
+        display: inline-block;
+        padding: 0.3rem 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.45rem;
+        background: rgba(2, 6, 23, 0.65);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+      }
+
+      .qr-field-value a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+
+      .qr-field-value a:hover {
+        text-decoration: underline;
+      }
+
+      .qr-raw {
+        margin-top: 1.1rem;
+        border: 1px solid var(--card-border);
+        border-radius: 0.75rem;
+        background: rgba(2, 6, 23, 0.35);
+        overflow: hidden;
+      }
+
+      .qr-raw summary {
+        padding: 0.7rem 0.85rem;
+        color: #94a3b8;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .qr-raw summary:hover {
+        color: #cbd5e1;
+      }
+
+      .qr-raw pre {
+        margin: 0;
+        padding: 0 0.85rem 0.85rem;
+        color: #cbd5e1;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 220px;
+        overflow: auto;
+      }
+
+      .qr-tips {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        list-style: none;
+        color: #94a3b8;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .qr-tips li {
+        position: relative;
+        padding-left: 1rem;
+      }
+
+      .qr-tips li::before {
+        content: "";
+        position: absolute;
+        top: 0.45em;
+        left: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--primary-color);
+      }
+
+      .qr-privacy {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        padding: 0.8rem;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        border-radius: 0.75rem;
+        background: rgba(34, 197, 94, 0.06);
+        color: #86efac;
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .qr-privacy svg {
+        flex: 0 0 auto;
+        margin-top: 0.1rem;
+      }
+
+      .qr-dropzone {
+        padding: 1.5rem 1rem;
+      }
+
+      .qr-dropzone small {
+        color: #64748b;
+        font-size: 0.72rem;
+        line-height: 1.4;
+      }
+
+      .qr-sidebar-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-top: 0.85rem;
+      }
+
+      .qr-sidebar-actions .btn {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      #camera-btn.active {
+        background: #7f1d1d;
+      }
+
+      #camera-btn.active:hover {
+        background: #991b1b;
+      }
+
+      @media (max-width: 768px) {
+        .qr-reader-stage {
+          min-height: 240px;
+        }
+        .qr-fields {
+          grid-template-columns: 1fr;
+          gap: 0.15rem;
+        }
+        .qr-field-label {
+          margin-top: 0.55rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .qr-reader-stage {
+          padding: 0.5rem;
+          border-radius: 0.85rem;
+        }
+        .qr-empty-state {
+          padding: 1.25rem 0.75rem;
+        }
+        .qr-result-actions {
+          width: 100%;
+        }
+        .qr-action {
+          flex: 1;
+        }
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "QR Code Reader",
+        "url": "https://www.tbxm.org/tools/qr-reader/qr-reader",
+        "description": "Scan and decode QR codes to identify their type and reveal their content.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Person", "name": "RackRunner" }
+      }
+    </script>
+    <meta
+      name="description"
+      content="Scan and decode QR codes to see what they contain: URLs, Wi-Fi networks, contacts, events, and more. Free, no signup, runs in your browser."
+    />
+    <meta name="content-signal" content="ai-train, ai-input, search" />
+    <link rel="canonical" href="https://www.tbxm.org/tools/qr-reader/qr-reader" />
+    <meta property="og:site_name" content="ToolsBoXMachine" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QR Code Reader: Scan &amp; Decode QR Codes (TBXM)" />
+    <meta name="twitter:image" content="https://www.tbxm.org/og/qr-reader.png" />
+    <meta
+      name="twitter:description"
+      content="🔍 Scan and decode QR codes to see the URL, Wi-Fi details, contact or text hidden inside."
+    />
+  </head>
+
+  <body class="tool-page">
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+      <h1 class="page-title">QR Code Reader</h1>
+      <p class="subtitle">Scan a QR code to reveal exactly what is hidden inside.</p>
+    </div>
+
+    <div class="blur-tool-layout">
+      <div class="blur-sidebar">
+        <div class="sidebar-section">
+          <h3>1. Add a QR code</h3>
+
+          <label
+            class="custom-file-upload qr-dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="7" height="7" x="3" y="3" rx="1" />
+              <rect width="7" height="7" x="14" y="3" rx="1" />
+              <rect width="7" height="7" x="3" y="14" rx="1" />
+              <path d="M14 14h3v3h-3z" />
+              <path d="M20 14v.01M14 20v.01M17 20h3M20 17v3" />
+            </svg>
+            <span>Drop a QR image here</span>
+            <small>or click to browse — PNG, JPG, WebP, GIF</small>
+            <input type="file" id="file-input" accept="image/*" />
+          </label>
+
+          <div class="qr-sidebar-actions">
+            <button class="btn btn-secondary" id="paste-btn" type="button">
+              Paste from clipboard
+            </button>
+            <button class="btn btn-secondary" id="camera-btn" type="button">
+              Use camera
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>2. What we detect</h3>
+          <ul class="qr-tips">
+            <li>URLs and website links</li>
+            <li>Wi-Fi network names and passwords</li>
+            <li>Contacts, phone numbers, emails and SMS</li>
+            <li>Locations, calendar events and one-time passwords</li>
+            <li>Plain text and anything else</li>
+          </ul>
+        </div>
+
+        <div class="qr-privacy">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>Everything is decoded locally. Your images never leave your device.</span>
+        </div>
+      </div>
+
+      <div class="blur-main">
+        <div id="qr-stage" class="qr-reader-stage">
+          <div id="qr-empty" class="qr-empty-state">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+              <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+              <rect width="7" height="7" x="8.5" y="8.5" rx="1" />
+            </svg>
+            <strong>Your QR code will appear here</strong>
+            <p>Upload an image, paste it from your clipboard, or use your camera to scan it.</p>
+          </div>
+
+          <canvas id="qr-canvas" hidden></canvas>
+          <video id="qr-video" playsinline muted autoplay hidden></video>
+        </div>
+
+        <div id="qr-status" class="qr-status" role="status" aria-live="polite">
+          Waiting for a QR code…
+        </div>
+
+        <section id="qr-result" class="qr-result" hidden aria-live="polite">
+          <div class="qr-result-header">
+            <span class="qr-badge">
+              <span class="qr-badge-emoji" id="type-emoji" aria-hidden="true">🔎</span>
+              <span id="type-label">Unknown</span>
+            </span>
+            <div class="qr-result-actions">
+              <a
+                class="qr-action"
+                id="open-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Open link
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M10 14 21 3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+              </a>
+              <button class="qr-action" id="copy-raw" type="button">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span id="copy-raw-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="qr-fields" class="qr-fields"></div>
+
+          <details class="qr-raw">
+            <summary>Raw QR content</summary>
+            <pre id="qr-raw-content"></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="./jsqr.js"></script>
+    <script type="module" src="./qr-reader.js"></script>
+    <script src="/ui/include.js"></script>
+    <script src="/ui/navbar.js"></script>
+  </body>
+</html>
