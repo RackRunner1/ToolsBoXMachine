@@ -43,16 +43,14 @@
         background: rgba(59, 130, 246, 0.1);
       }
 
-      .qr-reader-stage.has-image,
-      .qr-reader-stage.camera-active {
+      .qr-reader-stage.has-image {
         min-height: 0;
         border-style: solid;
         border-color: rgba(59, 130, 246, 0.35);
         background: #0b1220;
       }
 
-      .qr-reader-stage canvas,
-      .qr-reader-stage video {
+      .qr-reader-stage canvas {
         display: block;
         width: auto;
         max-width: 100%;
@@ -64,8 +62,15 @@
         cursor: default;
       }
 
-      .qr-reader-stage video {
-        background: #000;
+      .qr-reader-stage.regenerated {
+        padding: 1.5rem;
+        border-color: #ffffff;
+        background: #ffffff;
+      }
+
+      .qr-reader-stage.regenerated canvas {
+        border-radius: 0;
+        background: #ffffff;
       }
 
       .qr-empty-state {
@@ -364,6 +369,198 @@
         background: #991b1b;
       }
 
+      body.qr-modal-open {
+        overflow: hidden;
+      }
+
+      .qr-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: rgba(2, 6, 23, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        animation: fadeIn 0.2s ease-out;
+      }
+
+      .qr-modal[hidden] {
+        display: none;
+      }
+
+      .qr-modal-card {
+        width: min(640px, 100%);
+        max-height: calc(100vh - 3rem);
+        overflow: auto;
+        border: 1px solid rgba(96, 165, 250, 0.28);
+        border-radius: 1.25rem;
+        background:
+          radial-gradient(120% 120% at 0% 0%, rgba(59, 130, 246, 0.12), transparent 55%),
+          var(--card-bg);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+
+      .qr-modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .qr-modal-head h2 {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .qr-modal-head p {
+        margin-top: 0.2rem;
+        color: #94a3b8;
+        font-size: 0.8rem;
+      }
+
+      .qr-modal-close {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .qr-modal-close:hover {
+        border-color: rgba(239, 68, 68, 0.45);
+        background: rgba(239, 68, 68, 0.12);
+        color: #fca5a5;
+      }
+
+      .qr-modal-view {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .qr-modal-view video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #000;
+      }
+
+      .qr-scan-frame {
+        position: absolute;
+        width: min(56%, 280px);
+        aspect-ratio: 1;
+        border: 2px solid rgba(96, 165, 250, 0.7);
+        border-radius: 1rem;
+        box-shadow:
+          0 0 0 100vmax rgba(2, 6, 23, 0.34),
+          0 0 26px rgba(59, 130, 246, 0.45);
+        pointer-events: none;
+      }
+
+      .qr-scan-frame::after {
+        content: "";
+        position: absolute;
+        right: 8%;
+        left: 8%;
+        top: 12%;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #93c5fd, transparent);
+        box-shadow: 0 0 10px rgba(147, 197, 253, 0.8);
+        animation: qrScanLine 2.4s ease-in-out infinite;
+      }
+
+      @keyframes qrScanLine {
+        0%,
+        100% {
+          top: 10%;
+          opacity: 0.25;
+        }
+        50% {
+          top: 88%;
+          opacity: 1;
+        }
+      }
+
+      .qr-camera-loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        background: rgba(2, 6, 23, 0.55);
+        color: #cbd5e1;
+        font-size: 0.85rem;
+      }
+
+      .qr-camera-loading[hidden] {
+        display: none;
+      }
+
+      .qr-spinner {
+        width: 28px;
+        height: 28px;
+        border: 3px solid rgba(147, 197, 253, 0.25);
+        border-top-color: #60a5fa;
+        border-radius: 50%;
+        animation: qrSpin 0.8s linear infinite;
+      }
+
+      @keyframes qrSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .qr-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .qr-modal-footer p {
+        color: #94a3b8;
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+
+      .qr-modal-footer .btn {
+        flex: 0 0 auto;
+        padding: 0.65rem 1rem;
+        font-size: 0.85rem;
+      }
+
       @media (max-width: 768px) {
         .qr-reader-stage {
           min-height: 240px;
@@ -382,6 +579,9 @@
           padding: 0.5rem;
           border-radius: 0.85rem;
         }
+        .qr-reader-stage.regenerated {
+          padding: 1rem;
+        }
         .qr-empty-state {
           padding: 1.25rem 0.75rem;
         }
@@ -390,6 +590,20 @@
         }
         .qr-action {
           flex: 1;
+        }
+        .qr-modal {
+          padding: 0.75rem;
+        }
+        .qr-modal-head,
+        .qr-modal-footer {
+          padding: 0.85rem 1rem;
+        }
+        .qr-modal-footer {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .qr-modal-footer .btn {
+          width: 100%;
         }
       }
     </style>
@@ -532,7 +746,6 @@
           </div>
 
           <canvas id="qr-canvas" hidden></canvas>
-          <video id="qr-video" playsinline muted autoplay hidden></video>
         </div>
 
         <div id="qr-status" class="qr-status" role="status" aria-live="polite">
@@ -600,6 +813,62 @@
             <pre id="qr-raw-content"></pre>
           </details>
         </section>
+      </div>
+    </div>
+
+    <div
+      id="camera-modal"
+      class="qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="camera-modal-title"
+      hidden
+    >
+      <div class="qr-modal-card">
+        <div class="qr-modal-head">
+          <div>
+            <h2 id="camera-modal-title">Scan with camera</h2>
+            <p>Point your camera at a QR code. The video never leaves your device.</p>
+          </div>
+          <button
+            id="camera-close"
+            class="qr-modal-close"
+            type="button"
+            aria-label="Close camera"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="qr-modal-view">
+          <video id="qr-video" playsinline muted autoplay></video>
+          <div class="qr-scan-frame" aria-hidden="true"></div>
+          <div id="camera-loading" class="qr-camera-loading">
+            <span class="qr-spinner" aria-hidden="true"></span>
+            <span>Waiting for camera…</span>
+          </div>
+        </div>
+
+        <div class="qr-modal-footer">
+          <p id="camera-hint" aria-live="polite">Point the camera at a QR code…</p>
+          <button id="camera-stop" class="btn btn-secondary" type="button">
+            Stop camera
+          </button>
+        </div>
       </div>
     </div>
 

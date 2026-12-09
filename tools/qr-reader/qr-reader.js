@@ -1,5 +1,8 @@
 /* QR Code Reader — decodes QR images and camera frames entirely in the browser. */
 
+import { encodeQR } from "../qr-gen/qr-encoder.js";
+import { renderQR } from "../qr-gen/qr-render.js";
+
 const fileInput = document.getElementById("file-input");
 const dropzone = document.getElementById("dropzone");
 const stage = document.getElementById("qr-stage");
@@ -17,6 +20,11 @@ const copyRawBtn = document.getElementById("copy-raw");
 const copyRawLabel = document.getElementById("copy-raw-label");
 const pasteBtn = document.getElementById("paste-btn");
 const cameraBtn = document.getElementById("camera-btn");
+const cameraModal = document.getElementById("camera-modal");
+const cameraClose = document.getElementById("camera-close");
+const cameraStop = document.getElementById("camera-stop");
+const cameraHint = document.getElementById("camera-hint");
+const cameraLoading = document.getElementById("camera-loading");
 
 const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const scratchCanvas = document.createElement("canvas");
@@ -24,11 +32,14 @@ const scratchCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
 
 const MAX_DECODE_SIZE = 2400;
 const CAMERA_SCAN_INTERVAL = 110;
+const REGENERATED_QR_SIZE = 640;
 
 let cameraStream = null;
 let scanFrameId = 0;
 let lastScanTime = 0;
 let cameraLoopActive = false;
+let cameraRequestToken = 0;
+let statusBeforeCamera = "";
 let hasPreview = false;
 let currentResult = null;
 
@@ -103,7 +114,7 @@ function renderResult(result) {
     addField(field.label, field.value, field);
   });
 
-  rawContent.textContent = result.raw;
+  rawContent.textContent = result.raw || "(empty)";
 
   const href = result.openHref && safeHref(result.openHref);
   if (href) {
@@ -204,6 +215,8 @@ function decodeImage(source, width, height) {
     return;
   }
 
+  stage.classList.remove("regenerated");
+
   const { scale } = drawFrame(source, width, height);
   let result = decodeCanvas(canvas.width, canvas.height);
 
@@ -242,6 +255,7 @@ async function decodeFile(file) {
   }
 
   stopCamera();
+  if (!cameraModal.hidden) closeCameraModal(false);
 
   const objectUrl = URL.createObjectURL(file);
   const image = new Image();
@@ -264,8 +278,21 @@ async function decodeFile(file) {
 /* Camera scanning                                                     */
 /* ------------------------------------------------------------------ */
 
+function openCameraModal() {
+  statusBeforeCamera = statusEl.textContent;
+  cameraModal.hidden = false;
+  document.body.classList.add("qr-modal-open");
+  cameraBtn.classList.add("active");
+  cameraBtn.textContent = "Camera open";
+  cameraHint.textContent = "Requesting camera access…";
+  cameraLoading.hidden = false;
+  cameraClose.focus();
+}
+
 function stopCamera() {
+  cameraRequestToken += 1;
   cameraLoopActive = false;
+
   if (scanFrameId) {
     cancelAnimationFrame(scanFrameId);
     scanFrameId = 0;
@@ -277,17 +304,65 @@ function stopCamera() {
   }
 
   if (video.srcObject) video.srcObject = null;
-  video.hidden = true;
-  stage.classList.remove("camera-active");
-
-  cameraBtn.textContent = "Use camera";
-  cameraBtn.classList.remove("active");
-
-  if (hasPreview) {
-    showEmptyState(false);
-  } else {
-    showEmptyState(true);
+  try {
+    video.pause();
+  } catch {
+    // The video may not have started yet.
   }
+  cameraLoading.hidden = true;
+}
+
+function closeCameraModal(restoreStatus = true) {
+  const wasOpen = !cameraModal.hidden;
+  stopCamera();
+
+  cameraModal.hidden = true;
+  document.body.classList.remove("qr-modal-open");
+  cameraBtn.classList.remove("active");
+  cameraBtn.textContent = "Use camera";
+
+  if (wasOpen && restoreStatus) {
+    setStatus(statusBeforeCamera || "Waiting for a QR code…");
+  }
+
+  if (wasOpen) cameraBtn.focus({ preventScroll: true });
+}
+
+function renderRegeneratedQR(raw) {
+  let modules;
+  try {
+    modules = encodeQR(raw, "Q");
+  } catch {
+    try {
+      modules = encodeQR(raw, "L");
+    } catch {
+      return false;
+    }
+  }
+
+  const qr = renderQR(modules, {
+    size: REGENERATED_QR_SIZE,
+    margin: 40,
+    bgColor: "#ffffff",
+    dotsColor: "#000000",
+    dotsType: "square",
+    cornersSquareType: "square",
+    cornersSquareColor: "#000000",
+    cornersDotType: "square",
+    cornersDotColor: "#000000",
+    logo: null,
+    logoMargin: 0,
+  });
+
+  canvas.width = qr.canvas.width;
+  canvas.height = qr.canvas.height;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(qr.canvas, 0, 0);
+
+  stage.classList.add("regenerated");
+  setStageImageMode();
+  return true;
 }
 
 async function startCamera() {
@@ -305,10 +380,14 @@ async function startCamera() {
   }
 
   stopCamera();
-  setStatus("Requesting camera access…");
+  openCameraModal();
 
+  const token = ++cameraRequestToken;
+  setStatus("Camera open — point it at a QR code…");
+
+  let stream;
   try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
         facingMode: { ideal: "environment" },
@@ -317,24 +396,27 @@ async function startCamera() {
       },
     });
   } catch (error) {
+    if (token !== cameraRequestToken) return;
+
     const denied = error && (error.name === "NotAllowedError" || error.name === "SecurityError");
+    closeCameraModal(false);
     setStatus(
       denied
         ? "Camera access was denied. Allow it in your browser settings, or upload an image instead."
         : "No camera could be started. Upload an image or paste one instead.",
       "error"
     );
-    cameraStream = null;
     return;
   }
 
+  if (token !== cameraRequestToken || cameraModal.hidden) {
+    stream.getTracks().forEach((track) => track.stop());
+    return;
+  }
+
+  cameraStream = stream;
   video.srcObject = cameraStream;
-  video.hidden = false;
-  canvas.hidden = true;
-  emptyState.hidden = true;
-  stage.classList.add("camera-active");
-  cameraBtn.textContent = "Stop camera";
-  cameraBtn.classList.add("active");
+  cameraHint.textContent = "Point the camera at a QR code…";
 
   try {
     await video.play();
@@ -342,7 +424,9 @@ async function startCamera() {
     // Some browsers start playback on their own; scanning will start once there is a frame.
   }
 
-  setStatus("Point the camera at a QR code…");
+  if (token !== cameraRequestToken || cameraModal.hidden) return;
+
+  cameraLoading.hidden = true;
   cameraLoopActive = true;
   lastScanTime = 0;
   scanFrameId = requestAnimationFrame(scanCameraFrame);
@@ -376,22 +460,25 @@ function scanCameraFrame(timestamp) {
 
   if (!result) return;
 
-  // Freeze the detected frame into the visible canvas, then stop the camera.
   cameraLoopActive = false;
-  const frameWidth = width;
-  const frameHeight = height;
-  canvas.width = frameWidth;
-  canvas.height = frameHeight;
-  ctx.drawImage(video, 0, 0, frameWidth, frameHeight);
-  drawLocationOverlay(result.location, frameWidth, frameHeight);
+  closeCameraModal(false);
 
-  setStageImageMode();
-  stopCamera();
-  renderResult(parsePayload(result.data));
+  const parsed = parsePayload(result.data);
+  const rebuilt = renderRegeneratedQR(parsed.raw);
+  renderResult(parsed);
+
+  if (rebuilt) {
+    setStatus(`QR code scanned: ${parsed.label}. QR code regenerated.`, "success");
+  } else {
+    setStatus(
+      "QR code scanned, but its content is too large to rebuild as a QR code.",
+      "error"
+    );
+  }
 }
 
 function toggleCamera() {
-  if (cameraStream || cameraLoopActive) stopCamera();
+  if (!cameraModal.hidden) closeCameraModal(true);
   else startCamera();
 }
 
@@ -967,8 +1054,8 @@ function parsePayload(raw) {
     type: "text",
     label: value ? "Text / other" : "Empty QR code",
     emoji: "📝",
-    fields: value ? [{ label: "Content", value: raw, multiline: true }] : [],
-    raw: raw || "(empty)",
+    fields: value ? [{ label: "Content", value, multiline: true }] : [],
+    raw: value,
   };
 }
 
@@ -991,6 +1078,18 @@ dropzone.addEventListener("keydown", (event) => {
 pasteBtn.addEventListener("click", pasteFromClipboard);
 
 cameraBtn.addEventListener("click", toggleCamera);
+
+cameraClose.addEventListener("click", () => closeCameraModal(true));
+
+cameraStop.addEventListener("click", () => closeCameraModal(true));
+
+cameraModal.addEventListener("click", (event) => {
+  if (event.target === cameraModal) closeCameraModal(true);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !cameraModal.hidden) closeCameraModal(true);
+});
 
 copyRawBtn.addEventListener("click", async () => {
   if (!currentResult) return;
@@ -1023,7 +1122,10 @@ stage.addEventListener("click", () => {
   if (!hasPreview && !cameraLoopActive) fileInput.click();
 });
 
-window.addEventListener("pagehide", stopCamera);
+window.addEventListener("pagehide", () => {
+  if (!cameraModal.hidden) closeCameraModal(false);
+  else stopCamera();
+});
 
 resetResult();
 setStatus("Waiting for a QR code…");
