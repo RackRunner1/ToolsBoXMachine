@@ -322,7 +322,6 @@
     "blur": ["password", "qr"],
     "calculator": ["note"],
     "clock": ["timer", "new-year-countdown"],
-    "emoji": ["note", "keyboard-speed"],
     "keyboard-speed": ["note", "emoji"],
     "new-year-countdown": ["clock", "timer", "note"],
     "note": ["emoji", "keyboard-speed", "timer", "calculator"],
