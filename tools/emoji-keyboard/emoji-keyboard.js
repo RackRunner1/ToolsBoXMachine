@@ -356,11 +356,19 @@ document.getElementById("tab-arrow-right").addEventListener("click", () => {
   tabsContainer.scrollBy({ left: 200, behavior: "smooth" });
 });
 
+function scrollGridIntoView() {
+  // The navbar is fixed, so leave room for it (plus a little breathing space)
+  // instead of aligning the grid with the very top of the viewport.
+  const navbarHeight = document.querySelector(".navbar")?.offsetHeight || 0;
+  const top = grid.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
+  window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+}
+
 function changePage(delta) {
   currentPage = clamp(currentPage + delta, 0, view.totalPages - 1);
   if (view.isAll) setUrlPage(currentPage);
   renderView();
-  grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollGridIntoView();
 }
 
 pagerPrev.addEventListener("click", () => changePage(-1));
