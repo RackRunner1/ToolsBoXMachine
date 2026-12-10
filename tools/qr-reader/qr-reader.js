@@ -495,6 +495,11 @@ function scanCameraFrame(timestamp) {
 
   if (!result) return;
 
+  // jsQR can report a bogus, empty decode when the camera sees no QR code
+  // (e.g. a dark or low-contrast scene). Keep scanning instead of showing the
+  // "Empty QR code" result and stopping the camera loop.
+  if (!result.data || !result.data.trim()) return;
+
   cameraLoopActive = false;
   closeCameraModal();
   showDecodedResult(result.data);
