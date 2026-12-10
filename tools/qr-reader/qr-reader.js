@@ -9,7 +9,6 @@ const stage = document.getElementById("qr-stage");
 const canvas = document.getElementById("qr-canvas");
 const video = document.getElementById("qr-video");
 const emptyState = document.getElementById("qr-empty");
-const statusEl = document.getElementById("qr-status");
 const resultEl = document.getElementById("qr-result");
 const typeEmoji = document.getElementById("type-emoji");
 const typeLabel = document.getElementById("type-label");
@@ -25,6 +24,9 @@ const cameraClose = document.getElementById("camera-close");
 const cameraStop = document.getElementById("camera-stop");
 const cameraHint = document.getElementById("camera-hint");
 const cameraLoading = document.getElementById("camera-loading");
+const errorModal = document.getElementById("error-modal");
+const errorMessage = document.getElementById("error-modal-message");
+const errorClose = document.getElementById("error-close");
 
 const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const scratchCanvas = document.createElement("canvas");
@@ -39,18 +41,44 @@ let scanFrameId = 0;
 let lastScanTime = 0;
 let cameraLoopActive = false;
 let cameraRequestToken = 0;
-let statusBeforeCamera = "";
+let errorReturnFocus = null;
 let hasPreview = false;
 let currentResult = null;
 
 /* ------------------------------------------------------------------ */
-/* Status and result rendering                                         */
+/* Error modal                                                         */
 /* ------------------------------------------------------------------ */
 
-function setStatus(message, state = "") {
-  statusEl.textContent = message;
-  statusEl.className = "qr-status" + (state ? ` ${state}` : "");
+function showError(message) {
+  errorMessage.textContent = message;
+
+  if (errorModal.hidden) {
+    errorReturnFocus = document.activeElement;
+    errorModal.hidden = false;
+    document.body.classList.add("qr-modal-open");
+  }
+
+  errorClose.focus();
 }
+
+function closeErrorModal() {
+  if (errorModal.hidden) return;
+
+  errorModal.hidden = true;
+  // The camera modal shares the body lock, so only release it when both are closed.
+  if (cameraModal.hidden) document.body.classList.remove("qr-modal-open");
+
+  if (errorReturnFocus && typeof errorReturnFocus.focus === "function") {
+    errorReturnFocus.focus({ preventScroll: true });
+  }
+  errorReturnFocus = null;
+
+  if (!cameraModal.hidden) cameraClose.focus({ preventScroll: true });
+}
+
+/* ------------------------------------------------------------------ */
+/* Status and result rendering                                         */
+/* ------------------------------------------------------------------ */
 
 function showEmptyState(show) {
   emptyState.hidden = !show;
@@ -126,7 +154,6 @@ function renderResult(result) {
   }
 
   resultEl.hidden = false;
-  setStatus(`QR code detected: ${result.label}.`, "success");
 }
 
 function resetResult() {
@@ -208,9 +235,8 @@ function drawLocationOverlay(location, width, height) {
 
 function decodeImage(source, width, height) {
   if (!jsQRAvailable()) {
-    setStatus(
-      "The QR decoder could not be loaded. Please reload the page and try again.",
-      "error"
+    showError(
+      "The QR decoder could not be loaded. Please reload the page and try again."
     );
     return;
   }
@@ -234,9 +260,8 @@ function decodeImage(source, width, height) {
   if (!result) {
     setStageImageMode();
     resetResult();
-    setStatus(
-      "No QR code found in this image. Make sure the code is sharp, well lit, and fully visible.",
-      "error"
+    showError(
+      "No QR code found in this image. Make sure the code is sharp, well lit, and fully visible."
     );
     return;
   }
@@ -248,12 +273,12 @@ async function decodeFile(file) {
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    setStatus("That file is not an image. Please choose a PNG, JPG, WebP, or GIF.", "error");
+    showError("That file is not an image. Please choose a PNG, JPG, WebP, or GIF.");
     return;
   }
 
   stopCamera();
-  if (!cameraModal.hidden) closeCameraModal(false);
+  if (!cameraModal.hidden) closeCameraModal();
 
   const objectUrl = URL.createObjectURL(file);
   const image = new Image();
@@ -265,11 +290,10 @@ async function decodeFile(file) {
 
   image.onerror = () => {
     URL.revokeObjectURL(objectUrl);
-    setStatus("This image could not be opened. Try a different file.", "error");
+    showError("This image could not be opened. Try a different file.");
   };
 
   image.src = objectUrl;
-  setStatus("Decoding image…");
 }
 
 /* ------------------------------------------------------------------ */
@@ -277,7 +301,6 @@ async function decodeFile(file) {
 /* ------------------------------------------------------------------ */
 
 function openCameraModal() {
-  statusBeforeCamera = statusEl.textContent;
   cameraModal.hidden = false;
   document.body.classList.add("qr-modal-open");
   cameraBtn.classList.add("active");
@@ -310,18 +333,15 @@ function stopCamera() {
   cameraLoading.hidden = true;
 }
 
-function closeCameraModal(restoreStatus = true) {
+function closeCameraModal() {
   const wasOpen = !cameraModal.hidden;
   stopCamera();
 
   cameraModal.hidden = true;
-  document.body.classList.remove("qr-modal-open");
+  // The error modal may still be open, so keep the body lock in that case.
+  if (errorModal.hidden) document.body.classList.remove("qr-modal-open");
   cameraBtn.classList.remove("active");
   cameraBtn.textContent = "Use camera";
-
-  if (wasOpen && restoreStatus) {
-    setStatus(statusBeforeCamera || "Waiting for a QR code…");
-  }
 
   if (wasOpen) cameraBtn.focus({ preventScroll: true });
 }
@@ -363,7 +383,7 @@ function renderRegeneratedQR(raw) {
   return true;
 }
 
-function showDecodedResult(raw, { location = null, action = "detected" } = {}) {
+function showDecodedResult(raw, { location = null } = {}) {
   const parsed = parsePayload(raw);
   const rebuilt = renderRegeneratedQR(parsed.raw);
 
@@ -376,27 +396,23 @@ function showDecodedResult(raw, { location = null, action = "detected" } = {}) {
 
   renderResult(parsed);
 
-  if (rebuilt) {
-    setStatus(`QR code ${action}: ${parsed.label}. QR code regenerated.`, "success");
-  } else {
-    setStatus(
-      "QR code detected, but its content is too large to rebuild as a QR code.",
-      "error"
+  if (!rebuilt) {
+    showError(
+      "QR code detected, but its content is too large to rebuild as a QR code."
     );
   }
 }
 
 async function startCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setStatus(
-      "Camera access is not available in this browser. Upload an image or paste one instead.",
-      "error"
+    showError(
+      "Camera access is not available in this browser. Upload an image or paste one instead."
     );
     return;
   }
 
   if (!jsQRAvailable()) {
-    setStatus("The QR decoder could not be loaded. Please reload the page.", "error");
+    showError("The QR decoder could not be loaded. Please reload the page.");
     return;
   }
 
@@ -404,7 +420,6 @@ async function startCamera() {
   openCameraModal();
 
   const token = ++cameraRequestToken;
-  setStatus("Camera open — point it at a QR code…");
 
   let stream;
   try {
@@ -420,12 +435,11 @@ async function startCamera() {
     if (token !== cameraRequestToken) return;
 
     const denied = error && (error.name === "NotAllowedError" || error.name === "SecurityError");
-    closeCameraModal(false);
-    setStatus(
+    closeCameraModal();
+    showError(
       denied
         ? "Camera access was denied. Allow it in your browser settings, or upload an image instead."
-        : "No camera could be started. Upload an image or paste one instead.",
-      "error"
+        : "No camera could be started. Upload an image or paste one instead."
     );
     return;
   }
@@ -482,12 +496,12 @@ function scanCameraFrame(timestamp) {
   if (!result) return;
 
   cameraLoopActive = false;
-  closeCameraModal(false);
-  showDecodedResult(result.data, { action: "scanned" });
+  closeCameraModal();
+  showDecodedResult(result.data);
 }
 
 function toggleCamera() {
-  if (!cameraModal.hidden) closeCameraModal(true);
+  if (!cameraModal.hidden) closeCameraModal();
   else startCamera();
 }
 
@@ -497,7 +511,9 @@ function toggleCamera() {
 
 async function pasteFromClipboard() {
   if (!navigator.clipboard || !navigator.clipboard.read) {
-    setStatus("Clipboard access is not available. Copy the image, then press Ctrl+V (Cmd+V).", "error");
+    showError(
+      "Clipboard access is not available. Copy the image, then press Ctrl+V (Cmd+V)."
+    );
     return;
   }
 
@@ -511,9 +527,9 @@ async function pasteFromClipboard() {
       decodeFile(new File([blob], `clipboard.${extension}`, { type }));
       return;
     }
-    setStatus("No image found on the clipboard. Copy an image first, then try again.", "error");
+    showError("No image found on the clipboard. Copy an image first, then try again.");
   } catch {
-    setStatus("Clipboard access was blocked. Copy the image, then press Ctrl+V (Cmd+V).", "error");
+    showError("Clipboard access was blocked. Copy the image, then press Ctrl+V (Cmd+V).");
   }
 }
 
@@ -1088,16 +1104,24 @@ pasteBtn.addEventListener("click", pasteFromClipboard);
 
 cameraBtn.addEventListener("click", toggleCamera);
 
-cameraClose.addEventListener("click", () => closeCameraModal(true));
+cameraClose.addEventListener("click", () => closeCameraModal());
 
-cameraStop.addEventListener("click", () => closeCameraModal(true));
+cameraStop.addEventListener("click", () => closeCameraModal());
 
 cameraModal.addEventListener("click", (event) => {
-  if (event.target === cameraModal) closeCameraModal(true);
+  if (event.target === cameraModal) closeCameraModal();
+});
+
+errorClose.addEventListener("click", closeErrorModal);
+
+errorModal.addEventListener("click", (event) => {
+  if (event.target === errorModal) closeErrorModal();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !cameraModal.hidden) closeCameraModal(true);
+  if (event.key !== "Escape") return;
+  if (!errorModal.hidden) closeErrorModal();
+  else if (!cameraModal.hidden) closeCameraModal();
 });
 
 copyRawBtn.addEventListener("click", async () => {
@@ -1123,7 +1147,7 @@ copyRawBtn.addEventListener("click", async () => {
       copyRawLabel.textContent = original;
     }, 1600);
   } catch {
-    setStatus("Could not copy to the clipboard. Your browser may have blocked it.", "error");
+    showError("Could not copy to the clipboard. Your browser may have blocked it.");
   }
 });
 
@@ -1132,9 +1156,8 @@ stage.addEventListener("click", () => {
 });
 
 window.addEventListener("pagehide", () => {
-  if (!cameraModal.hidden) closeCameraModal(false);
+  if (!cameraModal.hidden) closeCameraModal();
   else stopCamera();
 });
 
 resetResult();
-setStatus("Waiting for a QR code…");
