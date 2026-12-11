@@ -10,8 +10,6 @@ const canvas = document.getElementById("qr-canvas");
 const video = document.getElementById("qr-video");
 const emptyState = document.getElementById("qr-empty");
 const resultEl = document.getElementById("qr-result");
-const typeEmoji = document.getElementById("type-emoji");
-const typeLabel = document.getElementById("type-label");
 const fieldsEl = document.getElementById("qr-fields");
 const rawContent = document.getElementById("qr-raw-content");
 const openLink = document.getElementById("open-link");
@@ -134,9 +132,6 @@ function addField(label, value, options = {}) {
 function renderResult(result) {
   currentResult = result;
   fieldsEl.textContent = "";
-
-  typeEmoji.textContent = result.emoji || "🔎";
-  typeLabel.textContent = result.label || "Unknown";
 
   result.fields.forEach((field) => {
     addField(field.label, field.value, field);
