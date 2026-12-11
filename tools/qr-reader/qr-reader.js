@@ -335,7 +335,7 @@ function closeCameraModal() {
   // The error modal may still be open, so keep the body lock in that case.
   if (errorModal.hidden) document.body.classList.remove("qr-modal-open");
   cameraBtn.classList.remove("active");
-  cameraBtn.textContent = "Use camera";
+  cameraBtn.textContent = "Or use camera";
 
   if (wasOpen) cameraBtn.focus({ preventScroll: true });
 }
