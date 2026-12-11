@@ -157,6 +157,61 @@
         display: none;
       }
 
+      #copy-raw .copy-icon-wrapper {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        flex: 0 0 auto;
+      }
+
+      #copy-raw .copy-icon-original,
+      #copy-raw .copy-icon-check {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #copy-raw .copy-icon-check {
+        opacity: 0;
+      }
+
+      #copy-raw.copied .copy-icon-original {
+        animation: qrCopyFadeInOut 2s ease-in-out;
+      }
+
+      #copy-raw.copied .copy-icon-check {
+        opacity: 1;
+      }
+
+      #copy-raw.copied .checkmark polyline {
+        stroke-dasharray: 30;
+        stroke-dashoffset: -30;
+        animation: qrCopyDrawCheck 0.8s ease-in-out forwards;
+      }
+
+      @keyframes qrCopyFadeInOut {
+        0% {
+          opacity: 1;
+        }
+        25% {
+          opacity: 0;
+        }
+        75% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes qrCopyDrawCheck {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
       .qr-fields {
         display: grid;
         grid-template-columns: 132px minmax(0, 1fr);
@@ -666,21 +721,40 @@
                 Open link
               </a>
               <button class="qr-action" id="copy-raw" type="button">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
+                <span class="copy-icon-wrapper" aria-hidden="true">
+                  <span class="copy-icon-original">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </span>
+                  <span class="copy-icon-check">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="checkmark"
+                    >
+                      <polyline points="20,6 9,17 4,12" />
+                    </svg>
+                  </span>
+                </span>
                 <span id="copy-raw-label">Copy</span>
               </button>
             </div>

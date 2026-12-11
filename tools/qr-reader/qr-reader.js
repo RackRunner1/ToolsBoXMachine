@@ -1111,10 +1111,12 @@ copyRawBtn.addEventListener("click", async () => {
       document.execCommand("copy");
       helper.remove();
     }
+    copyRawBtn.classList.add("copied");
     copyRawLabel.textContent = "Copied!";
     setTimeout(() => {
+      copyRawBtn.classList.remove("copied");
       copyRawLabel.textContent = original;
-    }, 1600);
+    }, 2000);
   } catch {
     showError("Could not copy to the clipboard. Your browser may have blocked it.");
   }
