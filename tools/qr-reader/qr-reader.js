@@ -15,7 +15,6 @@ const rawContent = document.getElementById("qr-raw-content");
 const openLink = document.getElementById("open-link");
 const copyRawBtn = document.getElementById("copy-raw");
 const copyRawLabel = document.getElementById("copy-raw-label");
-const pasteBtn = document.getElementById("paste-btn");
 const cameraBtn = document.getElementById("camera-btn");
 const cameraModal = document.getElementById("camera-modal");
 const cameraClose = document.getElementById("camera-close");
@@ -508,30 +507,6 @@ function toggleCamera() {
 /* ------------------------------------------------------------------ */
 /* Clipboard and drag & drop                                           */
 /* ------------------------------------------------------------------ */
-
-async function pasteFromClipboard() {
-  if (!navigator.clipboard || !navigator.clipboard.read) {
-    showError(
-      "Clipboard access is not available. Copy the image, then press Ctrl+V (Cmd+V)."
-    );
-    return;
-  }
-
-  try {
-    const items = await navigator.clipboard.read();
-    for (const item of items) {
-      const type = item.types.find((candidate) => candidate.startsWith("image/"));
-      if (!type) continue;
-      const blob = await item.getType(type);
-      const extension = type.split("/")[1] || "png";
-      decodeFile(new File([blob], `clipboard.${extension}`, { type }));
-      return;
-    }
-    showError("No image found on the clipboard. Copy an image first, then try again.");
-  } catch {
-    showError("Clipboard access was blocked. Copy the image, then press Ctrl+V (Cmd+V).");
-  }
-}
 
 dropzone.addEventListener("dragover", (event) => {
   event.preventDefault();
@@ -1099,8 +1074,6 @@ dropzone.addEventListener("keydown", (event) => {
     fileInput.click();
   }
 });
-
-pasteBtn.addEventListener("click", pasteFromClipboard);
 
 cameraBtn.addEventListener("click", toggleCamera);
 
