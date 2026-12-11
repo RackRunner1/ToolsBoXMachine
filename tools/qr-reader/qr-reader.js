@@ -11,7 +11,6 @@ const video = document.getElementById("qr-video");
 const emptyState = document.getElementById("qr-empty");
 const resultEl = document.getElementById("qr-result");
 const fieldsEl = document.getElementById("qr-fields");
-const rawContent = document.getElementById("qr-raw-content");
 const openLink = document.getElementById("open-link");
 const copyRawBtn = document.getElementById("copy-raw");
 const copyRawLabel = document.getElementById("copy-raw-label");
@@ -136,8 +135,6 @@ function renderResult(result) {
     addField(field.label, field.value, field);
   });
 
-  rawContent.textContent = result.raw || "(empty)";
-
   const href = result.openHref && safeHref(result.openHref);
   if (href) {
     openLink.href = href;
@@ -154,7 +151,6 @@ function resetResult() {
   currentResult = null;
   resultEl.hidden = true;
   fieldsEl.textContent = "";
-  rawContent.textContent = "";
 }
 
 /* ------------------------------------------------------------------ */

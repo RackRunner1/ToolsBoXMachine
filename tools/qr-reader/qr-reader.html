@@ -204,40 +204,6 @@
         text-decoration: underline;
       }
 
-      .qr-raw {
-        margin-top: 1.1rem;
-        border: 1px solid var(--card-border);
-        border-radius: 0.75rem;
-        background: rgba(2, 6, 23, 0.35);
-        overflow: hidden;
-      }
-
-      .qr-raw summary {
-        padding: 0.7rem 0.85rem;
-        color: #94a3b8;
-        font-size: 0.8rem;
-        font-weight: 600;
-        cursor: pointer;
-        user-select: none;
-      }
-
-      .qr-raw summary:hover {
-        color: #cbd5e1;
-      }
-
-      .qr-raw pre {
-        margin: 0;
-        padding: 0 0.85rem 0.85rem;
-        color: #cbd5e1;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        line-height: 1.55;
-        white-space: pre-wrap;
-        word-break: break-word;
-        max-height: 220px;
-        overflow: auto;
-      }
-
       .qr-dropzone {
         padding: 1.5rem 1rem;
       }
@@ -721,11 +687,6 @@
           </div>
 
           <div id="qr-fields" class="qr-fields"></div>
-
-          <details class="qr-raw">
-            <summary>Raw QR content</summary>
-            <pre id="qr-raw-content"></pre>
-          </details>
         </section>
       </div>
     </div>
