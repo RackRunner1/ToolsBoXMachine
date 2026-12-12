@@ -113,22 +113,17 @@
         animation: fadeIn 0.35s ease-out;
       }
 
-      .qr-result-header {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-      }
-
       .qr-result-actions {
         display: flex;
         align-items: center;
         gap: 0.5rem;
+        width: 100%;
+        margin-top: 1.1rem;
       }
 
       .qr-action {
         display: inline-flex;
+        flex: 1 1 0;
         align-items: center;
         justify-content: center;
         gap: 0.4rem;
@@ -564,12 +559,6 @@
         .qr-empty-state {
           padding: 1.25rem 0.75rem;
         }
-        .qr-result-actions {
-          width: 100%;
-        }
-        .qr-action {
-          flex: 1;
-        }
         .qr-modal {
           padding: 0.75rem;
         }
@@ -692,75 +681,73 @@
         </div>
 
         <section id="qr-result" class="qr-result" hidden aria-live="polite">
-          <div class="qr-result-header">
-            <div class="qr-result-actions">
-              <a
-                class="qr-action"
-                id="open-link"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                hidden
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14 21 3" />
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                </svg>
-                Open link
-              </a>
-              <button class="qr-action" id="copy-raw" type="button">
-                <span class="copy-icon-wrapper" aria-hidden="true">
-                  <span class="copy-icon-original">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                    </svg>
-                  </span>
-                  <span class="copy-icon-check">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="checkmark"
-                    >
-                      <polyline points="20,6 9,17 4,12" />
-                    </svg>
-                  </span>
-                </span>
-                <span id="copy-raw-label">Copy</span>
-              </button>
-            </div>
-          </div>
-
           <div id="qr-fields" class="qr-fields"></div>
+
+          <div class="qr-result-actions">
+            <a
+              class="qr-action"
+              id="open-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+              Open link
+            </a>
+            <button class="qr-action" id="copy-raw" type="button">
+              <span class="copy-icon-wrapper" aria-hidden="true">
+                <span class="copy-icon-original">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                </span>
+                <span class="copy-icon-check">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="checkmark"
+                  >
+                    <polyline points="20,6 9,17 4,12" />
+                  </svg>
+                </span>
+              </span>
+              <span id="copy-raw-label">Copy</span>
+            </button>
+          </div>
         </section>
       </div>
     </div>
