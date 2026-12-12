@@ -87,7 +87,6 @@ const el = {
   progressTrack: document.getElementById("qr-progress-track"),
   progressFill: document.getElementById("qr-progress-fill"),
   text: document.getElementById("qr-text"),
-  paste: document.getElementById("qr-paste"),
   hint: document.getElementById("qr-content-hint"),
   colorFg: document.getElementById("qr-color-fg"),
   colorBg: document.getElementById("qr-color-bg"),
@@ -308,26 +307,6 @@ el.text.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !el.next.hidden && !el.next.disabled) {
     event.preventDefault();
     el.next.click();
-  }
-});
-
-el.paste.addEventListener("click", async () => {
-  try {
-    const text = await navigator.clipboard.readText();
-    if (!text.trim()) {
-      el.text.focus();
-      return;
-    }
-    el.text.value = text.trim();
-    state.content = el.text.value;
-    analyzeContent();
-    updateContentHint();
-    updateNav();
-    refreshPreview();
-    el.text.focus();
-  } catch {
-    el.text.focus();
-    el.text.select();
   }
 });
 

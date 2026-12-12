@@ -147,13 +147,9 @@
         color: #94a3b8;
       }
 
-      .qr-input-wrap {
-        position: relative;
-      }
-
       .qr-input {
         width: 100%;
-        padding: 0.95rem 5.5rem 0.95rem 1rem;
+        padding: 0.95rem 1rem;
         background: rgba(2, 6, 23, 0.55);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 0.85rem;
@@ -172,27 +168,6 @@
         background: rgba(2, 6, 23, 0.85);
         border-color: var(--primary-color);
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
-      }
-
-      .qr-paste {
-        position: absolute;
-        top: 50%;
-        right: 0.4rem;
-        transform: translateY(-50%);
-        padding: 0.45rem 0.75rem;
-        background: rgba(255, 255, 255, 0.08);
-        border: 0;
-        border-radius: 0.55rem;
-        color: #e2e8f0;
-        font: inherit;
-        font-size: 0.75rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s ease;
-      }
-
-      .qr-paste:hover {
-        background: rgba(255, 255, 255, 0.16);
       }
 
       .qr-field-hint {
@@ -925,18 +900,15 @@
 
             <div class="qr-field">
               <label class="qr-field-label" for="qr-text">URL or text</label>
-              <div class="qr-input-wrap">
-                <input
-                  class="qr-input"
-                  type="text"
-                  id="qr-text"
-                  placeholder="https://example.com"
-                  autocomplete="off"
-                  spellcheck="false"
-                  aria-describedby="qr-content-hint"
-                />
-                <button type="button" class="qr-paste" id="qr-paste">Paste</button>
-              </div>
+              <input
+                class="qr-input"
+                type="text"
+                id="qr-text"
+                placeholder="https://example.com"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="qr-content-hint"
+              />
               <p class="qr-field-hint" id="qr-content-hint">
                 Works with links, plain text, Wi-Fi details, contact cards and more.
               </p>
