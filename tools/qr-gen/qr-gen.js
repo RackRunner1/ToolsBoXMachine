@@ -655,7 +655,7 @@ function showCopiedState() {
   clearTimeout(copyResetTimer);
   el.copyIcon.hidden = true;
   el.copyCheck.hidden = false;
-  el.copyLabel.textContent = "Copied to clipboard!";
+  el.copyLabel.textContent = "Copied!";
 
   copyResetTimer = setTimeout(() => {
     el.copyIcon.hidden = false;

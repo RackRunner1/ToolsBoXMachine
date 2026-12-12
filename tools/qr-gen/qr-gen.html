@@ -580,22 +580,24 @@
 
       .qr-export-actions {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         gap: 0.6rem;
       }
 
       .qr-export-btn {
         display: flex;
+        flex: 1 1 0;
         align-items: center;
         justify-content: center;
-        gap: 0.6rem;
-        width: 100%;
-        padding: 0.85rem 1rem;
+        gap: 0.55rem;
+        min-width: 0;
+        padding: 0.85rem 0.75rem;
         border: 1px solid transparent;
         border-radius: 0.8rem;
         font: inherit;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         font-weight: 600;
+        white-space: nowrap;
         cursor: pointer;
         transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
       }
@@ -839,6 +841,12 @@
         .qr-export-top {
           align-items: flex-start;
           flex-direction: column;
+        }
+
+        .qr-export-btn {
+          gap: 0.45rem;
+          padding: 0.75rem 0.6rem;
+          font-size: 0.84rem;
         }
 
         .qr-nav-btn {
