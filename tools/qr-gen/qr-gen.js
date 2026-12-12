@@ -390,6 +390,18 @@ el.colorBg.addEventListener("input", () => {
   schedulePreview();
 });
 
+const QR_PRESET_ICON = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <rect width="7" height="7" x="3" y="3" rx="1.4" />
+    <rect width="7" height="7" x="14" y="3" rx="1.4" />
+    <rect width="7" height="7" x="3" y="14" rx="1.4" />
+    <path d="M14 14h3v3h-3z" />
+    <path d="M20 14v.01M14 20v.01M17 20h3M20 17v3" />
+  </svg>
+`;
+
 PRESETS.forEach((preset) => {
   const button = document.createElement("button");
   button.type = "button";
@@ -397,7 +409,9 @@ PRESETS.forEach((preset) => {
   button.title = preset.name;
   button.dataset.fg = preset.fg;
   button.dataset.bg = preset.bg;
-  button.style.background = `linear-gradient(135deg, ${preset.fg} 0 50%, ${preset.bg} 50% 100%)`;
+  button.style.background = preset.fg;
+  button.style.color = preset.bg;
+  button.innerHTML = QR_PRESET_ICON;
   button.setAttribute(
     "aria-label",
     `${preset.name} palette — foreground ${preset.fg}, background ${preset.bg}`,
