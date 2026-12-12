@@ -707,47 +707,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1.15rem;
         padding: 3rem 2.5rem;
         background: #ffffff;
         min-height: 640px;
-      }
-
-      .qr-live-badge {
-        position: absolute;
-        top: 1.5rem;
-        right: 1.5rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.32rem 0.7rem;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        border-radius: 999px;
-        color: #475569;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .qr-live-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #22c55e;
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
-        animation: qr-pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes qr-pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.45;
-        }
       }
 
       .qr-preview-frame {
@@ -816,31 +778,6 @@
         line-height: 1.5;
       }
 
-      .qr-preview-caption {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        width: min(100%, 380px);
-        color: #64748b;
-        font-size: 0.74rem;
-      }
-
-      .qr-preview-status {
-        overflow: hidden;
-        font-weight: 600;
-        color: #334155;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .qr-preview-resolution {
-        flex-shrink: 0;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: #94a3b8;
-      }
-
       /* ---------- Responsive ---------- */
       @media (max-width: 980px) {
         .qr-studio {
@@ -853,14 +790,9 @@
           order: -1;
           min-height: 0;
           padding: 2.5rem 1.5rem 1.75rem;
-          gap: 0.9rem;
         }
 
         .qr-preview-frame {
-          width: min(100%, 300px);
-        }
-
-        .qr-preview-caption {
           width: min(100%, 300px);
         }
 
@@ -887,11 +819,6 @@
 
         .qr-step-title {
           font-size: 1.3rem;
-        }
-
-        .qr-live-badge {
-          top: 1rem;
-          right: 1rem;
         }
       }
 
@@ -1298,11 +1225,6 @@
       </section>
 
       <aside class="qr-preview" aria-label="QR code preview">
-        <span class="qr-live-badge">
-          <span class="qr-live-dot"></span>
-          Live preview
-        </span>
-
         <div class="qr-preview-frame is-empty" id="qr-container">
           <div id="qrcode"></div>
           <div class="qr-placeholder" id="qr-placeholder">
@@ -1334,11 +1256,6 @@
             <strong>Your QR code appears here</strong>
             <span>Start by adding a link or some text.</span>
           </div>
-        </div>
-
-        <div class="qr-preview-caption">
-          <span class="qr-preview-status" id="qr-preview-status">Waiting for content</span>
-          <span class="qr-preview-resolution" id="qr-preview-resolution">1024 × 1024 px</span>
         </div>
       </aside>
     </div>

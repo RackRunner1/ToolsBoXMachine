@@ -125,8 +125,6 @@ const el = {
   placeholder: document.getElementById("qr-placeholder"),
   placeholderTitle: document.querySelector("#qr-placeholder strong"),
   placeholderText: document.querySelector("#qr-placeholder span"),
-  previewStatus: document.getElementById("qr-preview-status"),
-  previewResolution: document.getElementById("qr-preview-resolution"),
 };
 
 /* ------------------------------------------------------------------ */
@@ -182,7 +180,6 @@ function showEmptyPreview() {
   el.placeholder.hidden = false;
   el.placeholderTitle.textContent = "Your QR code appears here";
   el.placeholderText.textContent = "Start by adding a link or some text.";
-  el.previewStatus.textContent = "Waiting for content";
 }
 
 function showErrorPreview() {
@@ -191,18 +188,6 @@ function showErrorPreview() {
   el.placeholder.hidden = false;
   el.placeholderTitle.textContent = "Content is too long";
   el.placeholderText.textContent = "Shorten your text so it fits in a single QR code.";
-  el.previewStatus.textContent = "Content too long";
-}
-
-function previewLabel(text) {
-  try {
-    const url = new URL(text);
-    if (url.hostname) return url.hostname.replace(/^www\./, "");
-  } catch {
-    /* not a URL — fall through */
-  }
-
-  return text.length > 38 ? `${text.slice(0, 38)}…` : text;
 }
 
 function refreshPreview() {
@@ -226,7 +211,6 @@ function refreshPreview() {
   el.qrcode.replaceChildren(canvas);
   el.container.classList.remove("is-empty");
   el.placeholder.hidden = true;
-  el.previewStatus.textContent = previewLabel(state.content.trim());
 }
 
 let rafId = null;
@@ -607,8 +591,6 @@ function updateResolutionUI() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-
-  el.previewResolution.textContent = `${state.resolution} × ${state.resolution} px`;
 }
 
 el.resolutionGroup.addEventListener("click", (event) => {
