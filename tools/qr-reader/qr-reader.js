@@ -27,10 +27,22 @@ const errorClose = document.getElementById("error-close");
 const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const scratchCanvas = document.createElement("canvas");
 const scratchCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+const retryCanvas = document.createElement("canvas");
+const retryCtx = retryCanvas.getContext("2d", { willReadFrequently: true });
 
 const MAX_DECODE_SIZE = 2400;
 const CAMERA_SCAN_INTERVAL = 110;
 const REGENERATED_QR_SIZE = 640;
+// jsQR is fast but rejects stylised modules (dotted or rounded finder
+// patterns). ZXing is slower but tolerant, so it backs up jsQR. While the
+// camera runs, limit those fallback attempts to keep the preview smooth.
+const ZXING_CAMERA_INTERVAL = 400;
+// Dot-shaped modules blur together on very large exports and defeat both
+// decoders, so failed uploads are retried on a smaller copy.
+const RETRY_MAX_SIZE = 640;
+
+let zxingReader = null;
+let lastZXingAttempt = 0;
 
 let cameraStream = null;
 let scanFrameId = 0;
@@ -161,16 +173,87 @@ function jsQRAvailable() {
   return typeof window.jsQR === "function";
 }
 
-function decodeCanvas(sourceWidth, sourceHeight) {
-  if (!jsQRAvailable()) return null;
-  const imageData = ctx.getImageData(0, 0, sourceWidth, sourceHeight);
-  try {
-    return window.jsQR(imageData.data, sourceWidth, sourceHeight, {
-      inversionAttempts: "attemptBoth",
-    });
-  } catch {
-    return null;
+function zxingAvailable() {
+  return !!(window.ZXQR && typeof window.ZXQR.QRCodeReader === "function");
+}
+
+function decodeWithZXing(imageData) {
+  if (!zxingAvailable()) return null;
+
+  const { data, width, height } = imageData;
+  const luminances = new Uint8ClampedArray(width * height);
+  for (let i = 0, pixel = 0; i < data.length; i += 4, pixel++) {
+    luminances[pixel] = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
   }
+
+  zxingReader = zxingReader || new window.ZXQR.QRCodeReader();
+
+  for (const inverted of [false, true]) {
+    try {
+      const source = new window.ZXQR.RGBLuminanceSource(luminances, width, height);
+      const bitmap = new window.ZXQR.BinaryBitmap(
+        new window.ZXQR.HybridBinarizer(inverted ? source.invert() : source),
+      );
+      const result = zxingReader.decode(bitmap);
+      const text = result && result.getText();
+      if (text) return { data: text };
+    } catch {
+      // ZXing throws when it cannot find a readable QR code in the image.
+    } finally {
+      zxingReader.reset();
+    }
+  }
+
+  return null;
+}
+
+function decodeImageData(imageData, { allowZXing = true, inversionAttempts = "attemptBoth" } = {}) {
+  const { data, width, height } = imageData;
+
+  if (jsQRAvailable()) {
+    try {
+      const result = window.jsQR(data, width, height, { inversionAttempts });
+      if (result) return result;
+    } catch {
+      // Fall through to the ZXing decoder.
+    }
+  }
+
+  return allowZXing ? decodeWithZXing(imageData) : null;
+}
+
+function decodeCanvas(sourceWidth, sourceHeight, { allowRetry = true } = {}) {
+  const imageData = ctx.getImageData(0, 0, sourceWidth, sourceHeight);
+  let result = decodeImageData(imageData);
+
+  if (!result && allowRetry) {
+    const reduced = downscaleImageData(imageData, RETRY_MAX_SIZE);
+    if (reduced !== imageData) result = decodeImageData(reduced);
+  }
+
+  return result;
+}
+
+function downscaleImageData(imageData, maxSize) {
+  const scale = Math.min(1, maxSize / Math.max(imageData.width, imageData.height));
+  if (scale === 1) return imageData;
+
+  const source = document.createElement("canvas");
+  source.width = imageData.width;
+  source.height = imageData.height;
+  source.getContext("2d").putImageData(imageData, 0, 0);
+
+  const width = Math.max(1, Math.round(imageData.width * scale));
+  const height = Math.max(1, Math.round(imageData.height * scale));
+  retryCanvas.width = width;
+  retryCanvas.height = height;
+  retryCtx.imageSmoothingEnabled = true;
+  retryCtx.imageSmoothingQuality = "high";
+  retryCtx.fillStyle = "#ffffff";
+  retryCtx.fillRect(0, 0, width, height);
+  retryCtx.drawImage(source, 0, 0, width, height);
+
+  return retryCtx.getImageData(0, 0, width, height);
 }
 
 function drawFrame(source, width, height) {
@@ -224,7 +307,7 @@ function drawLocationOverlay(location, width, height) {
 }
 
 function decodeImage(source, width, height) {
-  if (!jsQRAvailable()) {
+  if (!jsQRAvailable() && !zxingAvailable()) {
     showError(
       "The QR decoder could not be loaded. Please reload the page and try again."
     );
@@ -244,7 +327,7 @@ function decodeImage(source, width, height) {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(source, 0, 0, width, height);
-    result = decodeCanvas(width, height);
+    result = decodeCanvas(width, height, { allowRetry: false });
   }
 
   if (!result) {
@@ -401,7 +484,7 @@ async function startCamera() {
     return;
   }
 
-  if (!jsQRAvailable()) {
+  if (!jsQRAvailable() && !zxingAvailable()) {
     showError("The QR decoder could not be loaded. Please reload the page.");
     return;
   }
@@ -476,9 +559,9 @@ function scanCameraFrame(timestamp) {
   let result = null;
   try {
     const imageData = scratchCtx.getImageData(0, 0, width, height);
-    result = window.jsQR(imageData.data, width, height, {
-      inversionAttempts: "dontInvert",
-    });
+    const allowZXing = timestamp - lastZXingAttempt >= ZXING_CAMERA_INTERVAL;
+    if (allowZXing) lastZXingAttempt = timestamp;
+    result = decodeImageData(imageData, { allowZXing, inversionAttempts: "dontInvert" });
   } catch {
     return;
   }
