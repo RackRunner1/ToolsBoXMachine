@@ -112,13 +112,10 @@ const el = {
   summaryLogo: document.getElementById("qr-summary-logo"),
   download: document.getElementById("qr-download"),
   copy: document.getElementById("qr-copy"),
-  copyIcon: document.getElementById("qr-copy-icon-copy"),
-  copyCheck: document.getElementById("qr-copy-icon-check"),
   copyLabel: document.getElementById("qr-copy-label"),
   exportStatus: document.getElementById("qr-export-status"),
   back: document.getElementById("qr-back"),
   next: document.getElementById("qr-next"),
-  restart: document.getElementById("qr-restart"),
   qrcode: document.getElementById("qrcode"),
   container: document.getElementById("qr-container"),
   placeholder: document.getElementById("qr-placeholder"),
@@ -243,7 +240,6 @@ function contentReady() {
 function updateNav() {
   el.back.disabled = state.step === 0;
   el.next.hidden = isLastStep();
-  el.restart.hidden = !isLastStep();
   el.next.disabled = !contentReady();
 }
 
@@ -442,20 +438,6 @@ function buildOptions(container, items, stateKey, thumbFactory) {
   });
 }
 
-function syncOptionGrids() {
-  const sync = (container, stateKey) => {
-    Array.from(container.children).forEach((button) => {
-      const active = button.dataset.value === state[stateKey];
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  };
-
-  sync(el.dotOptions, "dotStyle");
-  sync(el.markerOptions, "markerStyle");
-  sync(el.centerOptions, "centerStyle");
-}
-
 buildOptions(el.dotOptions, DOT_STYLES, "dotStyle", (value) =>
   makeThumb(DOT_PREVIEW_MODULES, { dotsType: value }),
 );
@@ -632,15 +614,13 @@ let copyResetTimer = null;
 
 function showCopiedState() {
   clearTimeout(copyResetTimer);
-  el.copyIcon.hidden = true;
-  el.copyCheck.hidden = false;
+  el.copy.classList.add("copied");
   el.copyLabel.textContent = "Copied!";
 
   copyResetTimer = setTimeout(() => {
-    el.copyIcon.hidden = false;
-    el.copyCheck.hidden = true;
+    el.copy.classList.remove("copied");
     el.copyLabel.textContent = "Copy image";
-  }, 2200);
+  }, 2000);
 }
 
 el.copy.addEventListener("click", async () => {
@@ -674,38 +654,6 @@ el.next.addEventListener("click", () => {
   if (!contentReady()) return;
   if (!isLastStep()) setStep(state.step + 1);
 });
-
-function resetAll() {
-  state.step = 0;
-  state.content = "";
-  state.fg = "#000000";
-  state.bg = "#ffffff";
-  state.dotStyle = "square";
-  state.markerStyle = "square";
-  state.centerStyle = "square";
-  state.logo = null;
-  state.resolution = 1024;
-
-  el.text.value = "";
-  el.logoInput.value = "";
-  el.logoThumb.removeAttribute("src");
-  el.logoCard.hidden = true;
-  el.logoDropzone.hidden = false;
-  setExportStatus("");
-  clearTimeout(copyResetTimer);
-  el.copyIcon.hidden = false;
-  el.copyCheck.hidden = true;
-  el.copyLabel.textContent = "Copy image";
-
-  syncColors();
-  syncOptionGrids();
-  updateResolutionUI();
-  setStep(0);
-  refreshPreview();
-  el.text.focus({ preventScroll: true });
-}
-
-el.restart.addEventListener("click", resetAll);
 
 /* ------------------------------------------------------------------ */
 /* Init                                                                */

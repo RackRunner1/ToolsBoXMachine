@@ -667,17 +667,6 @@
         transform: none;
       }
 
-      .qr-restart {
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #cbd5e1;
-      }
-
-      .qr-restart:hover {
-        background: rgba(255, 255, 255, 0.08);
-        color: #f8fafc;
-      }
-
       /* ---------- Preview ---------- */
       .qr-preview {
         position: relative;
@@ -722,8 +711,59 @@
         border-radius: 0.4rem;
       }
 
-      .qr-export-btn svg[hidden] {
-        display: none;
+      .qr-export-btn .copy-icon-wrapper {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .qr-export-btn .copy-icon-original,
+      .qr-export-btn .copy-icon-check {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .qr-export-btn .copy-icon-check {
+        opacity: 0;
+      }
+
+      .qr-export-btn.copied .copy-icon-original {
+        animation: qrCopyFadeInOut 2s ease-in-out;
+      }
+
+      .qr-export-btn.copied .copy-icon-check {
+        opacity: 1;
+      }
+
+      .qr-export-btn.copied .checkmark polyline {
+        stroke-dasharray: 30;
+        stroke-dashoffset: -30;
+        animation: qrCopyDrawCheck 0.8s ease-in-out forwards;
+      }
+
+      @keyframes qrCopyFadeInOut {
+        0% {
+          opacity: 1;
+        }
+        25% {
+          opacity: 0;
+        }
+        75% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes qrCopyDrawCheck {
+        to {
+          stroke-dashoffset: 0;
+        }
       }
 
       .qr-placeholder {
@@ -1107,38 +1147,40 @@
               </button>
 
               <button type="button" class="qr-export-btn qr-export-secondary" id="qr-copy">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  id="qr-copy-icon-copy"
-                >
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  id="qr-copy-icon-check"
-                  hidden
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
+                <span class="copy-icon-wrapper" aria-hidden="true">
+                  <span class="copy-icon-original">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </span>
+                  <span class="copy-icon-check">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="checkmark"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                </span>
                 <span id="qr-copy-label">Copy image</span>
               </button>
             </div>
@@ -1182,25 +1224,6 @@
             >
               <path d="m9 18 6-6-6-6" />
             </svg>
-          </button>
-
-          <button type="button" class="qr-nav-btn qr-restart" id="qr-restart" hidden>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-            Start over
           </button>
         </footer>
       </section>
