@@ -348,15 +348,255 @@
         }
       }
 
-      .btn.advanced-toggle {
-        padding: 0.5rem;
-        font-size: 0.85rem;
+      .advanced-options {
         margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .advanced-toggle {
+        width: 100%;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        background: rgba(15, 23, 42, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.65rem 0.75rem;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.75rem;
+        color: #e2e8f0;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .advanced-toggle:hover {
+        background: rgba(30, 41, 59, 0.85);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .advanced-toggle:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .advanced-toggle-label {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+      }
+
+      .advanced-toggle-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 0.55rem;
+        background: rgba(59, 130, 246, 0.12);
+        color: var(--primary-color);
+      }
+
+      .advanced-toggle-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+      }
+
+      .advanced-toggle-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      .advanced-toggle-hint {
+        font-size: 0.7rem;
+        color: #64748b;
+      }
+
+      .advanced-toggle-chevron {
+        flex-shrink: 0;
+        color: #64748b;
+        transition: transform 0.3s ease;
+      }
+
+      .advanced-options.open .advanced-toggle-chevron {
+        transform: rotate(180deg);
+      }
+
+      .advanced-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        margin-top: 0;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.3s ease,
+          opacity 0.25s ease,
+          margin 0.3s ease;
+      }
+
+      .advanced-options.open .advanced-panel {
+        grid-template-rows: 1fr;
+        margin-top: 0.6rem;
+        opacity: 1;
+      }
+
+      .advanced-panel-inner {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .advanced-option {
+        background: rgba(2, 6, 23, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 0.75rem;
+        padding: 0.8rem 0.85rem;
+      }
+
+      .advanced-option-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .advanced-option-label {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #cbd5e1;
+      }
+
+      .advanced-option-label svg {
+        color: #64748b;
+      }
+
+      #volume-val {
+        min-width: 3rem;
+        text-align: center;
+      }
+
+      .volume-slider-row {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .volume-slider-row > svg {
+        flex-shrink: 0;
+        color: #475569;
+        transition: color 0.2s ease;
+      }
+
+      .advanced-option:hover .volume-slider-row > svg {
+        color: #94a3b8;
+      }
+
+      #alarm-volume {
+        flex: 1;
+        width: auto;
+        height: 6px;
+        border-radius: 999px;
+      }
+
+      #alarm-volume::-webkit-slider-runnable-track {
+        height: 6px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color) 0%,
+          var(--primary-color) var(--volume-fill, 80%),
+          rgba(255, 255, 255, 0.12) var(--volume-fill, 80%),
+          rgba(255, 255, 255, 0.12) 100%
+        );
+      }
+
+      #alarm-volume::-webkit-slider-thumb {
+        height: 14px;
+        width: 14px;
+        margin-top: -4px;
+        box-shadow:
+          0 0 0 3px rgba(59, 130, 246, 0.18),
+          0 0 10px rgba(59, 130, 246, 0.5);
+      }
+
+      #alarm-volume::-moz-range-track {
+        height: 6px;
+        border: none;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      #alarm-volume::-moz-range-progress {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--primary-color);
+      }
+
+      #alarm-volume::-moz-range-thumb {
+        height: 14px;
+        width: 14px;
+        border: none;
+        border-radius: 50%;
+        background: var(--primary-color);
+        box-shadow:
+          0 0 0 3px rgba(59, 130, 246, 0.18),
+          0 0 10px rgba(59, 130, 246, 0.5);
+      }
+
+      .advanced-option-help {
+        margin-top: 0.5rem;
+        font-size: 0.68rem;
+        line-height: 1.4;
+        color: #64748b;
+      }
+
+      .advanced-test-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        width: 100%;
+        margin-top: 0.55rem;
+        padding: 0.55rem 0.75rem;
+        background: transparent;
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        border-radius: 0.65rem;
+        color: #94a3b8;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      .advanced-test-btn:hover {
+        color: var(--primary-color);
+        border-color: rgba(59, 130, 246, 0.45);
+        background: rgba(59, 130, 246, 0.06);
+      }
+
+      .advanced-test-btn:active {
+        transform: scale(0.98);
+      }
+
+      .advanced-test-btn:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
       }
 
       .stats-action {
@@ -718,53 +958,157 @@
               </select>
             </div>
           </div>
-          <button
-            class="btn btn-secondary w-full advanced-toggle"
-            id="advanced-options-btn"
-          >
-            <span>View Advanced Options</span>
-            <svg
-              id="advanced-options-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              style="transition: transform 0.3s ease"
+          <div class="advanced-options" id="advanced-options">
+            <button
+              type="button"
+              class="advanced-toggle"
+              id="advanced-options-btn"
+              aria-expanded="false"
+              aria-controls="advanced-options-content"
             >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
+              <span class="advanced-toggle-label">
+                <span class="advanced-toggle-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="21" y1="4" x2="14" y2="4" />
+                    <line x1="10" y1="4" x2="3" y2="4" />
+                    <line x1="21" y1="12" x2="12" y2="12" />
+                    <line x1="8" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="20" x2="16" y2="20" />
+                    <line x1="12" y1="20" x2="3" y2="20" />
+                    <line x1="14" y1="2" x2="14" y2="6" />
+                    <line x1="8" y1="10" x2="8" y2="14" />
+                    <line x1="16" y1="18" x2="16" y2="22" />
+                  </svg>
+                </span>
+                <span class="advanced-toggle-text">
+                  <span class="advanced-toggle-title">Advanced Options</span>
+                  <span class="advanced-toggle-hint">Volume &amp; sound</span>
+                </span>
+              </span>
+              <svg
+                class="advanced-toggle-chevron"
+                id="advanced-options-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
 
-          <div
-            id="advanced-options-content"
-            style="
-              display: none;
-              flex-direction: column;
-              gap: 0.75rem;
-              margin-top: 0.75rem;
-              padding-top: 0.75rem;
-              border-top: 1px solid rgba(255, 255, 255, 0.05);
-              animation: fadeIn 0.3s ease-out;
-            "
-          >
-            <div>
-              <div class="slider-header" style="margin-bottom: 0.25rem">
-                <label style="font-size: 0.85rem">Volume</label>
-                <span id="volume-val" class="val-badge">80%</span>
+            <div
+              id="advanced-options-content"
+              class="advanced-panel"
+              aria-hidden="true"
+              inert
+            >
+              <div class="advanced-panel-inner">
+                <div class="advanced-option">
+                  <div class="advanced-option-head">
+                    <span class="advanced-option-label">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M11 5 6 9H2v6h4l5 4V5z"
+                        />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      </svg>
+                      Volume
+                    </span>
+                    <span id="volume-val" class="val-badge">80%</span>
+                  </div>
+                  <div class="volume-slider-row">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                      <line x1="22" y1="9" x2="16" y2="15" />
+                      <line x1="16" y1="9" x2="22" y2="15" />
+                    </svg>
+                    <input
+                      type="range"
+                      id="alarm-volume"
+                      min="0"
+                      max="100"
+                      value="80"
+                      aria-label="Alarm volume"
+                    />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                  </div>
+                  <p class="advanced-option-help">
+                    Drag to set how loud the alarm rings.
+                  </p>
+                </div>
+                <button type="button" class="advanced-test-btn" id="test-sound-btn">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                  Test alarm sound
+                </button>
               </div>
-              <input
-                type="range"
-                id="alarm-volume"
-                min="0"
-                max="100"
-                value="80"
-                style="margin-top: 0.25rem; width: 100%"
-              />
             </div>
           </div>
         </div>

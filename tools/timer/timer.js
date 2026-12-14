@@ -127,18 +127,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const volumeSlider = document.getElementById("alarm-volume");
   const volumeVal = document.getElementById("volume-val");
   const soundSelect = document.getElementById("alarm-sound-select");
+  const testSoundBtn = document.getElementById("test-sound-btn");
+
+  function updateVolumeUI(value) {
+    const vol = Number(value);
+    masterVolume = vol / 100;
+    volumeVal.textContent = `${vol}%`;
+    volumeSlider.style.setProperty("--volume-fill", `${vol}%`);
+  }
 
   soundSelect.addEventListener("change", (e) => {
     currentAlarm = e.target.value;
     alarmSounds[currentAlarm]();
   });
 
-  volumeSlider.addEventListener("input", (e) => {
-    const vol = e.target.value;
-    masterVolume = vol / 100;
-    volumeVal.textContent = `${vol}%`;
-  });
-  masterVolume = volumeSlider.value / 100;
+  volumeSlider.addEventListener("input", (e) => updateVolumeUI(e.target.value));
+  updateVolumeUI(volumeSlider.value);
+
+  testSoundBtn.addEventListener("click", () => alarmSounds[currentAlarm]());
 
   const selectContainers = document.querySelectorAll(
     ".custom-select-container",
@@ -362,21 +368,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  const advancedOptions = document.getElementById("advanced-options");
   const advancedOptionsBtn = document.getElementById("advanced-options-btn");
   const advancedOptionsContent = document.getElementById(
     "advanced-options-content",
   );
-  const advancedOptionsIcon = document.getElementById("advanced-options-icon");
+
+  function setAdvancedOptionsOpen(open) {
+    advancedOptions.classList.toggle("open", open);
+    advancedOptionsBtn.setAttribute("aria-expanded", String(open));
+    advancedOptionsContent.setAttribute("aria-hidden", String(!open));
+    advancedOptionsContent.inert = !open;
+  }
 
   advancedOptionsBtn.addEventListener("click", () => {
-    const isHidden = advancedOptionsContent.style.display === "none";
-    if (isHidden) {
-      advancedOptionsContent.style.display = "flex";
-      advancedOptionsIcon.style.transform = "rotate(180deg)";
-    } else {
-      advancedOptionsContent.style.display = "none";
-      advancedOptionsIcon.style.transform = "rotate(0deg)";
-    }
+    setAdvancedOptionsOpen(!advancedOptions.classList.contains("open"));
   });
 
   const viewStatsBtn = document.getElementById("view-stats-btn");
