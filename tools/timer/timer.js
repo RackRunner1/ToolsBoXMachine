@@ -125,14 +125,11 @@ document.addEventListener("DOMContentLoaded", () => {
   progressCircle.style.strokeDasharray = circumference;
 
   const volumeSlider = document.getElementById("alarm-volume");
-  const volumeVal = document.getElementById("volume-val");
   const soundSelect = document.getElementById("alarm-sound-select");
-  const testSoundBtn = document.getElementById("test-sound-btn");
 
   function updateVolumeUI(value) {
     const vol = Number(value);
     masterVolume = vol / 100;
-    volumeVal.textContent = `${vol}%`;
     volumeSlider.style.setProperty("--volume-fill", `${vol}%`);
   }
 
@@ -143,8 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   volumeSlider.addEventListener("input", (e) => updateVolumeUI(e.target.value));
   updateVolumeUI(volumeSlider.value);
-
-  testSoundBtn.addEventListener("click", () => alarmSounds[currentAlarm]());
 
   const selectContainers = document.querySelectorAll(
     ".custom-select-container",
