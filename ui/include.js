@@ -140,7 +140,7 @@ const TOOL_LAYOUTS = {
   "new-year-countdown": { selector: ".ny-wrap", contentBox: true },
   note: { selector: ".notes-layout", contentBox: true },
   password: { selector: ".blur-tool-layout", contentBox: true },
-  qr: { selector: ".blur-tool-layout", contentBox: true },
+  qr: { selector: ".qr-studio" },
   "qr-reader": { selector: ".blur-tool-layout", contentBox: true },
   timer: { selector: ".blur-tool-layout", contentBox: true },
 };
