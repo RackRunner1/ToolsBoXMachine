@@ -253,6 +253,39 @@ let currentTransform = { x: 0, y: 0, scale: 1 };
 let isPanning = false;
 let startPan = { x: 0, y: 0 };
 const canvasContainer = document.querySelector(".canvas-container");
+const brushRing = document.getElementById("brush-ring");
+
+function updateBrushRingSize() {
+  if (!imageObjects) return;
+  const canvasRect = canvas.getBoundingClientRect();
+  if (!canvasRect.width || !canvas.width) return;
+  const scale = canvasRect.width / canvas.width;
+  const size = parseInt(brushSizeInput.value, 10) || 0;
+  const diameter = Math.max(2, size * 2 * scale);
+  brushRing.style.width = `${diameter}px`;
+  brushRing.style.height = `${diameter}px`;
+}
+
+function positionBrushRing(clientX, clientY) {
+  const containerRect = canvasContainer.getBoundingClientRect();
+  brushRing.style.left = `${clientX - containerRect.left}px`;
+  brushRing.style.top = `${clientY - containerRect.top}px`;
+}
+
+function showBrushRing(clientX, clientY) {
+  if (!imageObjects) return;
+  const mode = getBlurMode();
+  if (mode !== "brush" && mode !== "eraser") return;
+  updateBrushRingSize();
+  positionBrushRing(clientX, clientY);
+  brushRing.style.display = "block";
+  canvas.style.cursor = "none";
+}
+
+function hideBrushRing() {
+  brushRing.style.display = "none";
+  canvas.style.cursor = "";
+}
 
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -318,6 +351,7 @@ canvasContainer.addEventListener(
       currentTransform.scale = newScale;
 
       applyTransform();
+      if (brushRing.style.display === "block") updateBrushRingSize();
     }
   },
   { passive: false },
@@ -330,6 +364,7 @@ function updateSettingsVisibility() {
   brushSizeContainer.style.display = showBrush ? "block" : "none";
   blurIntensityContainer.style.display = showIntensity ? "block" : "none";
   brushSizeContainer.style.marginBottom = showIntensity ? "" : "0";
+  if (mode !== "brush" && mode !== "eraser") hideBrushRing();
 }
 
 function updateCanvas() {
@@ -436,6 +471,7 @@ brushSizeInput.addEventListener("input", (e) => {
   sizeVal.textContent = e.target.value;
   if (imageObjects) {
     showBrushPreview = true;
+    updateBrushRingSize();
     updateCanvas();
   }
 });
@@ -706,6 +742,7 @@ canvas.addEventListener("mousedown", (e) => {
 });
 
 canvas.addEventListener("mousemove", (e) => {
+  showBrushRing(e.clientX, e.clientY);
   if (isPanning) {
     currentTransform.x = e.clientX - startPan.x;
     currentTransform.y = e.clientY - startPan.y;
@@ -723,7 +760,10 @@ function stopCanvasInteraction() {
 }
 
 canvas.addEventListener("mouseup", stopCanvasInteraction);
-canvas.addEventListener("mouseleave", stopCanvasInteraction);
+canvas.addEventListener("mouseleave", () => {
+  stopCanvasInteraction();
+  hideBrushRing();
+});
 
 canvas.addEventListener("touchstart", (e) => {
   e.preventDefault();
@@ -752,6 +792,7 @@ canvas.addEventListener("touchstart", (e) => {
 
   saveState();
   isDrawing = true;
+  showBrushRing(e.touches[0].clientX, e.touches[0].clientY);
   drawBlur(e);
 }, { passive: false });
 
@@ -766,6 +807,7 @@ canvas.addEventListener("touchmove", (e) => {
     return;
   }
   if (isDrawing) {
+    showBrushRing(e.touches[0].clientX, e.touches[0].clientY);
     drawBlur(e);
   }
 }, { passive: false });
@@ -774,6 +816,7 @@ canvas.addEventListener("touchend", (e) => {
   isPanning = false;
   isDrawing = false;
   isTouchEvent = false;
+  hideBrushRing();
 });
 
 function drawBlur(e) {
