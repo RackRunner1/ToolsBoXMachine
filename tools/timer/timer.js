@@ -592,6 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateVolumeUI() {
     volumeInput.value = String(settings.volume);
+    volumeInput.style.setProperty("--volume-fill", `${settings.volume}%`);
     volumeValue.textContent = `${settings.volume}%`;
   }
 

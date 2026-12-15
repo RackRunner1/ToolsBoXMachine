@@ -494,6 +494,22 @@
         flex: 1;
       }
 
+      #timer-volume::-webkit-slider-runnable-track {
+        background: linear-gradient(
+          to right,
+          var(--primary-color) 0%,
+          var(--primary-color) var(--volume-fill, 70%),
+          #475569 var(--volume-fill, 70%),
+          #475569 100%
+        );
+      }
+
+      #timer-volume::-moz-range-progress {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--primary-color);
+      }
+
       .timer-stats-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
