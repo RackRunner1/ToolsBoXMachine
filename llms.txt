@@ -11,7 +11,6 @@ TBXM is an open-source toolbox running entirely client-side. All processing happ
 - [Password Generator](/tools/password-gen/password-gen): Generate secure passwords or passphrases
 - [QR Code Generator](/tools/qr-gen/qr-gen): Create custom QR codes for any link or text
 - [QR Code Reader](/tools/qr-reader/qr-reader): Scan and decode QR codes to see what is inside
-- [Pomodoro Timer](/tools/timer/timer): Stay focused with timed work sessions
 - [Emoji Keyboard](/tools/emoji-keyboard/emoji-keyboard): Browse and copy emojis with one click
 - [Notes](/tools/note/note): Create, save, and manage notes
 - [Clock](/tools/clock/clock): A customizable clock with analog and digital display

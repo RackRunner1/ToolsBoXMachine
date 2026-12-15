@@ -49,13 +49,6 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 - **Input:** QR code image, clipboard paste, or camera feed
 - **Output:** Detected QR type and decoded content
 
-### Pomodoro Timer
-- **URL:** /tools/timer/timer
-- **Description:** Stay focused with timed work sessions
-- **Category:** Productivity
-- **Client-side:** Yes
-- **Features:** Custom durations, break intervals, notifications
-
 ### Emoji Keyboard
 - **URL:** /tools/emoji-keyboard/emoji-keyboard
 - **Description:** Browse and copy emojis with one click

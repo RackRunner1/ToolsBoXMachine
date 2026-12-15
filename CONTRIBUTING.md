@@ -114,7 +114,7 @@ Commit messages follow the [Conventional Commits](https://www.conventionalcommit
 ```
 
 - `type`: one of the branch prefixes (`feat`, `fix`, `chore`, `docs`, `style`, `refactor`, `perf`, `test`).
-- `scope`: part of the project affected (e.g. `timer`, `navbar`, `blur`, `root`).
+- `scope`: part of the project affected (e.g. `qr-gen`, `navbar`, `blur`, `root`).
 - Short description in present tense, in English, no capital first letter, no trailing period.
 - Example: `feat(qr-gen): add color customization`.
 

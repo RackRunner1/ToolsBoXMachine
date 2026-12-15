@@ -233,19 +233,6 @@
       }
     },
     {
-      "id": "timer",
-      "name": "Pomodoro Timer",
-      "emoji": "⏱️",
-      "description": "Stay focused with timed work sessions",
-      "url": "/tools/timer/timer",
-      "category": "productivity",
-      "clientSide": true,
-      "keywords": ["timer", "pomodoro", "focus", "productivity", "clock", "time", "break", "study", "work"],
-      "details": {
-        "Features": "Custom durations, break intervals, notifications"
-      }
-    },
-    {
       "id": "emoji",
       "name": "Emoji Keyboard",
       "emoji": "😀",
@@ -321,13 +308,12 @@
   "suggestions": {
     "blur": ["password", "qr"],
     "calculator": ["note"],
-    "clock": ["timer", "new-year-countdown"],
+    "clock": ["new-year-countdown"],
     "keyboard-speed": ["note", "emoji"],
-    "new-year-countdown": ["clock", "timer", "note"],
-    "note": ["emoji", "keyboard-speed", "timer", "calculator"],
+    "new-year-countdown": ["clock", "note"],
+    "note": ["emoji", "keyboard-speed", "calculator"],
     "password": ["blur", "qr"],
     "qr": ["qr-reader", "blur", "password", "note"],
-    "qr-reader": ["qr", "blur", "note"],
-    "timer": ["clock", "new-year-countdown", "keyboard-speed", "note"]
+    "qr-reader": ["qr", "blur", "note"]
   }
 }
