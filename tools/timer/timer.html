@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Set a simple countdown timer with a fullscreen display, custom alarm sounds and stats. Free, private and runs entirely in your browser."
+    />
+    <title>Timer: Free Online Countdown Timer with Sounds (TBXM)</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Timer: Free Online Countdown Timer with Sounds (TBXM)" />
+    <meta property="og:url" content="https://www.tbxm.org/tools/timer/timer" />
+    <meta property="og:image" content="https://www.tbxm.org/og/timer.png" />
+    <meta property="og:description" content="Set a simple countdown timer with a fullscreen display, custom alarm sounds and stats. Free, private and runs entirely in your browser." />
+
+    <link rel="icon" href="../../.assets/logo/fav.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../style.css" />
+
+    <style>
+      .timer-layout {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 640px;
+        padding: 0 2rem;
+        margin: 1rem auto 4rem;
+        flex: 1;
+      }
+
+      .timer-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.25rem;
+        width: 100%;
+        min-height: 500px;
+        padding: 4.75rem 2rem 2.75rem;
+        background:
+          radial-gradient(120% 90% at 50% 0%, rgba(59, 130, 246, 0.13), transparent 60%),
+          var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.75rem;
+        box-shadow:
+          0 35px 80px -40px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      }
+
+      .timer-corner {
+        position: absolute;
+        top: 1.15rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 20;
+      }
+
+      .timer-corner-left {
+        left: 1.15rem;
+      }
+
+      .timer-corner-right {
+        right: 1.15rem;
+      }
+
+      .timer-icon-btn,
+      .timer-text-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.65rem;
+        color: #94a3b8;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .timer-icon-btn {
+        width: 38px;
+        padding: 0;
+      }
+
+      .timer-text-btn {
+        padding: 0 0.8rem;
+      }
+
+      .timer-icon-btn:hover,
+      .timer-text-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #f8fafc;
+        transform: translateY(-1px);
+      }
+
+      .timer-icon-btn:focus-visible,
+      .timer-text-btn:focus-visible,
+      .timer-btn:focus-visible,
+      .timer-modal-close:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .timer-display {
+        width: 100%;
+        max-width: 480px;
+        min-width: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 1rem;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: clamp(2.8rem, 15vw, 6rem);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-align: center;
+        caret-color: var(--primary-color);
+        cursor: text;
+        transition:
+          color 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .timer-display::selection {
+        background: rgba(59, 130, 246, 0.35);
+      }
+
+      .timer-display:hover:not([readonly]) {
+        color: #dbeafe;
+      }
+
+      .timer-display:focus {
+        outline: none;
+        background: rgba(59, 130, 246, 0.07);
+        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.28);
+      }
+
+      .timer-display[readonly] {
+        cursor: default;
+      }
+
+      .timer-display.is-editing:focus {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .timer-display.is-invalid {
+        color: #fca5a5;
+        box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.75);
+        animation: timer-shake 0.3s ease;
+      }
+
+      @keyframes timer-shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        75% {
+          transform: translateX(6px);
+        }
+      }
+
+      .timer-controls {
+        display: flex;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .timer-btn {
+        display: inline-flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 0.9rem 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.8rem;
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          filter 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .timer-btn svg[hidden] {
+        display: none;
+      }
+
+      .timer-btn-primary {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: #fff;
+        box-shadow: 0 12px 28px -14px rgba(59, 130, 246, 0.9);
+      }
+
+      .timer-btn-primary:hover:not(:disabled) {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .timer-btn-secondary {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #e2e8f0;
+      }
+
+      .timer-btn-secondary:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .timer-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        filter: grayscale(0.5);
+        box-shadow: none;
+        transform: none;
+      }
+
+      .timer-btn-block {
+        width: 100%;
+      }
+
+      /* ---------- Fullscreen ---------- */
+      .timer-card.is-fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 5rem 2rem 3rem;
+        background:
+          radial-gradient(90% 70% at 50% 0%, rgba(59, 130, 246, 0.18), transparent 60%),
+          #020617;
+        border: none;
+        border-radius: 0;
+      }
+
+      .timer-card.is-fullscreen .timer-display {
+        max-width: 1200px;
+        font-size: clamp(3.5rem, 16vw, 11rem);
+      }
+
+      .timer-card.is-fullscreen .timer-controls {
+        max-width: 520px;
+      }
+
+      body.timer-fullscreen-open {
+        overflow: hidden;
+      }
+
+      /* ---------- Modals ---------- */
+      .timer-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        background: rgba(0, 0, 0, 0.66);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+
+      .timer-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .timer-modal-box {
+        width: 100%;
+        max-width: 440px;
+        padding: 1.75rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.35rem;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 0.28s ease;
+      }
+
+      .timer-modal.is-open .timer-modal-box {
+        transform: translateY(0) scale(1);
+      }
+
+      .timer-modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .timer-modal-title {
+        color: #f8fafc;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .timer-modal-subtitle {
+        margin-top: 0.25rem;
+        color: #64748b;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .timer-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.55rem;
+        color: #94a3b8;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .timer-modal-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+      }
+
+      .timer-sound-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        max-height: 320px;
+        margin: 1.15rem 0 1.25rem;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .timer-sound-option {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.72rem 0.85rem;
+        background: rgba(2, 6, 23, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.8rem;
+        color: #cbd5e1;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .timer-sound-option:hover {
+        border-color: rgba(255, 255, 255, 0.22);
+        background: rgba(2, 6, 23, 0.68);
+      }
+
+      .timer-sound-option.is-active {
+        color: #dbeafe;
+        background: rgba(59, 130, 246, 0.13);
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 1px var(--primary-color);
+      }
+
+      .timer-sound-check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        border: 2px solid #334155;
+        border-radius: 50%;
+        color: #fff;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .timer-sound-option.is-active .timer-sound-check {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .timer-sound-check svg {
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .timer-sound-option.is-active .timer-sound-check svg {
+        opacity: 1;
+      }
+
+      .timer-sound-info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+      }
+
+      .timer-sound-info strong {
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+
+      .timer-sound-info small {
+        color: #64748b;
+        font-size: 0.72rem;
+      }
+
+      .timer-sound-option.is-active .timer-sound-info small {
+        color: #93c5fd;
+      }
+
+      .timer-sound-play {
+        display: inline-flex;
+        color: #64748b;
+      }
+
+      .timer-sound-option.is-active .timer-sound-play {
+        color: #93c5fd;
+      }
+
+      .timer-volume {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .timer-volume-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.55rem;
+        color: #cbd5e1;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .timer-volume-head span {
+        color: #93c5fd;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+      }
+
+      .timer-volume-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #64748b;
+      }
+
+      .timer-volume-row input[type="range"] {
+        flex: 1;
+      }
+
+      .timer-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.15rem;
+      }
+
+      .timer-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.1rem 0.75rem;
+        background: rgba(2, 6, 23, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.9rem;
+        text-align: center;
+      }
+
+      .timer-stat-value {
+        color: #f8fafc;
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .timer-stat-label {
+        color: #64748b;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .timer-finished-box {
+        max-width: 420px;
+        padding: 2rem 1.75rem 1.75rem;
+        text-align: center;
+      }
+
+      .timer-finished-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 1rem;
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50%;
+        color: #60a5fa;
+      }
+
+      .timer-finished-title {
+        margin-bottom: 0.4rem;
+        color: #f8fafc;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+
+      .timer-finished-text {
+        margin-bottom: 1.5rem;
+        color: #94a3b8;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .timer-finished-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .timer-finished-row {
+        display: flex;
+        gap: 0.65rem;
+      }
+
+      .timer-finished-row .timer-btn {
+        padding: 0.78rem 0.55rem;
+        font-size: 0.82rem;
+      }
+
+      @media (max-width: 768px) {
+        .timer-layout {
+          padding: 0 1.25rem;
+          margin-bottom: 3rem;
+        }
+
+        .timer-card {
+          min-height: 460px;
+          padding: 4.5rem 1.35rem 2.25rem;
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .timer-layout {
+          padding: 0 0.9rem;
+        }
+
+        .timer-card {
+          border-radius: 1.4rem;
+        }
+
+        .timer-text-btn {
+          padding: 0 0.6rem;
+          font-size: 0.74rem;
+        }
+
+        .timer-btn {
+          padding: 0.82rem 0.7rem;
+          font-size: 0.86rem;
+        }
+
+        .timer-finished-row .timer-btn {
+          padding: 0.72rem 0.35rem;
+          font-size: 0.76rem;
+        }
+
+        .timer-modal-box {
+          padding: 1.35rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .timer-modal,
+        .timer-modal-box,
+        .timer-card,
+        .timer-btn,
+        .timer-icon-btn,
+        .timer-text-btn {
+          transition: none;
+        }
+
+        .timer-display.is-invalid {
+          animation: none;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Timer",
+  "url": "https://www.tbxm.org/tools/timer/timer",
+  "description": "Set a simple countdown timer with a fullscreen display, custom alarm sounds and stats.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "creator": { "@type": "Person", "name": "RackRunner" }
+}
+</script>
+    <meta name="content-signal" content="ai-train, ai-input, search" />
+    <link rel="canonical" href="https://www.tbxm.org/tools/timer/timer" />
+    <meta property="og:site_name" content="ToolsBoXMachine" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Timer: Free Online Countdown Timer with Sounds (TBXM)" />
+    <meta name="twitter:image" content="https://www.tbxm.org/og/timer.png" />
+    <meta name="twitter:description" content="Set a simple countdown timer with a fullscreen display, custom alarm sounds and stats. Free, private and runs entirely in your browser." />
+  </head>
+
+  <body class="tool-page">
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+      <h1 class="page-title">Timer</h1>
+      <p class="subtitle">A clean countdown timer with fullscreen mode, alarm sounds and stats.</p>
+    </div>
+
+    <main class="timer-layout">
+      <section class="timer-card" id="timer-card" aria-label="Countdown timer">
+        <div class="timer-corner timer-corner-left">
+          <button
+            type="button"
+            class="timer-icon-btn"
+            id="timer-fullscreen"
+            aria-label="Enter fullscreen"
+            title="Fullscreen"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="timer-corner timer-corner-right">
+          <button type="button" class="timer-text-btn" id="timer-song-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>Song</span>
+          </button>
+
+          <button type="button" class="timer-text-btn" id="timer-stats-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3v18h18" />
+              <path d="M8 17v-3" />
+              <path d="M13 17V9" />
+              <path d="M18 17V5" />
+            </svg>
+            <span>Stats</span>
+          </button>
+        </div>
+
+        <input
+          class="timer-display"
+          id="timer-display"
+          type="text"
+          value="00:00"
+          inputmode="numeric"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Timer duration. Click to edit."
+        />
+
+        <div class="timer-controls">
+          <button type="button" class="timer-btn timer-btn-primary" id="timer-toggle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              id="timer-play-icon"
+            >
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              id="timer-pause-icon"
+              hidden
+            >
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <span id="timer-toggle-label">Start</span>
+          </button>
+
+          <button type="button" class="timer-btn timer-btn-secondary" id="timer-reset">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset Timer</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="timer-modal" id="sound-modal" role="dialog" aria-modal="true" aria-labelledby="sound-modal-title" aria-hidden="true">
+      <div class="timer-modal-box">
+        <div class="timer-modal-head">
+          <div>
+            <h2 class="timer-modal-title" id="sound-modal-title">Song</h2>
+            <p class="timer-modal-subtitle">Choose the sound that plays when time is up.</p>
+          </div>
+          <button type="button" class="timer-modal-close" id="sound-close" aria-label="Close sounds">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="timer-sound-list" id="timer-sound-list" role="radiogroup" aria-label="Alarm sound"></div>
+
+        <div class="timer-volume">
+          <div class="timer-volume-head">
+            <label for="timer-volume">Volume</label>
+            <span id="timer-volume-value">70%</span>
+          </div>
+          <div class="timer-volume-row">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <input type="range" id="timer-volume" min="0" max="100" step="1" value="70" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-modal" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title" aria-hidden="true">
+      <div class="timer-modal-box">
+        <div class="timer-modal-head">
+          <div>
+            <h2 class="timer-modal-title" id="stats-modal-title">Stats</h2>
+            <p class="timer-modal-subtitle">Your completed timers, stored only in this browser.</p>
+          </div>
+          <button type="button" class="timer-modal-close" id="stats-close" aria-label="Close stats">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="timer-stats-grid">
+          <div class="timer-stat">
+            <span class="timer-stat-value" id="timer-stat-completed">0</span>
+            <span class="timer-stat-label">Completed timers</span>
+          </div>
+          <div class="timer-stat">
+            <span class="timer-stat-value" id="timer-stat-total">0s</span>
+            <span class="timer-stat-label">Total time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-modal" id="finished-modal" role="alertdialog" aria-modal="true" aria-labelledby="finished-title" aria-describedby="finished-text" aria-hidden="true">
+      <div class="timer-modal-box timer-finished-box">
+        <span class="timer-finished-icon" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2 2" />
+            <path d="M5 3 2 6" />
+            <path d="m22 6-3-3" />
+          </svg>
+        </span>
+        <h2 class="timer-finished-title" id="finished-title">Time's up!</h2>
+        <p class="timer-finished-text" id="finished-text">Your timer has finished.</p>
+        <div class="timer-finished-actions">
+          <button type="button" class="timer-btn timer-btn-primary timer-btn-block" id="timer-done">Done</button>
+          <div class="timer-finished-row">
+            <button type="button" class="timer-btn timer-btn-secondary" id="timer-restart">Restart the Timer</button>
+            <button type="button" class="timer-btn timer-btn-secondary" id="timer-add-minute">+1 min</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="./timer.js"></script>
+    <script src="/ui/include.js"></script>
+    <script src="/ui/navbar.js"></script>
+  </body>
+</html>

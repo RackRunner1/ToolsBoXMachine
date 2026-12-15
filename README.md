@@ -32,6 +32,7 @@ No `package.json`, no build step, no dependencies. Open `index.html` in a browse
 | Password Generator | Generate secure passwords or passphrases |
 | QR Code Generator | Create custom QR codes for any link or text |
 | QR Code Reader | Scan and decode QR codes to see what is inside |
+| Timer | Set a countdown timer with fullscreen mode, alarm sounds and stats |
 | Emoji Keyboard | Browse and copy emojis with one click |
 | Notes | Create, save, and manage notes locally |
 | Clock | A customizable clock with analog and digital display |
@@ -54,7 +55,8 @@ tbxm/
 │   ├── note/
 │   ├── password-gen/
 │   ├── qr-gen/
-│   └── qr-reader/
+│   ├── qr-reader/
+│   └── timer/
 ├── pages/                  # Static pages (about, privacy, terms, philosophy)
 ├── public/                 # Machine-readable endpoints (JSON, MCP, agent-skills)
 ├── og/                     # Generated Open Graph images

@@ -42,6 +42,14 @@
       "tags": ["qr", "reader", "scanner", "decode", "wifi", "url"]
     },
     {
+      "id": "timer",
+      "name": "Timer",
+      "description": "Set a simple countdown timer with fullscreen mode, alarm sounds and stats",
+      "url": "/tools/timer/timer",
+      "category": "productivity",
+      "tags": ["timer", "countdown", "alarm", "fullscreen", "time"]
+    },
+    {
       "id": "emoji-keyboard",
       "name": "Emoji Keyboard",
       "description": "Browse and copy emojis with one click",

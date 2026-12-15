@@ -17,7 +17,7 @@
 
 ## Scope
 
-<!-- Which part of the project is affected? (e.g., qr-gen, blur, ui, root) -->
+<!-- Which part of the project is affected? (e.g., timer, blur, ui, root) -->
 
 ## How to Test
 
