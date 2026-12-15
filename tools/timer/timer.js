@@ -190,8 +190,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateButtons() {
     toggleLabel.textContent = running ? "Pause" : "Start";
-    playIcon.hidden = running;
-    pauseIcon.hidden = !running;
+    playIcon.toggleAttribute("hidden", running);
+    pauseIcon.toggleAttribute("hidden", !running);
     toggleBtn.setAttribute(
       "aria-label",
       running ? "Pause timer" : "Start timer",
