@@ -230,10 +230,61 @@
       }
 
       .qr-checkbox input {
-        width: 18px;
-        height: 18px;
-        accent-color: var(--primary-color);
-        cursor: pointer;
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .qr-checkmark-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: transparent;
+        border: 2px solid #334155;
+        border-radius: 0.5rem;
+        transition: all 0.2s;
+      }
+
+      .qr-checkbox:hover .qr-checkmark-box {
+        border-color: #475569;
+      }
+
+      .qr-checkbox input:focus-visible + .qr-checkmark-box {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .qr-checkbox input:checked + .qr-checkmark-box {
+        border-color: var(--primary-color);
+        background: var(--primary-color);
+      }
+
+      .qr-checkmark {
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .qr-checkbox input:checked + .qr-checkmark-box .qr-checkmark {
+        opacity: 1;
+      }
+
+      .qr-checkmark polyline {
+        stroke-dasharray: 24;
+        stroke-dashoffset: -24;
+      }
+
+      .qr-checkbox input:checked + .qr-checkmark-box .qr-checkmark polyline {
+        animation: qrDrawCheck 0.4s ease-in-out forwards;
+      }
+
+      @keyframes qrDrawCheck {
+        to {
+          stroke-dashoffset: 0;
+        }
       }
 
       /* ---------- Type picker ---------- */
@@ -1010,6 +1061,11 @@
           animation: none;
           transition: none;
         }
+
+        .qr-checkmark polyline {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
       }
     </style>
     <script type="application/ld+json">
@@ -1156,6 +1212,22 @@
                 <div class="qr-field is-full">
                   <label class="qr-checkbox">
                     <input type="checkbox" id="qr-wifi-hidden" />
+                    <span class="qr-checkmark-box" aria-hidden="true">
+                      <svg
+                        class="qr-checkmark"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <polyline points="20,6 9,17 4,12"></polyline>
+                      </svg>
+                    </span>
                     <span>Hidden network</span>
                   </label>
                 </div>
