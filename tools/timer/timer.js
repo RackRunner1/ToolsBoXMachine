@@ -368,6 +368,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!running) beginEditing();
   });
 
+  // Clear the displayed time as soon as the user clicks/taps the field, before
+  // the browser's native focus/click behavior can keep the old value visible.
+  display.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!running) beginEditing();
+  });
+
+  display.addEventListener("click", () => {
+    if (!running) beginEditing();
+  });
+
   display.addEventListener("input", () => {
     if (!editing) {
       editing = true;
