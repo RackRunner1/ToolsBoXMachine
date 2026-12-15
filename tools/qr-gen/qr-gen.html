@@ -79,7 +79,7 @@
 
       .qr-progress-fill {
         height: 100%;
-        width: 14.28%;
+        width: 12.5%;
         border-radius: inherit;
         background: linear-gradient(90deg, #3b82f6, #a78bfa);
         box-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
@@ -178,6 +178,134 @@
 
       .qr-field-hint.is-error {
         color: #f87171;
+      }
+
+      .qr-input {
+        color-scheme: dark;
+      }
+
+      .qr-textarea {
+        min-height: 108px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .qr-select {
+        appearance: none;
+        padding-right: 2.5rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 16px;
+        cursor: pointer;
+      }
+
+      .qr-select option {
+        background: #0f172a;
+        color: #f8fafc;
+      }
+
+      .qr-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      .qr-form-grid .qr-field.is-full {
+        grid-column: 1 / -1;
+      }
+
+      .qr-type-panel[hidden] {
+        display: none;
+      }
+
+      .qr-checkbox {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .qr-checkbox input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary-color);
+        cursor: pointer;
+      }
+
+      /* ---------- Type picker ---------- */
+      .qr-type-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .qr-type-option {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem;
+        background: rgba(2, 6, 23, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.85rem;
+        color: #94a3b8;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .qr-type-option:hover {
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(2, 6, 23, 0.65);
+        transform: translateY(-1px);
+      }
+
+      .qr-type-option:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .qr-type-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 0.65rem;
+        background: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .qr-type-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .qr-type-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .qr-type-option.is-active {
+        color: #dbeafe;
+        background: rgba(59, 130, 246, 0.13);
+        border-color: var(--primary-color);
+        box-shadow:
+          0 0 0 1px var(--primary-color),
+          0 10px 24px -12px rgba(59, 130, 246, 0.7);
+      }
+
+      .qr-type-option.is-active .qr-type-icon {
+        background: rgba(59, 130, 246, 0.22);
+        color: #93c5fd;
       }
 
       /* ---------- Colors ---------- */
@@ -841,12 +969,18 @@
       }
 
       @media (max-width: 560px) {
-        .qr-option-grid {
+        .qr-option-grid,
+        .qr-type-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
+        .qr-form-grid,
         .qr-color-grid {
           grid-template-columns: 1fr;
+        }
+
+        .qr-form-grid .qr-field.is-full {
+          grid-column: auto;
         }
 
         .qr-preview {
@@ -915,15 +1049,15 @@
       <section class="qr-wizard" aria-label="QR code builder">
         <header class="qr-progress">
           <div class="qr-progress-meta">
-            <span class="qr-progress-count" id="qr-step-count">Step 1 of 7</span>
-            <span class="qr-progress-name" id="qr-step-name">Content</span>
+            <span class="qr-progress-count" id="qr-step-count">Step 1 of 8</span>
+            <span class="qr-progress-name" id="qr-step-name">Type</span>
           </div>
           <div
             class="qr-progress-track"
             id="qr-progress-track"
             role="progressbar"
             aria-valuemin="1"
-            aria-valuemax="7"
+            aria-valuemax="8"
             aria-valuenow="1"
             aria-labelledby="qr-step-name"
           >
@@ -933,30 +1067,353 @@
 
         <div class="qr-step-viewport">
           <section class="qr-step" data-step="0" aria-labelledby="qr-step-title-0">
-            <h2 class="qr-step-title" id="qr-step-title-0">What's the destination?</h2>
+            <h2 class="qr-step-title" id="qr-step-title-0">What type of QR code?</h2>
             <p class="qr-step-desc">
-              Paste a link or type the text your QR code should open when scanned.
+              Choose what you want to share. The next step adapts to your selection.
             </p>
 
-            <div class="qr-field">
-              <label class="qr-field-label" for="qr-text">URL or text</label>
-              <input
-                class="qr-input"
-                type="text"
-                id="qr-text"
-                placeholder="https://example.com"
-                autocomplete="off"
-                spellcheck="false"
-                aria-describedby="qr-content-hint"
-              />
-              <p class="qr-field-hint" id="qr-content-hint">
-                Works with links, plain text, Wi-Fi details, contact cards and more.
-              </p>
-            </div>
+            <div
+              class="qr-type-grid"
+              id="qr-type-options"
+              role="group"
+              aria-label="QR code type"
+            ></div>
           </section>
 
           <section class="qr-step" data-step="1" aria-labelledby="qr-step-title-1" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-1">Pick your colors</h2>
+            <h2 class="qr-step-title" id="qr-step-title-1">Where should it go?</h2>
+            <p class="qr-step-desc" id="qr-step-desc-1">
+              Enter a link — your QR code will open it when scanned.
+            </p>
+
+            <div class="qr-type-panel" data-panel="url">
+              <div class="qr-field">
+                <label class="qr-field-label" for="qr-url">URL</label>
+                <input
+                  class="qr-input"
+                  type="text"
+                  id="qr-url"
+                  placeholder="https://example.com"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="qr-content-hint"
+                />
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="text" hidden>
+              <div class="qr-field">
+                <label class="qr-field-label" for="qr-text-value">Text</label>
+                <textarea
+                  class="qr-input qr-textarea"
+                  id="qr-text-value"
+                  rows="5"
+                  placeholder="Type the text you want to share..."
+                  aria-describedby="qr-content-hint"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="wifi" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-wifi-ssid">Network name (SSID)</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-wifi-ssid"
+                    placeholder="My Wi-Fi"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-wifi-password">Password</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-wifi-password"
+                    placeholder="Network password"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-wifi-encryption">Security</label>
+                  <select
+                    class="qr-input qr-select"
+                    id="qr-wifi-encryption"
+                    aria-describedby="qr-content-hint"
+                  >
+                    <option value="WPA">WPA / WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None (open)</option>
+                  </select>
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-checkbox">
+                    <input type="checkbox" id="qr-wifi-hidden" />
+                    <span>Hidden network</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="email" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-email-to">Recipient</label>
+                  <input
+                    class="qr-input"
+                    type="email"
+                    id="qr-email-to"
+                    placeholder="name@example.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-email-subject">Subject</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-email-subject"
+                    placeholder="Optional subject"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-email-body">Message</label>
+                  <textarea
+                    class="qr-input qr-textarea"
+                    id="qr-email-body"
+                    rows="4"
+                    placeholder="Optional message"
+                    aria-describedby="qr-content-hint"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="sms" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-sms-phone">Phone number</label>
+                  <input
+                    class="qr-input"
+                    type="tel"
+                    id="qr-sms-phone"
+                    placeholder="+33 6 12 34 56 78"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-sms-message">Message</label>
+                  <textarea
+                    class="qr-input qr-textarea"
+                    id="qr-sms-message"
+                    rows="4"
+                    placeholder="Optional message"
+                    aria-describedby="qr-content-hint"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="phone" hidden>
+              <div class="qr-field">
+                <label class="qr-field-label" for="qr-phone-number">Phone number</label>
+                <input
+                  class="qr-input"
+                  type="tel"
+                  id="qr-phone-number"
+                  placeholder="+33 6 12 34 56 78"
+                  autocomplete="off"
+                  aria-describedby="qr-content-hint"
+                />
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="vcard" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-first">First name</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-vcard-first"
+                    placeholder="Alex"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-last">Last name</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-vcard-last"
+                    placeholder="Martin"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-phone">Phone</label>
+                  <input
+                    class="qr-input"
+                    type="tel"
+                    id="qr-vcard-phone"
+                    placeholder="+33 6 12 34 56 78"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-email">Email</label>
+                  <input
+                    class="qr-input"
+                    type="email"
+                    id="qr-vcard-email"
+                    placeholder="alex@example.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-org">Company</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-vcard-org"
+                    placeholder="Company name"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-vcard-title">Job title</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-vcard-title"
+                    placeholder="Role or title"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="event" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-event-title">Event name</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-event-title"
+                    placeholder="Team meeting"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-event-location">Location</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-event-location"
+                    placeholder="Optional place"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-event-start">Starts</label>
+                  <input
+                    class="qr-input"
+                    type="datetime-local"
+                    id="qr-event-start"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-event-end">Ends</label>
+                  <input
+                    class="qr-input"
+                    type="datetime-local"
+                    id="qr-event-end"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-event-desc">Description</label>
+                  <textarea
+                    class="qr-input qr-textarea"
+                    id="qr-event-desc"
+                    rows="4"
+                    placeholder="Optional details"
+                    aria-describedby="qr-content-hint"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-type-panel" data-panel="location" hidden>
+              <div class="qr-form-grid">
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-location-lat">Latitude</label>
+                  <input
+                    class="qr-input"
+                    type="number"
+                    id="qr-location-lat"
+                    placeholder="48.8584"
+                    step="any"
+                    inputmode="decimal"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field">
+                  <label class="qr-field-label" for="qr-location-lng">Longitude</label>
+                  <input
+                    class="qr-input"
+                    type="number"
+                    id="qr-location-lng"
+                    placeholder="2.2945"
+                    step="any"
+                    inputmode="decimal"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+                <div class="qr-field is-full">
+                  <label class="qr-field-label" for="qr-location-label">Label</label>
+                  <input
+                    class="qr-input"
+                    type="text"
+                    id="qr-location-label"
+                    placeholder="Optional place name"
+                    autocomplete="off"
+                    aria-describedby="qr-content-hint"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p class="qr-field-hint" id="qr-content-hint">
+              Works with any website link. We'll add https:// if you leave it out.
+            </p>
+          </section>
+
+          <section class="qr-step" data-step="2" aria-labelledby="qr-step-title-2" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-2">Pick your colors</h2>
             <p class="qr-step-desc">
               Match your brand, but keep a strong contrast so every phone can scan it.
             </p>
@@ -1007,8 +1464,8 @@
             </p>
           </section>
 
-          <section class="qr-step" data-step="2" aria-labelledby="qr-step-title-2" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-2">Choose a dot style</h2>
+          <section class="qr-step" data-step="3" aria-labelledby="qr-step-title-3" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-3">Choose a dot style</h2>
             <p class="qr-step-desc">
               The dots make up the body of the code. Pick the texture that fits your look.
             </p>
@@ -1021,8 +1478,8 @@
             ></div>
           </section>
 
-          <section class="qr-step" data-step="3" aria-labelledby="qr-step-title-3" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-3">Shape the markers</h2>
+          <section class="qr-step" data-step="4" aria-labelledby="qr-step-title-4" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-4">Shape the markers</h2>
             <p class="qr-step-desc">
               Markers are the three large squares in the corners that phones lock onto.
             </p>
@@ -1035,8 +1492,8 @@
             ></div>
           </section>
 
-          <section class="qr-step" data-step="4" aria-labelledby="qr-step-title-4" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-4">Style the marker centers</h2>
+          <section class="qr-step" data-step="5" aria-labelledby="qr-step-title-5" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-5">Style the marker centers</h2>
             <p class="qr-step-desc">
               Finish the markers with a center shape — square, round or something softer.
             </p>
@@ -1049,8 +1506,8 @@
             ></div>
           </section>
 
-          <section class="qr-step" data-step="5" aria-labelledby="qr-step-title-5" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-5">Add a logo</h2>
+          <section class="qr-step" data-step="6" aria-labelledby="qr-step-title-6" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-6">Add a logo</h2>
             <p class="qr-step-desc">
               Optional: drop your logo in the middle of the code. Keep it simple so the code stays scannable.
             </p>
@@ -1091,8 +1548,8 @@
             </p>
           </section>
 
-          <section class="qr-step" data-step="6" aria-labelledby="qr-step-title-6" hidden>
-            <h2 class="qr-step-title" id="qr-step-title-6">Ready to scan</h2>
+          <section class="qr-step" data-step="7" aria-labelledby="qr-step-title-7" hidden>
+            <h2 class="qr-step-title" id="qr-step-title-7">Ready to scan</h2>
             <p class="qr-step-desc">
               Download a crisp PNG or copy it straight to your clipboard.
             </p>
@@ -1107,6 +1564,10 @@
             </div>
 
             <dl class="qr-summary">
+              <div class="qr-summary-row">
+                <dt>Type</dt>
+                <dd id="qr-summary-type">URL / Link</dd>
+              </div>
               <div class="qr-summary-row">
                 <dt>Content</dt>
                 <dd class="is-truncated" id="qr-summary-content">—</dd>
