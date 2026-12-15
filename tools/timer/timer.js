@@ -593,8 +593,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateVolumeUI() {
     volumeInput.value = String(settings.volume);
     volumeValue.textContent = `${settings.volume}%`;
-    const fill = settings.volume;
-    volumeInput.style.background = `linear-gradient(to right, var(--primary-color) ${fill}%, rgba(255, 255, 255, 0.12) ${fill}%)`;
   }
 
   volumeInput.addEventListener("input", () => {
