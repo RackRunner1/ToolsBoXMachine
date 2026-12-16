@@ -137,7 +137,11 @@ const TOOL_LAYOUTS = {
   clock: { selector: ".clock-layout", contentBox: true },
   emoji: { selector: ".emoji-container", contentBox: true },
   "keyboard-speed": { selector: ".typing-layout", contentBox: true },
-  "new-year-countdown": { selector: ".ny-wrap", contentBox: true },
+  "new-year-countdown": {
+    selector: ".ny-wrap",
+    contentBox: true,
+    insertBefore: ".ny-info",
+  },
   note: { selector: ".notes-layout", contentBox: true },
   password: { selector: ".blur-tool-layout", contentBox: true },
   qr: { selector: ".qr-studio" },
@@ -184,12 +188,21 @@ function renderToolSuggestions(catalog) {
     <div class="suggestions-grid">${cards}</div>
   `;
 
-  footerEl.before(section);
-
   const layoutConfig = TOOL_LAYOUTS[tool.id];
   const layout = layoutConfig
     ? document.querySelector(layoutConfig.selector)
     : null;
+  const insertBeforeTarget =
+    layout && layoutConfig.insertBefore
+      ? layout.querySelector(layoutConfig.insertBefore)
+      : null;
+
+  if (insertBeforeTarget) {
+    insertBeforeTarget.before(section);
+  } else {
+    footerEl.before(section);
+  }
+
   if (!layout) return;
 
   const syncPanelWidth = () => {
