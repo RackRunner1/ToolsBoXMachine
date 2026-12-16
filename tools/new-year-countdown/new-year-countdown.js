@@ -15,8 +15,6 @@
   var elPct = document.getElementById("ny-progress-pct");
   var elProgressLabel = document.getElementById("ny-progress-label");
   var elFaqAnswer = document.getElementById("ny-faq-answer");
-  var elLiveAnswer = document.getElementById("ny-live-answer");
-  var lastLiveAnswer = "";
 
   // The page can be updated independently of this script (or served from a
   // cache), so never assume an element exists: a missing node must not stop the
@@ -64,12 +62,6 @@
     } catch {
       return d.toDateString();
     }
-  }
-
-  function setLiveAnswer(text) {
-    if (!elLiveAnswer || text === lastLiveAnswer) return;
-    lastLiveAnswer = text;
-    elLiveAnswer.textContent = text;
   }
 
   function getTimeZoneName() {
@@ -134,10 +126,6 @@
         elFaqAnswer,
         "New Year started " + formatRemaining(d, h, m) + " ago, on January 1st at 00:00."
       );
-      setLiveAnswer(
-        "New Year " + state.targetYear + " started " +
-        formatRemaining(d, h, m) + " ago, on January 1st at 00:00 local time."
-      );
       setText(elStatusText, "Time since New Year");
       setHTML(elYearLabel, "Welcome to <strong>" + state.targetYear + "</strong>");
       setHTML(
@@ -151,11 +139,6 @@
         elFaqAnswer,
         "There are " + formatRemaining(d, h, m) +
         " until New Year, on " + formatDay(state.yearEnd) + " at 00:00 in your timezone."
-      );
-      setLiveAnswer(
-        "New Year " + state.targetYear + " starts in " +
-        formatRemaining(d, h, m) + ", on " +
-        formatDay(state.yearEnd) + " at 00:00 local time."
       );
       setText(elStatusText, "Time until New Year");
       setHTML(
