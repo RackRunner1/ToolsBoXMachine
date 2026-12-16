@@ -108,7 +108,81 @@
         background: #334155;
       }
 
+      .blur-info-wrap {
+        width: 100%;
+        max-width: 1200px;
+        margin: 1.5rem auto 4rem;
+        padding: 0 2rem;
+      }
+
+      .blur-info {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        color: #94a3b8;
+        line-height: 1.7;
+      }
+
+      .blur-info h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .blur-info h2:not(:first-child) {
+        margin-top: 2.5rem;
+      }
+
+      .blur-info p {
+        margin: 0 0 0.75rem;
+      }
+
+      .blur-info ol,
+      .blur-info ul {
+        margin: 0 0 0.75rem;
+        padding-left: 1.25rem;
+      }
+
+      .blur-info li {
+        margin-bottom: 0.5rem;
+      }
+
+      .blur-info strong {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      body > .suggestions-panel {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 1024px) {
+        .blur-info-wrap {
+          padding: 0 1.5rem;
+        }
+      }
+
       @media (max-width: 480px) {
+        .blur-info-wrap {
+          margin: 1.5rem auto 3rem;
+          padding: 0 0.75rem;
+        }
+
+        .blur-info {
+          padding: 1.5rem 1rem;
+          border-radius: 1rem;
+        }
+
+        .blur-info h2 {
+          font-size: 1.25rem;
+        }
+
+        .blur-info h2:not(:first-child) {
+          margin-top: 2rem;
+        }
+
         .blur-sidebar {
           gap: 0.75rem !important;
         }
@@ -397,6 +471,97 @@
         </div>
       </div>
     </div>
+
+    <section class="blur-info-wrap" id="blur-info" aria-labelledby="blur-info-title">
+      <article class="blur-info">
+        <h2 id="blur-info-title">Blur an image online, privately</h2>
+        <p>
+          <strong>Blur Image</strong> is a free browser tool that hides faces,
+          text, license plates, addresses and other sensitive details in a
+          photo before you share it. Choose the area you want to hide, adjust
+          the blur strength and export a clean PNG in seconds.
+        </p>
+        <p>
+          The entire editor runs locally in your browser. Your image is never
+          uploaded to a server, so you can blur personal photos, screenshots
+          and documents without creating an account or sending your files
+          anywhere.
+        </p>
+
+        <h2>How to blur part of an image</h2>
+        <ol>
+          <li>
+            <strong>Choose an image:</strong> select a PNG, JPEG or WebP file
+            from your device, or press <strong>Ctrl + V</strong> to paste an
+            image from your clipboard.
+          </li>
+          <li>
+            <strong>Pick a blur mode:</strong> use Brush to paint blur over
+            specific details, Selector to blur a rectangular area, Eraser to
+            remove blur from a spot, or Global to blur the entire picture.
+          </li>
+          <li>
+            <strong>Adjust the settings:</strong> change the brush size for
+            precise work and increase the blur intensity when text or faces
+            are still recognizable.
+          </li>
+          <li>
+            <strong>Save the result:</strong> use <strong>Copy Image</strong> to
+            put the blurred image on your clipboard, or
+            <strong>Download Image</strong> to save it as a PNG file.
+          </li>
+        </ol>
+
+        <h2>Blur modes explained</h2>
+        <ul>
+          <li>
+            <strong>Brush:</strong> paint over faces, names, numbers or any
+            detail you want to conceal. The brush respects the size you set in
+            the sidebar.
+          </li>
+          <li>
+            <strong>Eraser:</strong> remove blur from areas where you painted
+            too much, so you can keep the rest of the image sharp.
+          </li>
+          <li>
+            <strong>Selector:</strong> drag a rectangle around the region to
+            blur in one stroke, which is handy for signs, documents and
+            license plates.
+          </li>
+          <li>
+            <strong>Global:</strong> apply the blur effect to the whole image
+            when you want to obscure the complete scene.
+          </li>
+        </ul>
+
+        <h2>What should you blur before sharing a photo?</h2>
+        <p>
+          Blurring sensitive details is a simple way to protect your privacy
+          on social media, marketplaces, forums and messaging apps. Common
+          things to hide include:
+        </p>
+        <ul>
+          <li>Faces of people who have not agreed to appear online.</li>
+          <li>Names, phone numbers, email addresses and home addresses.</li>
+          <li>License plates, street signs and house numbers.</li>
+          <li>ID cards, passports, bank details and receipts.</li>
+          <li>Document text, serial numbers, QR codes and barcodes.</li>
+          <li>Children, workplaces, schools and other identifying locations.</li>
+        </ul>
+        <p>
+          Check the exported image before sharing it. Use enough blur
+          intensity that the hidden detail cannot be read or guessed, since a
+          light blur can sometimes still leave text or outlines recognizable.
+        </p>
+
+        <h2>Is this image blur tool free and private?</h2>
+        <p>
+          Yes. Blur Image is free to use, has no ads or sign-up, and processes
+          your files directly in your browser. Nothing you open, edit or export
+          is uploaded or tracked.
+        </p>
+      </article>
+    </section>
 
     <script type="module" src="./blur.js"></script>
 

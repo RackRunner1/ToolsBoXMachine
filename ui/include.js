@@ -132,7 +132,11 @@ window.loadToolCatalog = loadToolCatalog;
 // `contentBox` removes the layout's horizontal padding (most tools use a
 // padded wrapper); the calculator is itself the visible card.
 const TOOL_LAYOUTS = {
-  blur: { selector: ".blur-tool-layout", contentBox: true },
+  blur: {
+    selector: ".blur-tool-layout",
+    contentBox: true,
+    insertBefore: ".blur-info-wrap",
+  },
   calculator: { selector: ".calculator-container" },
   clock: { selector: ".clock-layout", contentBox: true },
   emoji: { selector: ".emoji-container", contentBox: true },
@@ -194,7 +198,7 @@ function renderToolSuggestions(catalog) {
     : null;
   const insertBeforeTarget =
     layout && layoutConfig.insertBefore
-      ? layout.querySelector(layoutConfig.insertBefore)
+      ? document.querySelector(layoutConfig.insertBefore)
       : null;
 
   if (insertBeforeTarget) {
