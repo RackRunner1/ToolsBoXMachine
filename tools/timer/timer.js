@@ -667,10 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
       option.title = theme.name;
       option.innerHTML = `
         <span class="timer-theme-preview" aria-hidden="true"></span>
-        <span class="timer-theme-meta">
-          <span>${theme.name}</span>
-          <span class="timer-theme-check" aria-hidden="true">${CHECK_ICON}</span>
-        </span>
+        <span class="timer-theme-meta">${theme.name}</span>
       `;
       option.addEventListener("click", () => selectTheme(theme.id));
       themeList.appendChild(option);

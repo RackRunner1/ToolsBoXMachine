@@ -711,41 +711,10 @@
       }
 
       .timer-theme-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
+        display: block;
         padding: 0 0.15rem 0.15rem;
         font-size: 0.82rem;
         font-weight: 600;
-      }
-
-      .timer-theme-check {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 18px;
-        height: 18px;
-        background: transparent;
-        border: 2px solid #334155;
-        border-radius: 50%;
-        color: #fff;
-        transition: background 0.2s ease, border-color 0.2s ease;
-      }
-
-      .timer-theme-option.is-active .timer-theme-check {
-        background: var(--primary-color);
-        border-color: var(--primary-color);
-      }
-
-      .timer-theme-check svg {
-        opacity: 0;
-        transition: opacity 0.15s ease;
-      }
-
-      .timer-theme-option.is-active .timer-theme-check svg {
-        opacity: 1;
       }
 
       .timer-stats-grid {
