@@ -27,8 +27,10 @@ COLOR_GRAD_B = (167, 139, 250)
 COLOR_TITLE = (248, 250, 252)
 COLOR_DESC = (148, 163, 184)
 
-APPLE_EMOJI_FONT = "/System/Library/Fonts/Apple Color Emoji.ttc"
-APPLE_EMOJI_NATIVE = 160
+# Apple emoji PNGs from emoji-data, so banners render identically on any OS
+# (GitHub's Linux runners are much more available than macOS runners).
+EMOJI_BASE_URL = "https://cdn.jsdelivr.net/gh/iamcal/emoji-data@master/img-apple-160"
+EMOJI_CACHE_DIR = os.path.join(ASSETS_DIR, "emoji")
 EMOJI_SIZE = 118
 
 LOGO_PATH = os.path.join(PROJECT_ROOT, ".assets", "logo", "logo.png")
@@ -81,25 +83,35 @@ def download_asset(url, dest):
         return False
 
 
+def emoji_file_names(emoji):
+    names = ["-".join(f"{ord(ch):x}" for ch in emoji)]
+    without_variation = "-".join(
+        f"{ord(ch):x}" for ch in emoji if ord(ch) != 0xFE0F
+    )
+    if without_variation not in names:
+        names.append(without_variation)
+    return names
+
+
 def load_emoji(emoji, size):
-    if not emoji or not os.path.exists(APPLE_EMOJI_FONT):
+    if not emoji:
         return None
     try:
-        font = ImageFont.truetype(APPLE_EMOJI_FONT, APPLE_EMOJI_NATIVE)
-        canvas = Image.new("RGBA", (APPLE_EMOJI_NATIVE * 2,) * 2, (0, 0, 0, 0))
-        draw = ImageDraw.Draw(canvas)
-        ascent, _ = font.getmetrics()
-        draw.text((APPLE_EMOJI_NATIVE // 2, ascent), emoji, font=font, embedded_color=True)
-        bbox = canvas.getbbox()
-        if not bbox:
-            return None
-        img = canvas.crop(bbox)
-        w, h = img.size
-        scale = size / max(h, 1)
-        return img.resize((max(1, int(w * scale)), size), Image.LANCZOS)
+        for name in emoji_file_names(emoji):
+            dest = os.path.join(EMOJI_CACHE_DIR, f"{name}.png")
+            if not download_asset(f"{EMOJI_BASE_URL}/{name}.png", dest):
+                continue
+            img = Image.open(dest).convert("RGBA")
+            bbox = img.getbbox()
+            if not bbox:
+                continue
+            img = img.crop(bbox)
+            w, h = img.size
+            scale = size / max(h, 1)
+            return img.resize((max(1, int(w * scale)), size), Image.LANCZOS)
     except Exception as exc:  # noqa: BLE001
         print(f"  Warning: cannot render emoji {emoji} ({exc})")
-        return None
+    return None
 
 
 def load_logo():
