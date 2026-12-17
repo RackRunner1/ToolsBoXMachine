@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   function applyTheme() {
-    document.body.dataset.timerTheme = settings.theme;
+    card.dataset.timerTheme = settings.theme;
   }
 
   const storedStats = readJson(STATS_KEY, {});
@@ -665,7 +665,13 @@ document.addEventListener("DOMContentLoaded", () => {
       option.classList.toggle("is-active", active);
       option.setAttribute("aria-label", theme.name);
       option.title = theme.name;
-      option.innerHTML = `<span class="timer-theme-preview" aria-hidden="true"></span>`;
+      option.innerHTML = `
+        <span class="timer-theme-preview" aria-hidden="true"></span>
+        <span class="timer-theme-meta">
+          <span>${theme.name}</span>
+          <span class="timer-theme-check" aria-hidden="true">${CHECK_ICON}</span>
+        </span>
+      `;
       option.addEventListener("click", () => selectTheme(theme.id));
       themeList.appendChild(option);
     });
