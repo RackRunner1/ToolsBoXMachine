@@ -593,6 +593,69 @@
         font-size: 0.82rem;
       }
 
+      /* ---------- SEO content ---------- */
+      .timer-info-wrap {
+        width: 100%;
+        max-width: 1120px;
+        margin: 1.5rem auto 4rem;
+        padding: 0 2rem;
+      }
+
+      .timer-info {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        color: #94a3b8;
+        line-height: 1.7;
+      }
+
+      .timer-info h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .timer-info h2:not(:first-child) {
+        margin-top: 2.5rem;
+      }
+
+      .timer-info h3 {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .timer-info p {
+        margin: 0 0 0.75rem;
+      }
+
+      .timer-info ol,
+      .timer-info ul {
+        margin: 0 0 0.75rem;
+        padding-left: 1.25rem;
+      }
+
+      .timer-info li {
+        margin-bottom: 0.5rem;
+      }
+
+      .timer-info strong {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      body > .suggestions-panel {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 1024px) {
+        .timer-info-wrap {
+          padding: 0 1.5rem;
+        }
+      }
+
       @media (max-width: 768px) {
         .timer-layout {
           padding: 0 1.25rem;
@@ -611,6 +674,24 @@
       }
 
       @media (max-width: 480px) {
+        .timer-info-wrap {
+          margin: 1.5rem auto 3rem;
+          padding: 0 0.75rem;
+        }
+
+        .timer-info {
+          padding: 1.5rem 1rem;
+          border-radius: 1rem;
+        }
+
+        .timer-info h2 {
+          font-size: 1.25rem;
+        }
+
+        .timer-info h2:not(:first-child) {
+          margin-top: 2rem;
+        }
+
         .timer-layout {
           padding: 0 0.9rem;
         }
@@ -818,6 +899,112 @@
         </div>
       </section>
     </main>
+
+    <section class="timer-info-wrap" id="timer-info" aria-labelledby="timer-info-title">
+      <article class="timer-info">
+        <h2 id="timer-info-title">Free online countdown timer</h2>
+        <p>
+          <strong>Timer</strong> is a simple countdown timer you can use right
+          in your browser. Set any duration from a few seconds to several
+          hours, press start and follow the remaining time on a large, clear
+          display. When the countdown reaches zero, an alarm sound plays and a
+          notification window lets you restart the timer or add one more
+          minute.
+        </p>
+        <p>
+          The tool runs entirely on your device. No account, installation or
+          internet connection is required once the page is loaded, and your
+          timer settings and statistics stay in your browser.
+        </p>
+
+        <h2>How to use the countdown timer</h2>
+        <ol>
+          <li>
+            <strong>Set the duration:</strong> click the time display and type
+            the time in <strong>MM:SS</strong> or <strong>HH:MM:SS</strong>
+            format, for example <strong>05:00</strong> for five minutes or
+            <strong>01:30:00</strong> for ninety minutes, then press Enter.
+          </li>
+          <li>
+            <strong>Start or pause:</strong> press <strong>Start</strong> to
+            begin the countdown. Press <strong>Pause</strong> at any time to
+            stop and resume from the same point.
+          </li>
+          <li>
+            <strong>Choose an alarm sound:</strong> open <strong>Song</strong>
+            to pick between Classic Digital, Retro Beep and Gentle Chime, and
+            adjust the volume to suit your surroundings.
+          </li>
+          <li>
+            <strong>When time is up:</strong> click <strong>Done</strong> to
+            close the alert, <strong>Restart the Timer</strong> to run the same
+            duration again or <strong>+1 min</strong> to keep the countdown
+            going for one extra minute.
+          </li>
+        </ol>
+
+        <h2>Timer features</h2>
+        <ul>
+          <li>
+            <strong>Fullscreen mode:</strong> expand the timer to fill the
+            screen, which is convenient for classrooms, workouts, cooking or
+            timing a presentation on a second monitor.
+          </li>
+          <li>
+            <strong>Three alarm sounds:</strong> select an electronic beep, a
+            retro pulse or a soft chime, with a volume slider from muted to
+            100%.
+          </li>
+          <li>
+            <strong>Simple controls:</strong> start, pause, reset, restart and
+            add one minute directly from the finished timer window.
+          </li>
+          <li>
+            <strong>Private statistics:</strong> open <strong>Stats</strong> to
+            see how many timers you have completed and the total time counted,
+            stored only in this browser.
+          </li>
+        </ul>
+
+        <h2>What can you use a timer for?</h2>
+        <ul>
+          <li>Timing recipes, baking and French press coffee.</li>
+          <li>Short work sessions, study sprints and focused reading.</li>
+          <li>Interval training, stretching and workout sets.</li>
+          <li>Time limits for quizzes, speeches and exams.</li>
+          <li>Limiting screen time, breaks and household chores.</li>
+          <li>Board games, turn timers and escape room challenges.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Is this timer free to use?</h3>
+        <p>
+          Yes. Timer is completely free, has no ads and does not require an
+          account or sign-up.
+        </p>
+
+        <h3>Does the timer keep running in the background?</h3>
+        <p>
+          Yes. The countdown is based on your device's clock, so switching
+          tabs or minimising the browser does not stop it. The alarm plays
+          when the page is active again.
+        </p>
+
+        <h3>Is my timer data private?</h3>
+        <p>
+          Yes. The countdown, your chosen sound, the volume and your completed
+          timer statistics are processed locally in your browser and are never
+          uploaded to a server.
+        </p>
+
+        <h3>Can I use the timer offline?</h3>
+        <p>
+          Once the page has loaded in your browser, the timer works without a
+          network connection. You can also enter fullscreen mode and use it on
+          a phone, tablet, laptop or desktop.
+        </p>
+      </article>
+    </section>
 
     <div class="timer-modal" id="sound-modal" role="dialog" aria-modal="true" aria-labelledby="sound-modal-title" aria-hidden="true">
       <div class="timer-modal-box">

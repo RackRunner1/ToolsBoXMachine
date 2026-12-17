@@ -150,7 +150,11 @@ const TOOL_LAYOUTS = {
   password: { selector: ".blur-tool-layout", contentBox: true },
   qr: { selector: ".qr-studio" },
   "qr-reader": { selector: ".blur-tool-layout", contentBox: true },
-  timer: { selector: ".timer-layout", contentBox: true },
+  timer: {
+    selector: ".timer-layout",
+    contentBox: true,
+    insertBefore: ".timer-info-wrap",
+  },
 };
 
 function getCurrentTool(catalog) {
