@@ -292,7 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Time input ---------- */
 
   function formatDigits(digits) {
-    return digits.replace(/(\d{2})(?=\d)/g, "$1:");
+    // Group digits from the right so the last two digits are always seconds:
+    // 2 -> 2, 123 -> 1:23, 12345 -> 1:23:45.
+    return digits.replace(/\B(?=(\d{2})+$)/g, ":");
   }
 
   function parseInput(raw) {
@@ -300,25 +302,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!digits) return { valid: false, seconds: 0 };
     if (digits.length > 6) return { valid: false, seconds: 0 };
 
-    const groups = [];
-    for (let i = 0; i < digits.length; i += 2) {
-      groups.push(digits.slice(i, i + 2));
+    if (digits.length <= 2) {
+      return { valid: true, seconds: Number(digits) };
     }
 
-    if (groups.length === 1) {
-      return { valid: true, seconds: Number(groups[0]) * 60 };
-    }
-
-    if (groups.length === 2) {
-      const minutes = Number(groups[0]);
-      const seconds = Number(groups[1]);
+    if (digits.length <= 4) {
+      const padded = digits.padStart(4, "0");
+      const minutes = Number(padded.slice(0, 2));
+      const seconds = Number(padded.slice(2));
       if (seconds >= 60) return { valid: false, seconds: 0 };
       return { valid: true, seconds: minutes * 60 + seconds };
     }
 
-    const hours = Number(groups[0]);
-    const minutes = Number(groups[1]);
-    const seconds = Number(groups[2]);
+    const hours = Number(digits.slice(0, -4));
+    const minutes = Number(digits.slice(-4, -2));
+    const seconds = Number(digits.slice(-2));
     if (minutes >= 60 || seconds >= 60) {
       return { valid: false, seconds: 0 };
     }
