@@ -663,13 +663,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const active = settings.theme === theme.id;
       option.setAttribute("aria-checked", String(active));
       option.classList.toggle("is-active", active);
-      option.innerHTML = `
-        <span class="timer-theme-preview" aria-hidden="true"><span>00:00</span></span>
-        <span class="timer-theme-meta">
-          <span>${theme.name}</span>
-          <span class="timer-theme-check" aria-hidden="true">${CHECK_ICON}</span>
-        </span>
-      `;
+      option.setAttribute("aria-label", theme.name);
+      option.title = theme.name;
+      option.innerHTML = `<span class="timer-theme-preview" aria-hidden="true"></span>`;
       option.addEventListener("click", () => selectTheme(theme.id));
       themeList.appendChild(option);
     });

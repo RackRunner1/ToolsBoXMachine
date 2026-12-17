@@ -626,184 +626,102 @@
         background: var(--primary-color);
       }
 
+      #theme-modal .timer-modal-box {
+        max-width: 960px;
+        padding: 2rem 2.25rem 2.25rem;
+      }
+
       .timer-theme-list {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
-        max-height: 360px;
-        margin-top: 1.15rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.15rem;
+        margin-top: 1.5rem;
+        padding: 4px;
         overflow-y: auto;
-        padding-right: 2px;
+        max-height: 560px;
       }
 
       .timer-theme-option {
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-        padding: 0.55rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 0.85rem;
-        color: #cbd5e1;
-        font: inherit;
-        text-align: left;
+        display: block;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0.8rem;
         cursor: pointer;
-        transition:
-          border-color 0.2s ease,
-          background 0.2s ease,
-          color 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      .timer-theme-option:hover {
-        border-color: rgba(255, 255, 255, 0.22);
-        background: rgba(2, 6, 23, 0.68);
-      }
-
-      .timer-theme-option.is-active {
-        background: rgba(var(--timer-accent-rgb), 0.13);
-        border-color: var(--primary-color);
-        box-shadow: 0 0 0 1px var(--primary-color);
       }
 
       .timer-theme-option:focus-visible {
-        outline: 2px solid var(--primary-color);
-        outline-offset: 2px;
+        outline: none;
       }
 
       .timer-theme-preview {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: block;
         width: 100%;
-        aspect-ratio: 16 / 10;
-        overflow: hidden;
-        background: var(--preview-bg, #0f172a);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 0.55rem;
+        aspect-ratio: 4 / 3;
+        background:
+          radial-gradient(
+            110% 85% at 50% 0%,
+            var(--preview-glow, rgba(59, 130, 246, 0.45)),
+            transparent 65%
+          ),
+          var(--preview-bg, #0f172a);
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.8rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
       }
 
-      .timer-theme-preview::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          110% 85% at 50% 0%,
-          var(--preview-glow, rgba(59, 130, 246, 0.4)),
-          transparent 65%
-        );
+      .timer-theme-option:hover .timer-theme-preview {
+        border-color: rgba(255, 255, 255, 0.24);
+        transform: translateY(-1px);
       }
 
-      .timer-theme-preview::after {
-        content: "";
-        position: absolute;
-        bottom: 12%;
-        left: 50%;
-        width: 34%;
-        height: 12%;
-        background: var(--preview-accent, #3b82f6);
-        border-radius: 999px;
-        transform: translateX(-50%);
-        box-shadow: 0 4px 12px -4px var(--preview-accent, #3b82f6);
-      }
-
-      .timer-theme-preview span {
-        position: relative;
-        z-index: 1;
-        margin-top: -10%;
-        color: #f8fafc;
-        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-        font-size: 1.05rem;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: -0.03em;
+      .timer-theme-option.is-active .timer-theme-preview,
+      .timer-theme-option:focus-visible .timer-theme-preview {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--primary-color);
       }
 
       .timer-theme-option[data-theme="blue"] .timer-theme-preview {
         --preview-bg: #0f172a;
         --preview-glow: rgba(59, 130, 246, 0.45);
-        --preview-accent: #3b82f6;
       }
 
       .timer-theme-option[data-theme="nebula"] .timer-theme-preview {
         --preview-bg: #130f2a;
         --preview-glow: rgba(167, 139, 250, 0.45);
-        --preview-accent: #a78bfa;
       }
 
       .timer-theme-option[data-theme="ocean"] .timer-theme-preview {
         --preview-bg: #08202a;
         --preview-glow: rgba(6, 182, 212, 0.45);
-        --preview-accent: #06b6d4;
       }
 
       .timer-theme-option[data-theme="forest"] .timer-theme-preview {
         --preview-bg: #0a1f1a;
         --preview-glow: rgba(16, 185, 129, 0.45);
-        --preview-accent: #10b981;
       }
 
       .timer-theme-option[data-theme="sunset"] .timer-theme-preview {
         --preview-bg: #21120a;
         --preview-glow: rgba(249, 115, 22, 0.45);
-        --preview-accent: #f97316;
       }
 
       .timer-theme-option[data-theme="sakura"] .timer-theme-preview {
         --preview-bg: #21101a;
         --preview-glow: rgba(236, 72, 153, 0.45);
-        --preview-accent: #ec4899;
       }
 
       .timer-theme-option[data-theme="crimson"] .timer-theme-preview {
         --preview-bg: #220c0c;
         --preview-glow: rgba(239, 68, 68, 0.45);
-        --preview-accent: #ef4444;
       }
 
       .timer-theme-option[data-theme="mono"] .timer-theme-preview {
         --preview-bg: #151b23;
         --preview-glow: rgba(148, 163, 184, 0.4);
-        --preview-accent: #94a3b8;
-      }
-
-      .timer-theme-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        padding: 0 0.15rem 0.15rem;
-        font-size: 0.8rem;
-        font-weight: 600;
-      }
-
-      .timer-theme-check {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 18px;
-        height: 18px;
-        background: transparent;
-        border: 2px solid #334155;
-        border-radius: 50%;
-        color: #fff;
-        transition: background 0.2s ease, border-color 0.2s ease;
-      }
-
-      .timer-theme-option.is-active .timer-theme-check {
-        background: var(--primary-color);
-        border-color: var(--primary-color);
-      }
-
-      .timer-theme-check svg {
-        opacity: 0;
-        transition: opacity 0.15s ease;
-      }
-
-      .timer-theme-option.is-active .timer-theme-check svg {
-        opacity: 1;
       }
 
       .timer-stats-grid {
@@ -1018,6 +936,16 @@
 
         .timer-modal-box {
           padding: 1.35rem;
+        }
+
+        #theme-modal .timer-modal-box {
+          padding: 1.5rem 1.15rem 1.5rem;
+        }
+
+        .timer-theme-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          max-height: 68vh;
         }
       }
 
