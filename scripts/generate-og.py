@@ -46,7 +46,7 @@ PAGE_META = {
     "terms": ("Terms of Service", "📜", "Free, open source tools for everyone, no strings attached."),
     "philosophy": ("Philosophy", "💡", "Privacy-first, open source, no trackers and no accounts."),
     "legal": ("Legal Notice", "⚖️", "Publisher and hosting information for ToolsBoXMachine."),
-    "app": ("ToolsBoXApp (TBXA)", "💻", "Every ToolsBoXMachine tool as a local Linux and Windows app, fully offline."),
+    "app": ("ToolsBoXApp (TBXA)", "📦", "Every ToolsBoXMachine tool as a local Linux and Windows app, fully offline."),
 }
 
 FONT_BASE = "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-{weight}-normal.ttf"
