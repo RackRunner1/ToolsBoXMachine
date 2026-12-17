@@ -1,5 +1,5 @@
 {
-  "totalPages": 13,
+  "totalPages": 14,
   "categories": [
     {
       "name": "Smileys & Emotion",
@@ -8,6 +8,10 @@
     {
       "name": "People & Body",
       "file": "categories/people-body.json"
+    },
+    {
+      "name": "Component",
+      "file": "categories/component.json"
     },
     {
       "name": "Animals & Nature",
