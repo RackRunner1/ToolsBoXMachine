@@ -346,6 +346,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function commitInput() {
     if (!editing) return;
+
+    // Leaving the field empty simply cancels editing and restores the display.
+    if (!display.value.trim()) {
+      editing = false;
+      display.classList.remove("is-invalid");
+      render();
+      return;
+    }
+
     const parsed = parseInput(display.value);
 
     if (parsed.valid) {
