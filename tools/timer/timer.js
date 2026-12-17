@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fullscreenBtn = document.getElementById("timer-fullscreen");
   const card = document.getElementById("timer-card");
 
+  const themeBtn = document.getElementById("timer-theme-btn");
   const songBtn = document.getElementById("timer-song-btn");
   const statsBtn = document.getElementById("timer-stats-btn");
 
@@ -16,6 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const soundList = document.getElementById("timer-sound-list");
   const volumeInput = document.getElementById("timer-volume");
   const volumeValue = document.getElementById("timer-volume-value");
+
+  const themeModal = document.getElementById("theme-modal");
+  const themeClose = document.getElementById("theme-close");
+  const themeList = document.getElementById("timer-theme-list");
 
   const statsModal = document.getElementById("stats-modal");
   const statsClose = document.getElementById("stats-close");
@@ -50,6 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const THEMES = [
+    { id: "blue", name: "Midnight" },
+    { id: "nebula", name: "Nebula" },
+    { id: "ocean", name: "Ocean" },
+    { id: "forest", name: "Forest" },
+    { id: "sunset", name: "Sunset" },
+    { id: "sakura", name: "Sakura" },
+    { id: "crimson", name: "Crimson" },
+    { id: "mono", name: "Mono" },
+  ];
+
   const storedSettings = readJson(SETTINGS_KEY, {});
   const settings = {
     sound:
@@ -63,7 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
       storedSettings.volume <= 100
         ? Math.round(storedSettings.volume)
         : 70,
+    theme: THEMES.some((theme) => theme.id === storedSettings.theme)
+      ? storedSettings.theme
+      : "blue",
   };
+
+  function applyTheme() {
+    document.body.dataset.timerTheme = settings.theme;
+  }
 
   const storedStats = readJson(STATS_KEY, {});
   const stats = {
@@ -620,6 +643,44 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   soundClose.addEventListener("click", () => closeModal(soundModal));
 
+  /* ---------- Theme modal ---------- */
+
+  function selectTheme(id) {
+    settings.theme = id;
+    writeJson(SETTINGS_KEY, settings);
+    applyTheme();
+    renderThemes();
+  }
+
+  function renderThemes() {
+    themeList.innerHTML = "";
+    THEMES.forEach((theme) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "timer-theme-option";
+      option.dataset.theme = theme.id;
+      option.setAttribute("role", "radio");
+      const active = settings.theme === theme.id;
+      option.setAttribute("aria-checked", String(active));
+      option.classList.toggle("is-active", active);
+      option.innerHTML = `
+        <span class="timer-theme-preview" aria-hidden="true"><span>00:00</span></span>
+        <span class="timer-theme-meta">
+          <span>${theme.name}</span>
+          <span class="timer-theme-check" aria-hidden="true">${CHECK_ICON}</span>
+        </span>
+      `;
+      option.addEventListener("click", () => selectTheme(theme.id));
+      themeList.appendChild(option);
+    });
+  }
+
+  themeBtn.addEventListener("click", () => {
+    renderThemes();
+    openModal(themeModal);
+  });
+  themeClose.addEventListener("click", () => closeModal(themeModal));
+
   /* ---------- Stats modal ---------- */
 
   function formatTotalTime(totalSeconds) {
@@ -673,6 +734,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Init ---------- */
 
+  applyTheme();
   renderSounds();
   updateVolumeUI();
   updateStatsUI();
