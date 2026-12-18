@@ -19,12 +19,14 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 - **Input:** Image file (local)
 - **Output:** Blurred image (downloadable)
 
-### Calculator
+### Online Calculator
 - **URL:** /tools/calculator/calculator
-- **Description:** Perform basic arithmetic calculations
+- **Description:** Free online calculator with percentage, square root, memory, history and a simple scientific mode
 - **Category:** Productivity
 - **Client-side:** Yes
-- **Operations:** Addition, subtraction, multiplication, division
+- **Operations:** Addition, subtraction, multiplication, division, percentage, square root, squares, reciprocals and powers
+- **Features:** Keyboard support, memory keys, calculation history, scientific mode, works offline
+- **Content:** How-to guide, keyboard shortcuts, worked examples, FAQ
 
 ### Password Generator
 - **URL:** /tools/password-gen/password-gen

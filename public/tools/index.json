@@ -243,15 +243,22 @@
     },
     {
       "id": "calculator",
-      "name": "Calculator",
+      "name": "Online Calculator",
       "emoji": "🧮",
-      "description": "Perform basic arithmetic calculations",
+      "description": "Free online calculator with percentage, square root, memory, history and a simple scientific mode",
       "url": "/tools/calculator/calculator",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["math", "calculate", "compute", "arithmetic", "numbers"],
+      "keywords": ["online calculator", "free calculator", "calculator", "math", "calculate", "compute", "arithmetic", "numbers", "percentage", "square root", "scientific calculator"],
       "details": {
-        "Operations": "Addition, subtraction, multiplication, division"
+        "Operations": "Addition, subtraction, multiplication, division, percentage, square root, squares, reciprocals and powers",
+        "Features": "Keyboard support, memory keys, calculation history, scientific mode, works offline",
+        "Content": "How-to guide, keyboard shortcuts, worked examples, FAQ"
+      },
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "monthly",
+        "priority": "0.9"
       }
     },
     {

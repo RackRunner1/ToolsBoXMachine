@@ -5,183 +5,802 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Use this free online calculator for everyday maths: addition, subtraction, multiplication and division. Fast, ad-free and runs entirely in your browser."
+      content="Use this free online calculator for addition, subtraction, multiplication and division. Works with your keyboard, runs offline and keeps your data private."
     />
-    <title>Free Online Calculator: Basic Arithmetic Tool (TBXM)</title>
+    <title>Free Online Calculator – Basic Maths, No Sign-Up</title>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href="../../.assets/logo/fav.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../style.css" />
-    <style>
-      .calculator-container {
-        background: #0f172a;
-        border: 1px solid var(--card-border);
-        border-radius: 1rem;
-        padding: 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto 4rem;
-      }
-
-      #display {
-        width: 100%;
-        height: 80px;
-        background: #1e293b;
-        border: 1px solid var(--card-border);
-        border-radius: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 2rem;
-        color: var(--primary-color);
-        text-align: right;
-        padding: 1rem;
-        box-sizing: border-box;
-        overflow: hidden;
-      }
-
-      .buttons-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(64px, 1fr));
-        grid-auto-rows: minmax(64px, auto);
-        gap: 0.5rem;
-        width: 100%;
-      }
-
-      .calc-btn {
-        background: #1e293b;
-        border: 1px solid var(--card-border);
-        border-radius: 0.5rem;
-        color: #e2e8f0;
-        font-size: 1.5rem;
-        font-weight: 500;
-        padding: 1rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .calc-btn:hover {
-        background: #334155;
-        border-color: var(--primary-color);
-        box-shadow: 0 0 10px var(--primary-glow);
-      }
-
-      .calc-btn:active {
-        background: #475569;
-      }
-
-      .operator {
-        background: var(--primary-color);
-        color: #0f172a;
-      }
-
-      .operator:hover {
-        background: #4f83e8;
-      }
-
-      @media (max-width: 480px) {
-        .calculator-container {
-          padding: 1.25rem;
-          gap: 1rem;
-          margin: 0 0.75rem 4rem;
-          width: auto;
-          max-width: 100%;
-        }
-        #display {
-          height: 65px;
-          font-size: 1.6rem;
-          padding: 0.75rem;
-        }
-        .buttons-grid {
-          grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: minmax(52px, auto);
-          gap: 0.4rem;
-        }
-        .calc-btn {
-          font-size: 1.25rem;
-          padding: 0.75rem;
-          border-radius: 0.4rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./calculator.css" />
+    <link
+      rel="canonical"
+      href="https://www.tbxm.org/tools/calculator/calculator"
+    />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Online Calculator",
   "url": "https://www.tbxm.org/tools/calculator/calculator",
-  "description": "Perform basic arithmetic calculations online.",
+  "description": "Free online calculator with percentage, square root, memory, history and a simple scientific mode. Runs entirely in your browser.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "featureList": [
+    "Addition, subtraction, multiplication and division",
+    "Percentage calculations",
+    "Square root, square, reciprocal and powers",
+    "Simple scientific mode with pi",
+    "Memory keys: MC, MR, M+, M- and MS",
+    "Calculation history",
+    "Keyboard support",
+    "Works entirely in the browser"
+  ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "creator": { "@type": "Person", "name": "RackRunner" }
+  "creator": { "@type": "Person", "name": "RackRunner" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ToolsBoXMachine",
+    "url": "https://www.tbxm.org"
+  },
+  "datePublished": "2026-05-15",
+  "dateModified": "2026-12-18",
+  "screenshot": "https://www.tbxm.org/og/calculator.png",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ToolsBoXMachine",
+    "url": "https://www.tbxm.org"
+  }
 }
-</script>
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.tbxm.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Online Calculator",
+      "item": "https://www.tbxm.org/tools/calculator/calculator"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use the online calculator with my keyboard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type digits with the number row or numpad, use +, -, *, / or ^ for operators, and press Enter or = to calculate. Press Backspace to delete a digit, Delete to clear the current entry, and Escape to clear everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator follow the order of operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Powers are evaluated before multiplication and division, and multiplication and division are evaluated before addition and subtraction. Operations with the same priority are evaluated from left to right. For example, 12 + 3 × 4 = 24."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the percentage button work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After + or -, the % button calculates that percentage of the previous number: 80 + 15% gives 92 and 120 - 20% gives 96. After × or ÷, it converts the current number to a fraction: 200 × 15% gives 30. On its own, 50% becomes 0.5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a square root or a power?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a number and press √ to take its square root, or press R on your keyboard. To raise a number to a power, use the xʸ button or the ^ key: enter the base, press xʸ, enter the exponent and press =. For example, 2 xʸ 8 = 256."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the scientific mode include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Scientific to show four extra functions: π (pi), x² (square), 1/x (reciprocal) and xʸ (power). Click Standard to hide them again. Square root, percentage, sign change, memory and history are available in both modes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do the memory buttons work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MS stores the number on the display, M+ adds it to memory and M- subtracts it from memory. MR recalls the stored value, MC clears memory, and a small M indicator appears when memory is not zero. Memory is kept for the current page session only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I view and reuse calculation history?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each completed calculation is added to the History panel, up to 20 entries. Click any history entry to put its result back on the display. Use Clear to empty the history. History stays in memory for the current page session and is never sent anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the calculator free and private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free, has no ads and no sign-up, and every calculation runs entirely in your browser. Nothing you type is sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once the page has loaded, all calculations, memory and history work locally in your browser without sending network requests. Reloading the page needs the site to be available again, or you can use the offline ToolsBoXApp for a fully local copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator show Error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Error appears for undefined operations such as division by zero, the reciprocal of zero, the square root of a negative number, or an invalid power. Press AC, Escape or type a new number to reset the calculator."
+      }
+    }
+  ]
+}
+    </script>
     <meta name="content-signal" content="ai-train, ai-input, search" />
-    <link rel="canonical" href="https://www.tbxm.org/tools/calculator/calculator" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.tbxm.org/og/calculator.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:image"
+      content="https://www.tbxm.org/og/calculator.png"
+    />
     <meta property="og:site_name" content="ToolsBoXMachine" />
-    <meta property="og:title" content="Free Online Calculator: Basic Arithmetic Tool (TBXM)" />
-    <meta property="og:url" content="https://www.tbxm.org/tools/calculator/calculator" />
+    <meta
+      property="og:title"
+      content="Free Online Calculator – Basic Maths, No Sign-Up"
+    />
+    <meta
+      property="og:url"
+      content="https://www.tbxm.org/tools/calculator/calculator"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Online Calculator: Basic Arithmetic Tool (TBXM)" />
-    <meta name="twitter:image" content="https://www.tbxm.org/og/calculator.png" />
-    <meta property="og:description" content="Use this free online calculator for everyday maths: addition, subtraction, multiplication and division. Fast, ad-free and runs entirely in your browser." />
-    <meta name="twitter:description" content="Use this free online calculator for everyday maths: addition, subtraction, multiplication and division. Fast, ad-free and runs entirely in your browser." />
+    <meta
+      name="twitter:title"
+      content="Free Online Calculator – Basic Maths, No Sign-Up"
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.tbxm.org/og/calculator.png"
+    />
+    <meta
+      property="og:description"
+      content="Use this free online calculator for addition, subtraction, multiplication and division. Works with your keyboard, runs offline and keeps your data private."
+    />
+    <meta
+      name="twitter:description"
+      content="Use this free online calculator for addition, subtraction, multiplication and division. Works with your keyboard, runs offline and keeps your data private."
+    />
   </head>
 
   <body class="tool-page">
-<div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"></div>
 
     <div class="hero-section">
-      <h1 class="page-title">Calculator</h1>
+      <h1 class="page-title">Online Calculator</h1>
       <p class="subtitle">
-        Perform basic arithmetic calculations quickly and easily.
+        Free calculator with percentage, square root, memory, history and a
+        simple scientific mode. Works with your keyboard and stays in your
+        browser.
       </p>
     </div>
 
-    <div class="calculator-container">
-      <input type="text" id="display" readonly value="0" />
+    <nav class="calc-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Online Calculator</li>
+      </ol>
+    </nav>
 
-      <div class="buttons-grid">
-        <button class="calc-btn" id="backspace">⌫</button>
-        <button class="calc-btn" id="clear">AC</button>
-        <button class="calc-btn" id="clear-entry">C</button>
-        <button class="calc-btn operator" id="divide">÷</button>
+    <main class="calc-wrap">
+      <div class="calculator-layout">
+        <section class="calculator-container" aria-label="Online calculator">
+          <div class="calc-toolbar">
+            <span
+              class="calc-memory-indicator"
+              id="memory-indicator"
+              aria-live="polite"
+              hidden
+            ></span>
+            <button
+              class="calc-mode-toggle"
+              id="toggle-scientific"
+              type="button"
+              aria-expanded="false"
+              title="Show the scientific functions"
+            >
+              Scientific
+            </button>
+          </div>
 
-        <button class="calc-btn" id="seven">7</button>
-        <button class="calc-btn" id="eight">8</button>
-        <button class="calc-btn" id="nine">9</button>
-        <button class="calc-btn operator" id="multiply">×</button>
+          <div class="calc-display">
+            <div
+              class="calc-expression"
+              id="calc-expression"
+              aria-live="off"
+            ></div>
+            <input
+              type="text"
+              id="display"
+              value="0"
+              readonly
+              aria-label="Calculator display"
+              aria-live="polite"
+              inputmode="none"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
 
-        <button class="calc-btn" id="four">4</button>
-        <button class="calc-btn" id="five">5</button>
-        <button class="calc-btn" id="six">6</button>
-        <button class="calc-btn operator" id="subtract">-</button>
+          <div class="calc-memory-row" aria-label="Memory functions">
+            <button
+              class="calc-memory-btn"
+              id="memory-clear"
+              type="button"
+              title="Clear memory"
+              aria-label="Clear memory"
+            >
+              MC
+            </button>
+            <button
+              class="calc-memory-btn"
+              id="memory-recall"
+              type="button"
+              title="Recall memory"
+              aria-label="Recall memory"
+            >
+              MR
+            </button>
+            <button
+              class="calc-memory-btn"
+              id="memory-add"
+              type="button"
+              title="Add display value to memory"
+              aria-label="Add display value to memory"
+            >
+              M+
+            </button>
+            <button
+              class="calc-memory-btn"
+              id="memory-subtract"
+              type="button"
+              title="Subtract display value from memory"
+              aria-label="Subtract display value from memory"
+            >
+              M−
+            </button>
+            <button
+              class="calc-memory-btn"
+              id="memory-store"
+              type="button"
+              title="Store display value in memory"
+              aria-label="Store display value in memory"
+            >
+              MS
+            </button>
+          </div>
 
-        <button class="calc-btn" id="one">1</button>
-        <button class="calc-btn" id="two">2</button>
-        <button class="calc-btn" id="three">3</button>
-        <button class="calc-btn operator" id="add">+</button>
+          <div
+            class="calc-scientific-row"
+            id="scientific-row"
+            aria-label="Scientific functions"
+            hidden
+          >
+            <button
+              class="calc-btn calc-fn"
+              id="pi"
+              type="button"
+              aria-label="Pi"
+              title="Insert pi"
+            >
+              π
+            </button>
+            <button
+              class="calc-btn calc-fn"
+              id="square"
+              type="button"
+              aria-label="Square"
+              title="Square the current number"
+            >
+              x²
+            </button>
+            <button
+              class="calc-btn calc-fn"
+              id="reciprocal"
+              type="button"
+              aria-label="Reciprocal"
+              title="Reciprocal (1 divided by the current number)"
+            >
+              1/x
+            </button>
+            <button
+              class="calc-btn calc-fn"
+              id="power"
+              type="button"
+              aria-label="Power"
+              title="Raise to a power"
+            >
+              xʸ
+            </button>
+          </div>
 
-        <button class="calc-btn" id="zero" style="grid-column: span 2">0</button>
-        <button class="calc-btn" id="decimal">.</button>
-        <button class="calc-btn operator" id="equals">=</button>
+          <div class="calc-functions-row" aria-label="Everyday functions">
+            <button
+              class="calc-btn calc-fn"
+              id="percent"
+              type="button"
+              aria-label="Percent"
+              title="Percentage"
+            >
+              %
+            </button>
+            <button
+              class="calc-btn calc-fn"
+              id="sign"
+              type="button"
+              aria-label="Toggle sign"
+              title="Change the sign of the current number"
+            >
+              ±
+            </button>
+            <button
+              class="calc-btn calc-fn"
+              id="sqrt"
+              type="button"
+              aria-label="Square root"
+              title="Square root (R)"
+            >
+              √
+            </button>
+          </div>
+
+          <div class="buttons-grid">
+            <button
+              class="calc-btn"
+              id="clear"
+              type="button"
+              aria-label="Clear all"
+              title="Clear all"
+            >
+              AC
+            </button>
+            <button
+              class="calc-btn"
+              id="clear-entry"
+              type="button"
+              aria-label="Clear current entry"
+              title="Clear current entry"
+            >
+              C
+            </button>
+            <button
+              class="calc-btn"
+              id="backspace"
+              type="button"
+              aria-label="Backspace"
+              title="Delete last digit"
+            >
+              ⌫
+            </button>
+            <button
+              class="calc-btn operator"
+              id="divide"
+              type="button"
+              aria-label="Divide"
+            >
+              ÷
+            </button>
+
+            <button class="calc-btn" id="seven" type="button">7</button>
+            <button class="calc-btn" id="eight" type="button">8</button>
+            <button class="calc-btn" id="nine" type="button">9</button>
+            <button
+              class="calc-btn operator"
+              id="multiply"
+              type="button"
+              aria-label="Multiply"
+            >
+              ×
+            </button>
+
+            <button class="calc-btn" id="four" type="button">4</button>
+            <button class="calc-btn" id="five" type="button">5</button>
+            <button class="calc-btn" id="six" type="button">6</button>
+            <button
+              class="calc-btn operator"
+              id="subtract"
+              type="button"
+              aria-label="Subtract"
+            >
+              −
+            </button>
+
+            <button class="calc-btn" id="one" type="button">1</button>
+            <button class="calc-btn" id="two" type="button">2</button>
+            <button class="calc-btn" id="three" type="button">3</button>
+            <button
+              class="calc-btn operator"
+              id="add"
+              type="button"
+              aria-label="Add"
+            >
+              +
+            </button>
+
+            <button class="calc-btn calc-zero" id="zero" type="button">0</button>
+            <button
+              class="calc-btn"
+              id="decimal"
+              type="button"
+              aria-label="Decimal point"
+              title="Decimal point"
+            >
+              .
+            </button>
+            <button
+              class="calc-btn operator"
+              id="equals"
+              type="button"
+              aria-label="Equals"
+            >
+              =
+            </button>
+          </div>
+        </section>
+
+        <aside class="calc-history" aria-labelledby="history-title">
+          <div class="calc-history-header">
+            <h2 class="calc-history-title" id="history-title">History</h2>
+            <button
+              class="calc-history-clear"
+              id="clear-history"
+              type="button"
+            >
+              Clear
+            </button>
+          </div>
+          <p class="calc-history-empty" id="history-empty">
+            Your completed calculations will appear here. Click an entry to
+            reuse its result.
+          </p>
+          <ul class="calc-history-list" id="history-list"></ul>
+        </aside>
       </div>
-    </div>
+
+      <section class="calc-info">
+        <h2>How to use the online calculator</h2>
+        <p>
+          This free online calculator handles everyday arithmetic — addition,
+          subtraction, multiplication and division — plus percentages, square
+          roots, powers, memory and a simple scientific mode. Everything runs
+          locally in your browser, so there is no account to create and no data
+          is sent to a server.
+        </p>
+        <ol>
+          <li>
+            Enter your number using the on-screen keys or your keyboard. Use
+            the <strong>C</strong> button to clear the current entry, or
+            <strong>AC</strong> to start over.
+          </li>
+          <li>
+            Choose an operator (<strong>+</strong>, <strong>−</strong>,
+            <strong>×</strong>, <strong>÷</strong> or <strong>xʸ</strong>), then
+            enter the next number. The line above the display shows the
+            expression you are building.
+          </li>
+          <li>
+            Press <strong>=</strong> or <strong>Enter</strong> to calculate.
+            The result appears on the display and is added to the history
+            panel.
+          </li>
+          <li>
+            Use the function keys (<strong>%</strong>, <strong>√</strong>,
+            <strong>±</strong>, <strong>x²</strong>, <strong>1/x</strong>,
+            <strong>π</strong>) when you need them. They apply immediately to
+            the number on the display.
+          </li>
+          <li>
+            Use <strong>MS</strong>, <strong>M+</strong>, <strong>M−</strong>
+            and <strong>MR</strong> to keep intermediate results in memory, or
+            click a history entry to reuse a previous result.
+          </li>
+        </ol>
+
+        <h2>Keyboard shortcuts</h2>
+        <p>
+          The calculator works without a mouse. Shortcuts are ignored while you
+          are typing in another field, such as the site search.
+        </p>
+        <div class="calc-table-wrap">
+          <table class="calc-table">
+            <caption>Calculator keyboard shortcuts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>0</kbd>–<kbd>9</kbd></td>
+                <td>Enter digits</td>
+              </tr>
+              <tr>
+                <td><kbd>.</kbd> or <kbd>,</kbd></td>
+                <td>Enter a decimal point</td>
+              </tr>
+              <tr>
+                <td>
+                  <kbd>+</kbd>, <kbd>-</kbd>, <kbd>*</kbd>, <kbd>/</kbd>,
+                  <kbd>^</kbd>
+                </td>
+                <td>Add, subtract, multiply, divide or raise to a power</td>
+              </tr>
+              <tr>
+                <td><kbd>%</kbd></td>
+                <td>Percentage</td>
+              </tr>
+              <tr>
+                <td><kbd>R</kbd></td>
+                <td>Square root</td>
+              </tr>
+              <tr>
+                <td><kbd>Enter</kbd> or <kbd>=</kbd></td>
+                <td>Calculate the result</td>
+              </tr>
+              <tr>
+                <td><kbd>Backspace</kbd></td>
+                <td>Delete the last digit</td>
+              </tr>
+              <tr>
+                <td><kbd>Delete</kbd></td>
+                <td>Clear the current entry</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Clear everything</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Examples of calculations</h2>
+        <p>
+          The calculator follows the normal order of operations: powers and
+          square roots first, then multiplication and division, then addition
+          and subtraction. Operations with the same priority are evaluated from
+          left to right.
+        </p>
+        <div class="calc-table-wrap">
+          <table class="calc-table">
+            <caption>Common calculator examples</caption>
+            <thead>
+              <tr>
+                <th scope="col">Calculation</th>
+                <th scope="col">How to enter it</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Add a 15% tip to 80</td>
+                <td><code>80 + 15 % =</code></td>
+                <td><strong>92</strong></td>
+              </tr>
+              <tr>
+                <td>Take 25% off 120</td>
+                <td><code>120 − 25 % =</code></td>
+                <td><strong>90</strong></td>
+              </tr>
+              <tr>
+                <td>Find 15% of 200</td>
+                <td><code>200 × 15 % =</code></td>
+                <td><strong>30</strong></td>
+              </tr>
+              <tr>
+                <td>Follow the order of operations</td>
+                <td><code>12 + 3 × 4 =</code></td>
+                <td><strong>24</strong></td>
+              </tr>
+              <tr>
+                <td>Square root of 144</td>
+                <td><code>144 √</code></td>
+                <td><strong>12</strong></td>
+              </tr>
+              <tr>
+                <td>Raise 2 to the power of 8</td>
+                <td><code>2 xʸ 8 =</code></td>
+                <td><strong>256</strong></td>
+              </tr>
+              <tr>
+                <td>Reciprocal of 4</td>
+                <td><code>4 1/x</code></td>
+                <td><strong>0.25</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Percentage, square root and scientific mode</h2>
+        <p>
+          The percentage button is context-aware. After <strong>+</strong> or
+          <strong>−</strong>, it calculates a percentage of the previous number,
+          which is ideal for tips, discounts and tax. For example,
+          <code>80 + 15 % =</code> gives <strong>92</strong> and
+          <code>120 − 25 % =</code> gives <strong>90</strong>. After
+          <strong>×</strong> or <strong>÷</strong>, it converts the current
+          number to a fraction: <code>200 × 15 % =</code> gives
+          <strong>30</strong>. Used on its own, <code>50 %</code> becomes
+          <strong>0.5</strong>.
+        </p>
+        <p>
+          Click <strong>Scientific</strong> to reveal four extra functions:
+          <strong>π</strong> (pi), <strong>x²</strong> (square),
+          <strong>1/x</strong> (reciprocal) and <strong>xʸ</strong> (power).
+          Click <strong>Standard</strong> to hide them again. Square root,
+          percentage, sign change, memory and history remain available in both
+          modes.
+        </p>
+        <p>
+          Square roots and unary functions apply immediately to the number on
+          the display. If an operation is undefined — for example, division by
+          zero, the reciprocal of zero, the square root of a negative number or
+          an invalid power — the display shows <strong>Error</strong>. Press
+          <strong>AC</strong>, <strong>Esc</strong> or type a new number to
+          reset.
+        </p>
+
+        <h2>Memory and history</h2>
+        <p>
+          The memory keys let you carry a number across several calculations:
+          <strong>MS</strong> stores the displayed value, <strong>M+</strong>
+          adds the displayed value to memory, <strong>M−</strong> subtracts it,
+          <strong>MR</strong> recalls it and <strong>MC</strong> clears memory.
+          A small <strong>M</strong> indicator in the toolbar shows the stored
+          value when memory is not zero.
+        </p>
+        <p>
+          Every completed calculation is added to the <strong>History</strong>
+          panel, up to 20 entries. Click an entry to put its result back on the
+          display, or use <strong>Clear</strong> to empty the list. Memory and
+          history exist only for the current page session: they are not saved
+          to your account, not stored in cookies and not sent anywhere.
+        </p>
+
+        <h2>Accuracy and privacy</h2>
+        <p>
+          TBXM Calculator uses standard JavaScript floating-point arithmetic and
+          rounds displayed results to 12 significant digits, which removes
+          common artefacts such as <code>0.1 + 0.2 = 0.30000000000000004</code>.
+          It is well suited to everyday maths, quick checks, budgeting and
+          homework. For medical, engineering or financial decisions that need
+          certified precision, verify the result with a dedicated tool.
+        </p>
+        <p>
+          The calculator is free, ad-free and fully client-side: all arithmetic,
+          memory, history and keyboard handling happen in your browser. See the
+          <a href="/pages/privacy">privacy policy</a> for details, or try
+          <a href="/pages/app">ToolsBoXApp</a> if you want a fully offline
+          desktop copy of the tools.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="calc-faq">
+          <h3>How do I use the online calculator with my keyboard?</h3>
+          <p>
+            Type digits with the number row or numpad, use +, -, *, / or ^ for
+            operators, and press Enter or = to calculate. Press Backspace to
+            delete a digit, Delete to clear the current entry, and Escape to
+            clear everything.
+          </p>
+
+          <h3>Does the calculator follow the order of operations?</h3>
+          <p>
+            Yes. Powers are evaluated before multiplication and division, and
+            multiplication and division are evaluated before addition and
+            subtraction. Operations with the same priority are evaluated from
+            left to right. For example, 12 + 3 × 4 = 24.
+          </p>
+
+          <h3>How does the percentage button work?</h3>
+          <p>
+            After + or -, the % button calculates that percentage of the
+            previous number: 80 + 15% gives 92 and 120 - 20% gives 96. After ×
+            or ÷, it converts the current number to a fraction: 200 × 15% gives
+            30. On its own, 50% becomes 0.5.
+          </p>
+
+          <h3>How do I calculate a square root or a power?</h3>
+          <p>
+            Enter a number and press √ to take its square root, or press R on
+            your keyboard. To raise a number to a power, use the xʸ button or
+            the ^ key: enter the base, press xʸ, enter the exponent and press =.
+            For example, 2 xʸ 8 = 256.
+          </p>
+
+          <h3>What does the scientific mode include?</h3>
+          <p>
+            Click Scientific to show four extra functions: π (pi), x² (square),
+            1/x (reciprocal) and xʸ (power). Click Standard to hide them again.
+            Square root, percentage, sign change, memory and history are
+            available in both modes.
+          </p>
+
+          <h3>How do the memory buttons work?</h3>
+          <p>
+            MS stores the number on the display, M+ adds it to memory and M-
+            subtracts it from memory. MR recalls the stored value, MC clears
+            memory, and a small M indicator appears when memory is not zero.
+            Memory is kept for the current page session only.
+          </p>
+
+          <h3>How do I view and reuse calculation history?</h3>
+          <p>
+            Each completed calculation is added to the History panel, up to 20
+            entries. Click any history entry to put its result back on the
+            display. Use Clear to empty the history. History stays in memory
+            for the current page session and is never sent anywhere.
+          </p>
+
+          <h3>Is the calculator free and private?</h3>
+          <p>
+            Yes. It is free, has no ads and no sign-up, and every calculation
+            runs entirely in your browser. Nothing you type is sent to a
+            server.
+          </p>
+
+          <h3>Does the calculator work offline?</h3>
+          <p>
+            Once the page has loaded, all calculations, memory and history work
+            locally in your browser without sending network requests. Reloading
+            the page needs the site to be available again, or you can use the
+            offline ToolsBoXApp for a fully local copy.
+          </p>
+
+          <h3>Why does the calculator show Error?</h3>
+          <p>
+            Error appears for undefined operations such as division by zero,
+            the reciprocal of zero, the square root of a negative number, or an
+            invalid power. Press AC, Escape or type a new number to reset the
+            calculator.
+          </p>
+        </div>
+      </section>
+    </main>
 
     <script type="module" src="./calculator.js"></script>
-
-<div id="footer-placeholder"></div>
+    <div id="footer-placeholder"></div>
     <script src="/ui/include.js"></script>
     <script src="/ui/navbar.js"></script>
-</body>
+  </body>
 </html>

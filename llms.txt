@@ -7,7 +7,7 @@ TBXM is an open-source toolbox running entirely client-side. All processing happ
 ## Tools
 
 - [Blur Image](/tools/blur/blur): Protect privacy by blurring sensitive parts of images
-- [Calculator](/tools/calculator/calculator): Perform basic arithmetic calculations
+- [Online Calculator](/tools/calculator/calculator): Free online calculator with percentage, square root, memory, history and a simple scientific mode
 - [Password Generator](/tools/password-gen/password-gen): Generate secure passwords or passphrases
 - [QR Code Generator](/tools/qr-gen/qr-gen): Create custom QR codes for any link or text
 - [QR Code Reader](/tools/qr-reader/qr-reader): Scan and decode QR codes to see what is inside
