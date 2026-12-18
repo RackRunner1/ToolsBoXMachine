@@ -245,14 +245,14 @@
       "id": "calculator",
       "name": "Online Calculator",
       "emoji": "🧮",
-      "description": "Free online calculator with percentage, square root, memory, history and a simple scientific mode",
+      "description": "Free online calculator with percentage, square root, memory and a simple scientific mode",
       "url": "/tools/calculator/calculator",
       "category": "productivity",
       "clientSide": true,
       "keywords": ["online calculator", "free calculator", "calculator", "math", "calculate", "compute", "arithmetic", "numbers", "percentage", "square root", "scientific calculator"],
       "details": {
         "Operations": "Addition, subtraction, multiplication, division, percentage, square root, squares, reciprocals and powers",
-        "Features": "Keyboard support, memory keys, calculation history, scientific mode, works offline",
+        "Features": "Keyboard support, memory keys, scientific mode, works offline",
         "Content": "How-to guide, keyboard shortcuts, worked examples, FAQ"
       },
       "sitemap": {
@@ -363,9 +363,9 @@
       "url": "/tools/new-year-countdown/new-year-countdown",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["new year countdown 2027", "new year countdown", "countdown to new year", "days until new year", "new years countdown", "new year timer", "january 1 2027", "time since new year", "new years eve countdown", "fullscreen countdown", "new year countdown widget"],
+      "keywords": ["new year countdown 2027", "new year countdown", "countdown to new year", "days until new year", "new years countdown", "new year timer", "january 1 2027", "time since new year", "new years eve countdown", "fullscreen countdown"],
       "details": {
-        "Features": "Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export, embeddable widget",
+        "Features": "Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export",
         "Content": "New Year dates from 2027 to 2037, start times by timezone, fullscreen and calendar guides, FAQ, localized pages in 8 languages"
       },
       "sitemap": {

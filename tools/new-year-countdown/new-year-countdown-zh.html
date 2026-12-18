@@ -174,13 +174,6 @@
       <p class="subtitle">距离 2027 年 1 月 1 日的剩余天数、小时、分钟和秒数（按您的时区）。</p>
     </div>
 
-    <nav class="ny-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">首页</a></li>
-        <li aria-current="page">2027 新年倒计时</li>
-      </ol>
-    </nav>
-
     <main class="ny-wrap">
       <div class="ny-card" id="ny-card">
         <button
@@ -244,8 +237,6 @@
           </div>
           <span class="ny-progress-pct" id="ny-progress-pct">…</span>
         </div>
-
-        <a class="ny-embed-credit" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" target="_blank" rel="noopener">TBXM 新年倒计时</a>
       </div>
 
       <p class="ny-static-answer" id="ny-static-answer">
@@ -256,10 +247,9 @@
         <button class="ny-action-btn" id="ny-calendar-btn" type="button">
           添加到日历 (.ics)
         </button>
-        <a class="ny-action-btn" href="#embed-countdown">嵌入倒计时</a>
       </div>
 
-      <section class="ny-metrics-section" aria-labelledby="ny-metrics-title">
+      <section class="ny-info">
         <h2 id="ny-metrics-title">距离 2027 新年剩余多少周、小时、分钟和秒</h2>
         <p>这些数值与主倒计时一起每秒更新。它们使用浏览器提供的时区，与您的本地新年保持一致。</p>
         <div class="ny-metrics-grid">
@@ -297,9 +287,7 @@
           </div>
         </div>
         <p class="ny-metrics-note">工作日只统计新年之前的星期一至星期五，不排除法定节假日，因为各国假日不同。夜晚数表示距离新年还有多少个夜晚。</p>
-      </section>
 
-      <section class="ny-info">
         <h2>新年倒计时如何工作</h2>
         <p>这个免费的新年倒计时显示距离您本地时区 1 月 1 日 00:00 的准确剩余时间。计时器每秒更新，显示距离新年的天数、小时、分钟和秒数，并附带当前年份的进度条。所有内容都在浏览器中运行：无需注册账号，也不会跟踪任何数据。</p>
 
@@ -384,17 +372,6 @@
 
         <h2>将新年添加到日历</h2>
         <p>点击上方的 <strong>添加到日历 (.ics)</strong> 按钮，下载新年日历文件。事件会在您的浏览器中生成，使用您本地时区的下一个新年日期；可导入 Apple 日历、Google 日历、Outlook 或其他日历应用。</p>
-
-        <h2 id="embed-countdown">嵌入新年倒计时小部件</h2>
-        <p>使用下方代码将实时倒计时添加到您的博客、活动页面或社区网站。小部件完全在访客浏览器中运行，并包含指向 TBXM 的链接。</p>
-        <textarea class="ny-embed-code" id="ny-embed-code" readonly rows="5">&lt;iframe src=&quot;https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh?embed=1&quot; title=&quot;2027 新年倒计时&quot; width=&quot;100%&quot; height=&quot;420&quot; loading=&quot;lazy&quot; style=&quot;border:0;border-radius:16px;&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href=&quot;https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh&quot;&gt;TBXM 新年倒计时&lt;/a&gt;&lt;/p&gt;</textarea>
-        <div class="ny-actions">
-          <button class="ny-action-btn" id="ny-copy-embed-btn" type="button">
-            复制代码
-          </button>
-          <span class="ny-copy-status" id="ny-copy-status" aria-live="polite"></span>
-        </div>
 
         <h2>常见问题</h2>
         <div class="ny-faq">

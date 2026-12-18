@@ -21,11 +21,11 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 
 ### Online Calculator
 - **URL:** /tools/calculator/calculator
-- **Description:** Free online calculator with percentage, square root, memory, history and a simple scientific mode
+- **Description:** Free online calculator with percentage, square root, memory and a simple scientific mode
 - **Category:** Productivity
 - **Client-side:** Yes
 - **Operations:** Addition, subtraction, multiplication, division, percentage, square root, squares, reciprocals and powers
-- **Features:** Keyboard support, memory keys, calculation history, scientific mode, works offline
+- **Features:** Keyboard support, memory keys, scientific mode, works offline
 - **Content:** How-to guide, keyboard shortcuts, worked examples, FAQ
 
 ### Password Generator
@@ -85,7 +85,7 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 - **Description:** Live countdown with the days, hours, minutes and seconds until January 1, 2027, in your timezone
 - **Category:** Productivity
 - **Client-side:** Yes
-- **Features:** Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export, embeddable widget
+- **Features:** Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export
 - **Content:** New Year dates from 2027 to 2037, start times by timezone, fullscreen and calendar guides, FAQ, localized pages in 8 languages
 
 ### Typing Speed Test

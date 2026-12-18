@@ -1,16 +1,10 @@
 const display = document.getElementById("display");
-const expressionEl = document.getElementById("calc-expression");
-const historyList = document.getElementById("history-list");
-const historyEmpty = document.getElementById("history-empty");
-const clearHistoryBtn = document.getElementById("clear-history");
 const memoryIndicator = document.getElementById("memory-indicator");
 const scientificRow = document.getElementById("scientific-row");
 const scientificToggle = document.getElementById("toggle-scientific");
 
 const OPERATORS = ["+", "-", "*", "/", "^"];
-const SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
 const PRECEDENCE = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
-const MAX_HISTORY = 20;
 
 const DIGIT_BUTTONS = {
   zero: "0",
@@ -38,9 +32,7 @@ let currentInput = "0";
 let awaitingNumber = false;
 let justEvaluated = false;
 let errorState = false;
-let lastExpression = "";
 let memory = 0;
-let history = [];
 
 function isOperator(token) {
   return OPERATORS.includes(token);
@@ -60,37 +52,15 @@ function resetState() {
   awaitingNumber = false;
   justEvaluated = false;
   errorState = false;
-  lastExpression = "";
-}
-
-function renderExpression() {
-  const parts = tokens.map((token) =>
-    isOperator(token) ? SYMBOLS[token] : token,
-  );
-  if (!awaitingNumber && !errorState) {
-    parts.push(currentInput);
-  }
-  return parts.join(" ");
 }
 
 function render() {
   if (errorState) {
     display.value = "Error";
-    expressionEl.textContent = "";
-    expressionEl.title = "";
     return;
   }
 
   display.value = currentInput;
-
-  let expression;
-  if (justEvaluated) {
-    expression = lastExpression ? `${lastExpression} =` : "";
-  } else {
-    expression = renderExpression();
-  }
-  expressionEl.textContent = expression;
-  expressionEl.title = expression;
 }
 
 function setError() {
@@ -99,7 +69,6 @@ function setError() {
   awaitingNumber = false;
   justEvaluated = false;
   errorState = true;
-  lastExpression = "";
   render();
 }
 
@@ -188,7 +157,6 @@ function setOperation(op) {
     tokens = [];
     awaitingNumber = false;
     justEvaluated = false;
-    lastExpression = "";
   }
 
   if (!awaitingNumber) {
@@ -254,9 +222,6 @@ function applyUnary(kind) {
   }
 
   currentInput = formatNumber(result);
-  if (justEvaluated) {
-    lastExpression = "";
-  }
   render();
 }
 
@@ -276,9 +241,6 @@ function toggleSign() {
 
   if (currentInput === "-0") {
     currentInput = "0";
-  }
-  if (justEvaluated) {
-    lastExpression = "";
   }
   render();
 }
@@ -316,9 +278,6 @@ function applyPercent() {
   }
 
   currentInput = formatNumber(result);
-  if (justEvaluated) {
-    lastExpression = "";
-  }
   render();
 }
 
@@ -391,59 +350,6 @@ function evaluate(expression) {
   return values[0];
 }
 
-function renderHistory() {
-  if (!historyList) return;
-  historyList.replaceChildren();
-
-  if (historyEmpty) {
-    historyEmpty.hidden = history.length > 0;
-  }
-
-  for (const item of history) {
-    const li = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calc-history-item";
-    button.title = "Use this result";
-
-    const expressionSpan = document.createElement("span");
-    expressionSpan.className = "calc-history-expr";
-    expressionSpan.textContent = `${item.expression} =`;
-
-    const resultSpan = document.createElement("span");
-    resultSpan.className = "calc-history-result";
-    resultSpan.textContent = item.result;
-
-    button.append(expressionSpan, resultSpan);
-    button.addEventListener("click", (event) => {
-      if (errorState) resetState();
-      tokens = [];
-      awaitingNumber = false;
-      justEvaluated = true;
-      lastExpression = "";
-      currentInput = item.result;
-      render();
-      if (event.detail > 0) button.blur();
-    });
-
-    li.append(button);
-    historyList.append(li);
-  }
-}
-
-function addHistory(expression, result) {
-  history.unshift({ expression, result });
-  if (history.length > MAX_HISTORY) {
-    history = history.slice(0, MAX_HISTORY);
-  }
-  renderHistory();
-}
-
-function clearHistory() {
-  history = [];
-  renderHistory();
-}
-
 function calculate() {
   if (errorState) return;
 
@@ -456,10 +362,6 @@ function calculate() {
     expression.pop();
   }
   if (!expression.length) return;
-
-  const expressionText = expression
-    .map((token) => (isOperator(token) ? SYMBOLS[token] : token))
-    .join(" ");
 
   const result = evaluate(expression);
   if (result === null) {
@@ -477,11 +379,7 @@ function calculate() {
   tokens = [];
   awaitingNumber = false;
   justEvaluated = true;
-  lastExpression = expressionText;
 
-  if (expression.length > 1) {
-    addHistory(expressionText, formatted);
-  }
   render();
 }
 
@@ -508,7 +406,6 @@ function memoryRecall() {
   currentInput = formatNumber(memory);
   awaitingNumber = false;
   justEvaluated = false;
-  lastExpression = "";
   render();
 }
 
@@ -559,13 +456,6 @@ bindButton("memory-recall", memoryRecall);
 bindButton("memory-add", () => memoryAdd(1));
 bindButton("memory-subtract", () => memoryAdd(-1));
 bindButton("memory-store", memoryStore);
-
-if (clearHistoryBtn) {
-  clearHistoryBtn.addEventListener("click", (event) => {
-    clearHistory();
-    if (event.detail > 0) clearHistoryBtn.blur();
-  });
-}
 
 if (scientificToggle) {
   scientificToggle.addEventListener("click", (event) => {
@@ -633,5 +523,4 @@ document.addEventListener("keydown", (event) => {
 
 setScientificMode(false);
 updateMemoryIndicator();
-renderHistory();
 render();

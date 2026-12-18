@@ -83,8 +83,7 @@
     "Year progress bar",
     "Fullscreen countdown",
     "Timezone-aware",
-    "Add to calendar",
-    "Embeddable countdown widget"
+    "Add to calendar"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "creator": { "@type": "Person", "name": "RackRunner" },
@@ -231,13 +230,6 @@
       </p>
     </div>
 
-    <nav class="ny-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">New Year Countdown 2027</li>
-      </ol>
-    </nav>
-
     <main class="ny-wrap">
       <div class="ny-card" id="ny-card">
         <button
@@ -301,14 +293,6 @@
           </div>
           <span class="ny-progress-pct" id="ny-progress-pct">…</span>
         </div>
-
-        <a
-          class="ny-embed-credit"
-          href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
-          target="_blank"
-          rel="noopener"
-          >New Year Countdown by TBXM</a
-        >
       </div>
 
       <p class="ny-static-answer" id="ny-static-answer">
@@ -321,10 +305,9 @@
         <button class="ny-action-btn" id="ny-calendar-btn" type="button">
           Add to calendar (.ics)
         </button>
-        <a class="ny-action-btn" href="#embed-countdown">Embed countdown</a>
       </div>
 
-      <section class="ny-metrics-section" aria-labelledby="ny-metrics-title">
+      <section class="ny-info">
         <h2 id="ny-metrics-title">
           Time left until New Year 2027 in weeks, hours, minutes and seconds
         </h2>
@@ -372,9 +355,7 @@
           exclude public holidays, because holidays vary by country. Sleeps are
           the number of nights until New Year's Day.
         </p>
-      </section>
 
-      <section class="ny-info">
         <h2>How the New Year countdown works</h2>
         <p>
           This free New Year countdown shows the exact time left until January
@@ -541,22 +522,6 @@
           you can import it into Apple Calendar, Google Calendar, Outlook or
           any other calendar app.
         </p>
-
-        <h2 id="embed-countdown">Embed the New Year countdown widget</h2>
-        <p>
-          Add the live countdown to your blog, event page or community site
-          with the embed code below. The widget runs entirely in the visitor's
-          browser and includes a link back to TBXM.
-        </p>
-        <textarea class="ny-embed-code" id="ny-embed-code" readonly rows="5">
-&lt;iframe src="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown?embed=1" title="New Year Countdown 2027" width="100%" height="420" loading="lazy" style="border:0;border-radius:16px;"&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"&gt;New Year Countdown by TBXM&lt;/a&gt;&lt;/p&gt;</textarea>
-        <div class="ny-actions">
-          <button class="ny-action-btn" id="ny-copy-embed-btn" type="button">
-            Copy embed code
-          </button>
-          <span class="ny-copy-status" id="ny-copy-status" aria-live="polite"></span>
-        </div>
 
         <h2>Frequently asked questions</h2>
         <div class="ny-faq">

@@ -33,8 +33,6 @@
       calendarSummary: "New Year's Day {year}",
       calendarDescription:
         "New Year countdown by TBXM: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Copied!",
-      copyFailed: "Copy failed — select the code manually.",
     },
     fr: {
       locale: "fr-FR",
@@ -64,8 +62,6 @@
       calendarSummary: "Jour de l’an {year}",
       calendarDescription:
         "Compte à rebours du Nouvel An par TBXM : https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Copié !",
-      copyFailed: "Échec de la copie — sélectionnez le code manuellement.",
     },
     es: {
       locale: "es-ES",
@@ -95,9 +91,6 @@
       calendarSummary: "Año Nuevo {year}",
       calendarDescription:
         "Cuenta atrás de Año Nuevo por TBXM: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "¡Copiado!",
-      copyFailed:
-        "No se pudo copiar — selecciona el código manualmente.",
     },
     pt: {
       locale: "pt-BR",
@@ -127,8 +120,6 @@
       calendarSummary: "Ano Novo {year}",
       calendarDescription:
         "Contagem regressiva de Ano Novo por TBXM: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Copiado!",
-      copyFailed: "Falha ao copiar — selecione o código manualmente.",
     },
     tr: {
       locale: "tr-TR",
@@ -158,8 +149,6 @@
       calendarSummary: "Yeni Yıl {year}",
       calendarDescription:
         "TBXM Yeni Yıl geri sayımı: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Kopyalandı!",
-      copyFailed: "Kopyalanamadı — kodu manuel olarak seçin.",
     },
     id: {
       locale: "id-ID",
@@ -189,8 +178,6 @@
       calendarSummary: "Tahun Baru {year}",
       calendarDescription:
         "Hitung mundur Tahun Baru oleh TBXM: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Disalin!",
-      copyFailed: "Gagal menyalin — pilih kode secara manual.",
     },
     ru: {
       locale: "ru-RU",
@@ -225,8 +212,6 @@
       calendarSummary: "Новый год {year}",
       calendarDescription:
         "Обратный отсчёт до Нового года от TBXM: https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "Скопировано!",
-      copyFailed: "Не удалось скопировать — выделите код вручную.",
     },
     zh: {
       locale: "zh-CN",
@@ -255,8 +240,6 @@
       calendarSummary: "{year} 年元旦",
       calendarDescription:
         "TBXM 新年倒计时：https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
-      copied: "已复制！",
-      copyFailed: "复制失败 — 请手动选择代码。",
     },
   };
 
@@ -692,48 +675,6 @@
       setTimeout(function () {
         URL.revokeObjectURL(url);
       }, 1000);
-    });
-  }
-
-  /* ---------- Embed ---------- */
-
-  var params = new URLSearchParams(window.location.search);
-  if (params.get("embed") === "1") {
-    document.body.classList.add("ny-embed-mode");
-  }
-
-  var copyEmbedBtn = document.getElementById("ny-copy-embed-btn");
-  var embedCode = document.getElementById("ny-embed-code");
-  var copyStatus = document.getElementById("ny-copy-status");
-
-  if (copyEmbedBtn && embedCode) {
-    copyEmbedBtn.addEventListener("click", function () {
-      var code = embedCode.value;
-      var showStatus = function (message) {
-        if (copyStatus) {
-          copyStatus.textContent = message;
-        }
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(code)
-          .then(function () {
-            showStatus(i18n.copied);
-          })
-          .catch(function () {
-            embedCode.select();
-            showStatus(i18n.copyFailed);
-          });
-      } else {
-        embedCode.select();
-        try {
-          document.execCommand("copy");
-          showStatus(i18n.copied);
-        } catch {
-          showStatus(i18n.copyFailed);
-        }
-      }
     });
   }
 })();

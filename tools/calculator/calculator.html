@@ -12,7 +12,355 @@
     <link rel="icon" href="../../.assets/logo/fav.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../style.css" />
-    <link rel="stylesheet" href="./calculator.css" />
+    <style>
+      .calculator-container {
+        background: #0f172a;
+        border: 1px solid var(--card-border);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        width: calc(100% - 2rem);
+        max-width: 420px;
+        margin: 1rem auto 1.5rem;
+      }
+
+      .calc-topline {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 1.5rem;
+      }
+
+      .calc-memory-indicator {
+        color: #93c5fd;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+      }
+
+      .calc-memory-indicator[hidden] {
+        display: none;
+      }
+
+      .calc-mode-toggle {
+        margin-left: auto;
+        padding: 0.2rem 0;
+        border: none;
+        background: transparent;
+        color: #93c5fd;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .calc-mode-toggle:hover {
+        color: #fff;
+      }
+
+      .calc-mode-toggle:focus-visible,
+      .calc-memory-btn:focus-visible,
+      .calc-btn:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      #display {
+        width: 100%;
+        height: 72px;
+        background: #1e293b;
+        border: 1px solid var(--card-border);
+        border-radius: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        text-align: right;
+        padding: 1rem;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .calc-memory-row,
+      .calc-scientific-row,
+      .calc-functions-row,
+      .buttons-grid {
+        display: grid;
+        width: 100%;
+        gap: 0.5rem;
+      }
+
+      .calc-memory-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.35rem;
+      }
+
+      .calc-memory-btn {
+        min-height: 32px;
+        padding: 0.3rem 0.15rem;
+        border: 1px solid var(--card-border);
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #94a3b8;
+        font: inherit;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .calc-memory-btn:hover {
+        border-color: var(--primary-color);
+        color: #e2e8f0;
+      }
+
+      .calc-scientific-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .calc-scientific-row[hidden] {
+        display: none;
+      }
+
+      .calc-functions-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .buttons-grid {
+        grid-template-columns: repeat(4, minmax(64px, 1fr));
+        grid-auto-rows: minmax(56px, auto);
+      }
+
+      .calc-btn {
+        background: #1e293b;
+        border: 1px solid var(--card-border);
+        border-radius: 0.5rem;
+        color: #e2e8f0;
+        font: inherit;
+        font-size: 1.35rem;
+        font-weight: 500;
+        padding: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .calc-btn:hover {
+        background: #334155;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 10px var(--primary-glow);
+      }
+
+      .calc-btn:active {
+        background: #475569;
+      }
+
+      .calc-btn.calc-fn {
+        font-size: 1.05rem;
+        color: #93c5fd;
+      }
+
+      .calc-btn.operator {
+        background: var(--primary-color);
+        color: #0f172a;
+      }
+
+      .calc-btn.operator:hover {
+        background: #4f83e8;
+      }
+
+      .calc-zero {
+        grid-column: span 2;
+      }
+
+      .calc-info-wrap {
+        width: 100%;
+        max-width: 900px;
+        margin: 1.5rem auto 4rem;
+        padding: 0 2rem;
+        box-sizing: border-box;
+      }
+
+      .calc-info {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        color: #94a3b8;
+        line-height: 1.7;
+      }
+
+      .calc-info h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .calc-info h2:not(:first-child) {
+        margin-top: 2.5rem;
+      }
+
+      .calc-info h3 {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .calc-info p {
+        margin: 0 0 0.75rem;
+      }
+
+      .calc-info ul,
+      .calc-info ol {
+        margin: 0 0 0.75rem;
+        padding-left: 1.35rem;
+      }
+
+      .calc-info li {
+        margin-bottom: 0.35rem;
+      }
+
+      .calc-info kbd,
+      .calc-info code {
+        padding: 0.08rem 0.38rem;
+        border-radius: 0.35rem;
+        background: rgba(30, 41, 59, 0.8);
+        color: #e2e8f0;
+        font-family: var(--font-mono);
+        font-size: 0.87em;
+      }
+
+      .calc-info kbd {
+        border: 1px solid var(--card-border);
+        border-bottom-width: 2px;
+      }
+
+      .calc-info code {
+        white-space: nowrap;
+      }
+
+      .calc-info a {
+        color: #93c5fd;
+      }
+
+      .calc-table-wrap {
+        margin: 0.5rem 0 1.25rem;
+        overflow-x: auto;
+      }
+
+      .calc-table {
+        width: 100%;
+        min-width: 460px;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      .calc-table caption {
+        padding-bottom: 0.5rem;
+        color: #64748b;
+        font-size: 0.8rem;
+        text-align: left;
+        caption-side: top;
+      }
+
+      .calc-table th,
+      .calc-table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .calc-table th {
+        color: #e2e8f0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .calc-table td {
+        color: #94a3b8;
+      }
+
+      .calc-table td strong {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      .calc-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .calc-faq p {
+        margin-bottom: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .calc-info-wrap {
+          padding: 0 1rem;
+        }
+
+        .calc-info {
+          padding: 1.5rem 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .calculator-container {
+          width: calc(100% - 1.5rem);
+          padding: 1.25rem;
+          gap: 1rem;
+        }
+
+        #display {
+          height: 64px;
+          font-size: 1.6rem;
+          padding: 0.75rem;
+        }
+
+        .calc-memory-btn {
+          min-height: 30px;
+          font-size: 0.7rem;
+        }
+
+        .buttons-grid {
+          grid-template-columns: repeat(4, 1fr);
+          grid-auto-rows: minmax(52px, auto);
+          gap: 0.4rem;
+        }
+
+        .calc-functions-row,
+        .calc-scientific-row {
+          gap: 0.4rem;
+        }
+
+        .calc-btn {
+          font-size: 1.25rem;
+          padding: 0.75rem;
+          border-radius: 0.4rem;
+        }
+
+        .calc-btn.calc-fn {
+          font-size: 0.98rem;
+        }
+
+        .calc-info {
+          padding: 1.5rem 1rem;
+          border-radius: 1rem;
+        }
+
+        .calc-info h2 {
+          font-size: 1.25rem;
+        }
+
+        .calc-info h2:not(:first-child) {
+          margin-top: 2rem;
+        }
+      }
+    </style>
     <link
       rel="canonical"
       href="https://www.tbxm.org/tools/calculator/calculator"
@@ -23,7 +371,7 @@
   "@type": "WebApplication",
   "name": "Online Calculator",
   "url": "https://www.tbxm.org/tools/calculator/calculator",
-  "description": "Free online calculator with percentage, square root, memory, history and a simple scientific mode. Runs entirely in your browser.",
+  "description": "Free online calculator with percentage, square root, memory and a simple scientific mode. Runs entirely in your browser.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
@@ -36,7 +384,6 @@
     "Square root, square, reciprocal and powers",
     "Simple scientific mode with pi",
     "Memory keys: MC, MR, M+, M- and MS",
-    "Calculation history",
     "Keyboard support",
     "Works entirely in the browser"
   ],
@@ -119,7 +466,7 @@
       "name": "What does the scientific mode include?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Click Scientific to show four extra functions: π (pi), x² (square), 1/x (reciprocal) and xʸ (power). Click Standard to hide them again. Square root, percentage, sign change, memory and history are available in both modes."
+        "text": "Click Scientific to show four extra functions: π (pi), x² (square), 1/x (reciprocal) and xʸ (power). Click Standard to hide them again. Square root, percentage, sign change and memory are available in both modes."
       }
     },
     {
@@ -128,14 +475,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "MS stores the number on the display, M+ adds it to memory and M- subtracts it from memory. MR recalls the stored value, MC clears memory, and a small M indicator appears when memory is not zero. Memory is kept for the current page session only."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I view and reuse calculation history?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each completed calculation is added to the History panel, up to 20 entries. Click any history entry to put its result back on the display. Use Clear to empty the history. History stays in memory for the current page session and is never sent anywhere."
       }
     },
     {
@@ -151,7 +490,7 @@
       "name": "Does the calculator work offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Once the page has loaded, all calculations, memory and history work locally in your browser without sending network requests. Reloading the page needs the site to be available again, or you can use the offline ToolsBoXApp for a fully local copy."
+        "text": "Once the page has loaded, all calculations and memory work locally in your browser without sending network requests. Reloading the page needs the site to be available again, or you can use the offline ToolsBoXApp for a fully local copy."
       }
     },
     {
@@ -188,294 +527,259 @@
     <div class="hero-section">
       <h1 class="page-title">Online Calculator</h1>
       <p class="subtitle">
-        Free calculator with percentage, square root, memory, history and a
-        simple scientific mode. Works with your keyboard and stays in your
-        browser.
+        Free calculator with percentage, square root, memory and a simple
+        scientific mode. Works with your keyboard and stays in your browser.
       </p>
     </div>
 
-    <nav class="calc-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Online Calculator</li>
-      </ol>
-    </nav>
-
-    <main class="calc-wrap">
-      <div class="calculator-layout">
-        <section class="calculator-container" aria-label="Online calculator">
-          <div class="calc-toolbar">
-            <span
-              class="calc-memory-indicator"
-              id="memory-indicator"
-              aria-live="polite"
-              hidden
-            ></span>
-            <button
-              class="calc-mode-toggle"
-              id="toggle-scientific"
-              type="button"
-              aria-expanded="false"
-              title="Show the scientific functions"
-            >
-              Scientific
-            </button>
-          </div>
-
-          <div class="calc-display">
-            <div
-              class="calc-expression"
-              id="calc-expression"
-              aria-live="off"
-            ></div>
-            <input
-              type="text"
-              id="display"
-              value="0"
-              readonly
-              aria-label="Calculator display"
-              aria-live="polite"
-              inputmode="none"
-              autocomplete="off"
-              spellcheck="false"
-            />
-          </div>
-
-          <div class="calc-memory-row" aria-label="Memory functions">
-            <button
-              class="calc-memory-btn"
-              id="memory-clear"
-              type="button"
-              title="Clear memory"
-              aria-label="Clear memory"
-            >
-              MC
-            </button>
-            <button
-              class="calc-memory-btn"
-              id="memory-recall"
-              type="button"
-              title="Recall memory"
-              aria-label="Recall memory"
-            >
-              MR
-            </button>
-            <button
-              class="calc-memory-btn"
-              id="memory-add"
-              type="button"
-              title="Add display value to memory"
-              aria-label="Add display value to memory"
-            >
-              M+
-            </button>
-            <button
-              class="calc-memory-btn"
-              id="memory-subtract"
-              type="button"
-              title="Subtract display value from memory"
-              aria-label="Subtract display value from memory"
-            >
-              M−
-            </button>
-            <button
-              class="calc-memory-btn"
-              id="memory-store"
-              type="button"
-              title="Store display value in memory"
-              aria-label="Store display value in memory"
-            >
-              MS
-            </button>
-          </div>
-
-          <div
-            class="calc-scientific-row"
-            id="scientific-row"
-            aria-label="Scientific functions"
-            hidden
-          >
-            <button
-              class="calc-btn calc-fn"
-              id="pi"
-              type="button"
-              aria-label="Pi"
-              title="Insert pi"
-            >
-              π
-            </button>
-            <button
-              class="calc-btn calc-fn"
-              id="square"
-              type="button"
-              aria-label="Square"
-              title="Square the current number"
-            >
-              x²
-            </button>
-            <button
-              class="calc-btn calc-fn"
-              id="reciprocal"
-              type="button"
-              aria-label="Reciprocal"
-              title="Reciprocal (1 divided by the current number)"
-            >
-              1/x
-            </button>
-            <button
-              class="calc-btn calc-fn"
-              id="power"
-              type="button"
-              aria-label="Power"
-              title="Raise to a power"
-            >
-              xʸ
-            </button>
-          </div>
-
-          <div class="calc-functions-row" aria-label="Everyday functions">
-            <button
-              class="calc-btn calc-fn"
-              id="percent"
-              type="button"
-              aria-label="Percent"
-              title="Percentage"
-            >
-              %
-            </button>
-            <button
-              class="calc-btn calc-fn"
-              id="sign"
-              type="button"
-              aria-label="Toggle sign"
-              title="Change the sign of the current number"
-            >
-              ±
-            </button>
-            <button
-              class="calc-btn calc-fn"
-              id="sqrt"
-              type="button"
-              aria-label="Square root"
-              title="Square root (R)"
-            >
-              √
-            </button>
-          </div>
-
-          <div class="buttons-grid">
-            <button
-              class="calc-btn"
-              id="clear"
-              type="button"
-              aria-label="Clear all"
-              title="Clear all"
-            >
-              AC
-            </button>
-            <button
-              class="calc-btn"
-              id="clear-entry"
-              type="button"
-              aria-label="Clear current entry"
-              title="Clear current entry"
-            >
-              C
-            </button>
-            <button
-              class="calc-btn"
-              id="backspace"
-              type="button"
-              aria-label="Backspace"
-              title="Delete last digit"
-            >
-              ⌫
-            </button>
-            <button
-              class="calc-btn operator"
-              id="divide"
-              type="button"
-              aria-label="Divide"
-            >
-              ÷
-            </button>
-
-            <button class="calc-btn" id="seven" type="button">7</button>
-            <button class="calc-btn" id="eight" type="button">8</button>
-            <button class="calc-btn" id="nine" type="button">9</button>
-            <button
-              class="calc-btn operator"
-              id="multiply"
-              type="button"
-              aria-label="Multiply"
-            >
-              ×
-            </button>
-
-            <button class="calc-btn" id="four" type="button">4</button>
-            <button class="calc-btn" id="five" type="button">5</button>
-            <button class="calc-btn" id="six" type="button">6</button>
-            <button
-              class="calc-btn operator"
-              id="subtract"
-              type="button"
-              aria-label="Subtract"
-            >
-              −
-            </button>
-
-            <button class="calc-btn" id="one" type="button">1</button>
-            <button class="calc-btn" id="two" type="button">2</button>
-            <button class="calc-btn" id="three" type="button">3</button>
-            <button
-              class="calc-btn operator"
-              id="add"
-              type="button"
-              aria-label="Add"
-            >
-              +
-            </button>
-
-            <button class="calc-btn calc-zero" id="zero" type="button">0</button>
-            <button
-              class="calc-btn"
-              id="decimal"
-              type="button"
-              aria-label="Decimal point"
-              title="Decimal point"
-            >
-              .
-            </button>
-            <button
-              class="calc-btn operator"
-              id="equals"
-              type="button"
-              aria-label="Equals"
-            >
-              =
-            </button>
-          </div>
-        </section>
-
-        <aside class="calc-history" aria-labelledby="history-title">
-          <div class="calc-history-header">
-            <h2 class="calc-history-title" id="history-title">History</h2>
-            <button
-              class="calc-history-clear"
-              id="clear-history"
-              type="button"
-            >
-              Clear
-            </button>
-          </div>
-          <p class="calc-history-empty" id="history-empty">
-            Your completed calculations will appear here. Click an entry to
-            reuse its result.
-          </p>
-          <ul class="calc-history-list" id="history-list"></ul>
-        </aside>
+    <div class="calculator-container">
+      <div class="calc-topline">
+        <span
+          class="calc-memory-indicator"
+          id="memory-indicator"
+          aria-live="polite"
+          hidden
+        ></span>
+        <button
+          class="calc-mode-toggle"
+          id="toggle-scientific"
+          type="button"
+          aria-expanded="false"
+          title="Show the scientific functions"
+        >
+          Scientific
+        </button>
       </div>
 
+      <input
+        type="text"
+        id="display"
+        value="0"
+        readonly
+        aria-label="Calculator display"
+        aria-live="polite"
+        inputmode="none"
+        autocomplete="off"
+        spellcheck="false"
+      />
+
+      <div class="calc-memory-row" aria-label="Memory functions">
+        <button
+          class="calc-memory-btn"
+          id="memory-clear"
+          type="button"
+          title="Clear memory"
+          aria-label="Clear memory"
+        >
+          MC
+        </button>
+        <button
+          class="calc-memory-btn"
+          id="memory-recall"
+          type="button"
+          title="Recall memory"
+          aria-label="Recall memory"
+        >
+          MR
+        </button>
+        <button
+          class="calc-memory-btn"
+          id="memory-add"
+          type="button"
+          title="Add display value to memory"
+          aria-label="Add display value to memory"
+        >
+          M+
+        </button>
+        <button
+          class="calc-memory-btn"
+          id="memory-subtract"
+          type="button"
+          title="Subtract display value from memory"
+          aria-label="Subtract display value from memory"
+        >
+          M−
+        </button>
+        <button
+          class="calc-memory-btn"
+          id="memory-store"
+          type="button"
+          title="Store display value in memory"
+          aria-label="Store display value in memory"
+        >
+          MS
+        </button>
+      </div>
+
+      <div
+        class="calc-scientific-row"
+        id="scientific-row"
+        aria-label="Scientific functions"
+        hidden
+      >
+        <button
+          class="calc-btn calc-fn"
+          id="pi"
+          type="button"
+          aria-label="Pi"
+          title="Insert pi"
+        >
+          π
+        </button>
+        <button
+          class="calc-btn calc-fn"
+          id="square"
+          type="button"
+          aria-label="Square"
+          title="Square the current number"
+        >
+          x²
+        </button>
+        <button
+          class="calc-btn calc-fn"
+          id="reciprocal"
+          type="button"
+          aria-label="Reciprocal"
+          title="Reciprocal (1 divided by the current number)"
+        >
+          1/x
+        </button>
+        <button
+          class="calc-btn calc-fn"
+          id="power"
+          type="button"
+          aria-label="Power"
+          title="Raise to a power"
+        >
+          xʸ
+        </button>
+      </div>
+
+      <div class="calc-functions-row" aria-label="Everyday functions">
+        <button
+          class="calc-btn calc-fn"
+          id="percent"
+          type="button"
+          aria-label="Percent"
+          title="Percentage"
+        >
+          %
+        </button>
+        <button
+          class="calc-btn calc-fn"
+          id="sign"
+          type="button"
+          aria-label="Toggle sign"
+          title="Change the sign of the current number"
+        >
+          ±
+        </button>
+        <button
+          class="calc-btn calc-fn"
+          id="sqrt"
+          type="button"
+          aria-label="Square root"
+          title="Square root (R)"
+        >
+          √
+        </button>
+      </div>
+
+      <div class="buttons-grid">
+        <button
+          class="calc-btn"
+          id="clear"
+          type="button"
+          aria-label="Clear all"
+          title="Clear all"
+        >
+          AC
+        </button>
+        <button
+          class="calc-btn"
+          id="clear-entry"
+          type="button"
+          aria-label="Clear current entry"
+          title="Clear current entry"
+        >
+          C
+        </button>
+        <button
+          class="calc-btn"
+          id="backspace"
+          type="button"
+          aria-label="Backspace"
+          title="Delete last digit"
+        >
+          ⌫
+        </button>
+        <button
+          class="calc-btn operator"
+          id="divide"
+          type="button"
+          aria-label="Divide"
+        >
+          ÷
+        </button>
+
+        <button class="calc-btn" id="seven" type="button">7</button>
+        <button class="calc-btn" id="eight" type="button">8</button>
+        <button class="calc-btn" id="nine" type="button">9</button>
+        <button
+          class="calc-btn operator"
+          id="multiply"
+          type="button"
+          aria-label="Multiply"
+        >
+          ×
+        </button>
+
+        <button class="calc-btn" id="four" type="button">4</button>
+        <button class="calc-btn" id="five" type="button">5</button>
+        <button class="calc-btn" id="six" type="button">6</button>
+        <button
+          class="calc-btn operator"
+          id="subtract"
+          type="button"
+          aria-label="Subtract"
+        >
+          −
+        </button>
+
+        <button class="calc-btn" id="one" type="button">1</button>
+        <button class="calc-btn" id="two" type="button">2</button>
+        <button class="calc-btn" id="three" type="button">3</button>
+        <button
+          class="calc-btn operator"
+          id="add"
+          type="button"
+          aria-label="Add"
+        >
+          +
+        </button>
+
+        <button class="calc-btn calc-zero" id="zero" type="button">0</button>
+        <button
+          class="calc-btn"
+          id="decimal"
+          type="button"
+          aria-label="Decimal point"
+          title="Decimal point"
+        >
+          .
+        </button>
+        <button
+          class="calc-btn operator"
+          id="equals"
+          type="button"
+          aria-label="Equals"
+        >
+          =
+        </button>
+      </div>
+    </div>
+
+    <div class="calc-info-wrap">
       <section class="calc-info">
         <h2>How to use the online calculator</h2>
         <p>
@@ -494,13 +798,10 @@
           <li>
             Choose an operator (<strong>+</strong>, <strong>−</strong>,
             <strong>×</strong>, <strong>÷</strong> or <strong>xʸ</strong>), then
-            enter the next number. The line above the display shows the
-            expression you are building.
+            enter the next number.
           </li>
           <li>
             Press <strong>=</strong> or <strong>Enter</strong> to calculate.
-            The result appears on the display and is added to the history
-            panel.
           </li>
           <li>
             Use the function keys (<strong>%</strong>, <strong>√</strong>,
@@ -510,8 +811,7 @@
           </li>
           <li>
             Use <strong>MS</strong>, <strong>M+</strong>, <strong>M−</strong>
-            and <strong>MR</strong> to keep intermediate results in memory, or
-            click a history entry to reuse a previous result.
+            and <strong>MR</strong> to keep intermediate results in memory.
           </li>
         </ol>
 
@@ -647,8 +947,7 @@
           <strong>π</strong> (pi), <strong>x²</strong> (square),
           <strong>1/x</strong> (reciprocal) and <strong>xʸ</strong> (power).
           Click <strong>Standard</strong> to hide them again. Square root,
-          percentage, sign change, memory and history remain available in both
-          modes.
+          percentage, sign change and memory remain available in both modes.
         </p>
         <p>
           Square roots and unary functions apply immediately to the number on
@@ -659,21 +958,15 @@
           reset.
         </p>
 
-        <h2>Memory and history</h2>
+        <h2>Memory keys</h2>
         <p>
           The memory keys let you carry a number across several calculations:
           <strong>MS</strong> stores the displayed value, <strong>M+</strong>
           adds the displayed value to memory, <strong>M−</strong> subtracts it,
           <strong>MR</strong> recalls it and <strong>MC</strong> clears memory.
-          A small <strong>M</strong> indicator in the toolbar shows the stored
-          value when memory is not zero.
-        </p>
-        <p>
-          Every completed calculation is added to the <strong>History</strong>
-          panel, up to 20 entries. Click an entry to put its result back on the
-          display, or use <strong>Clear</strong> to empty the list. Memory and
-          history exist only for the current page session: they are not saved
-          to your account, not stored in cookies and not sent anywhere.
+          A small <strong>M</strong> indicator shows the stored value when
+          memory is not zero. Memory exists only for the current page session
+          and is never stored.
         </p>
 
         <h2>Accuracy and privacy</h2>
@@ -687,7 +980,7 @@
         </p>
         <p>
           The calculator is free, ad-free and fully client-side: all arithmetic,
-          memory, history and keyboard handling happen in your browser. See the
+          memory and keyboard handling happen in your browser. See the
           <a href="/pages/privacy">privacy policy</a> for details, or try
           <a href="/pages/app">ToolsBoXApp</a> if you want a fully offline
           desktop copy of the tools.
@@ -731,8 +1024,8 @@
           <p>
             Click Scientific to show four extra functions: π (pi), x² (square),
             1/x (reciprocal) and xʸ (power). Click Standard to hide them again.
-            Square root, percentage, sign change, memory and history are
-            available in both modes.
+            Square root, percentage, sign change and memory are available in
+            both modes.
           </p>
 
           <h3>How do the memory buttons work?</h3>
@@ -741,14 +1034,6 @@
             subtracts it from memory. MR recalls the stored value, MC clears
             memory, and a small M indicator appears when memory is not zero.
             Memory is kept for the current page session only.
-          </p>
-
-          <h3>How do I view and reuse calculation history?</h3>
-          <p>
-            Each completed calculation is added to the History panel, up to 20
-            entries. Click any history entry to put its result back on the
-            display. Use Clear to empty the history. History stays in memory
-            for the current page session and is never sent anywhere.
           </p>
 
           <h3>Is the calculator free and private?</h3>
@@ -760,10 +1045,10 @@
 
           <h3>Does the calculator work offline?</h3>
           <p>
-            Once the page has loaded, all calculations, memory and history work
-            locally in your browser without sending network requests. Reloading
-            the page needs the site to be available again, or you can use the
-            offline ToolsBoXApp for a fully local copy.
+            Once the page has loaded, all calculations and memory work locally
+            in your browser without sending network requests. Reloading the page
+            needs the site to be available again, or you can use the offline
+            ToolsBoXApp for a fully local copy.
           </p>
 
           <h3>Why does the calculator show Error?</h3>
@@ -775,7 +1060,7 @@
           </p>
         </div>
       </section>
-    </main>
+    </div>
 
     <script type="module" src="./calculator.js"></script>
     <div id="footer-placeholder"></div>
