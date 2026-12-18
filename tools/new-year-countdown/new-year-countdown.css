@@ -61,7 +61,8 @@
 }
 
 .ny-card.ny-fullscreen .ny-status,
-.ny-card.ny-fullscreen .ny-meta {
+.ny-card.ny-fullscreen .ny-meta,
+.ny-card.ny-fullscreen .ny-actions {
   display: none;
 }
 
