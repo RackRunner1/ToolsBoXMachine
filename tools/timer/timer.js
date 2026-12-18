@@ -79,10 +79,17 @@ document.addEventListener("DOMContentLoaded", () => {
       storedSettings.volume <= 100
         ? Math.round(storedSettings.volume)
         : 70,
-    theme: THEMES.some((theme) => theme.id === storedSettings.theme)
-      ? storedSettings.theme
-      : "blue",
+    theme: "blue",
   };
+
+  function persistSettings() {
+    writeJson(SETTINGS_KEY, { sound: settings.sound, volume: settings.volume });
+  }
+
+  // Remove any previously persisted theme now that the color is session-only.
+  if (Object.prototype.hasOwnProperty.call(storedSettings, "theme")) {
+    persistSettings();
+  }
 
   function applyTheme() {
     card.dataset.timerTheme = settings.theme;
@@ -591,7 +598,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function selectSound(id, preview) {
     settings.sound = id;
-    writeJson(SETTINGS_KEY, settings);
+    persistSettings();
     renderSounds();
     if (preview) playSound(id);
   }
@@ -628,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   volumeInput.addEventListener("input", () => {
     settings.volume = Number(volumeInput.value);
-    writeJson(SETTINGS_KEY, settings);
+    persistSettings();
     updateVolumeUI();
   });
 
@@ -647,7 +654,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function selectTheme(id) {
     settings.theme = id;
-    writeJson(SETTINGS_KEY, settings);
     applyTheme();
     renderThemes();
   }
