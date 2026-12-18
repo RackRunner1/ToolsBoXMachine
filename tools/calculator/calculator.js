@@ -1,9 +1,11 @@
 const display = document.getElementById("display");
+const expressionEl = document.getElementById("calc-expression");
 const memoryIndicator = document.getElementById("memory-indicator");
 const scientificRow = document.getElementById("scientific-row");
 const scientificToggle = document.getElementById("toggle-scientific");
 
 const OPERATORS = ["+", "-", "*", "/", "^"];
+const SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
 const PRECEDENCE = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
 
 const DIGIT_BUTTONS = {
@@ -32,6 +34,7 @@ let currentInput = "0";
 let awaitingNumber = false;
 let justEvaluated = false;
 let errorState = false;
+let lastExpression = "";
 let memory = 0;
 
 function isOperator(token) {
@@ -52,15 +55,37 @@ function resetState() {
   awaitingNumber = false;
   justEvaluated = false;
   errorState = false;
+  lastExpression = "";
+}
+
+function renderExpression() {
+  const parts = tokens.map((token) =>
+    isOperator(token) ? SYMBOLS[token] : token,
+  );
+  if (!awaitingNumber && !errorState) {
+    parts.push(currentInput);
+  }
+  return parts.join(" ");
 }
 
 function render() {
   if (errorState) {
     display.value = "Error";
+    expressionEl.textContent = "";
+    expressionEl.title = "";
     return;
   }
 
   display.value = currentInput;
+
+  let expression;
+  if (justEvaluated) {
+    expression = lastExpression ? `${lastExpression} =` : "";
+  } else {
+    expression = renderExpression();
+  }
+  expressionEl.textContent = expression;
+  expressionEl.title = expression;
 }
 
 function setError() {
@@ -69,6 +94,7 @@ function setError() {
   awaitingNumber = false;
   justEvaluated = false;
   errorState = true;
+  lastExpression = "";
   render();
 }
 
@@ -157,6 +183,7 @@ function setOperation(op) {
     tokens = [];
     awaitingNumber = false;
     justEvaluated = false;
+    lastExpression = "";
   }
 
   if (!awaitingNumber) {
@@ -222,6 +249,9 @@ function applyUnary(kind) {
   }
 
   currentInput = formatNumber(result);
+  if (justEvaluated) {
+    lastExpression = "";
+  }
   render();
 }
 
@@ -241,6 +271,9 @@ function toggleSign() {
 
   if (currentInput === "-0") {
     currentInput = "0";
+  }
+  if (justEvaluated) {
+    lastExpression = "";
   }
   render();
 }
@@ -278,6 +311,9 @@ function applyPercent() {
   }
 
   currentInput = formatNumber(result);
+  if (justEvaluated) {
+    lastExpression = "";
+  }
   render();
 }
 
@@ -363,6 +399,10 @@ function calculate() {
   }
   if (!expression.length) return;
 
+  const expressionText = expression
+    .map((token) => (isOperator(token) ? SYMBOLS[token] : token))
+    .join(" ");
+
   const result = evaluate(expression);
   if (result === null) {
     setError();
@@ -379,6 +419,7 @@ function calculate() {
   tokens = [];
   awaitingNumber = false;
   justEvaluated = true;
+  lastExpression = expressionText;
 
   render();
 }
@@ -406,6 +447,7 @@ function memoryRecall() {
   currentInput = formatNumber(memory);
   awaitingNumber = false;
   justEvaluated = false;
+  lastExpression = "";
   render();
 }
 

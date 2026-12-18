@@ -80,19 +80,44 @@
         outline-offset: 2px;
       }
 
-      #display {
+      .calc-display {
         width: 100%;
-        height: 72px;
-        background: #1e293b;
+        padding: 0.75rem 1rem;
         border: 1px solid var(--card-border);
         border-radius: 0.5rem;
+        background: #1e293b;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        box-sizing: border-box;
+      }
+
+      .calc-expression {
+        min-height: 1.25em;
+        overflow: hidden;
+        color: #64748b;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        text-align: right;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #display {
+        width: 100%;
+        height: 56px;
+        padding: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--primary-color);
         font-family: var(--font-mono);
         font-size: 1.8rem;
-        color: var(--primary-color);
+        font-weight: 500;
         text-align: right;
-        padding: 1rem;
-        box-sizing: border-box;
+        cursor: default;
         overflow: hidden;
+        box-sizing: border-box;
       }
 
       .calc-memory-row,
@@ -329,9 +354,8 @@
         }
 
         #display {
-          height: 64px;
+          height: 46px;
           font-size: 1.6rem;
-          padding: 0.75rem;
         }
 
         .calc-memory-btn {
@@ -564,17 +588,24 @@
         </button>
       </div>
 
-      <input
-        type="text"
-        id="display"
-        value="0"
-        readonly
-        aria-label="Calculator display"
-        aria-live="polite"
-        inputmode="none"
-        autocomplete="off"
-        spellcheck="false"
-      />
+      <div class="calc-display">
+        <div
+          class="calc-expression"
+          id="calc-expression"
+          aria-live="off"
+        ></div>
+        <input
+          type="text"
+          id="display"
+          value="0"
+          readonly
+          aria-label="Calculator display"
+          aria-live="polite"
+          inputmode="none"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
 
       <div class="calc-memory-row" aria-label="Memory functions">
         <button
