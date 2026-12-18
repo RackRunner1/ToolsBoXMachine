@@ -217,10 +217,22 @@
   transition: width 1s linear;
 }
 
+.ny-summary {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
 .ny-static-answer {
   max-width: 640px;
-  margin: 1.25rem auto 0;
-  color: #94a3b8;
+  margin: 0;
+  color: #cbd5e1;
   font-size: 0.95rem;
   line-height: 1.65;
   text-align: center;
@@ -229,7 +241,6 @@
 .ny-actions {
   display: flex;
   justify-content: center;
-  margin-top: 1rem;
 }
 
 .ny-action-btn {

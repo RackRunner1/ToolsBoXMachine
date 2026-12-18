@@ -46,17 +46,30 @@
 
       .calc-mode-toggle {
         margin-left: auto;
-        padding: 0.2rem 0;
-        border: none;
-        background: transparent;
+        padding: 0.4rem 0.7rem;
+        border: 1px solid var(--card-border);
+        border-radius: 0.4rem;
+        background: rgba(255, 255, 255, 0.04);
         color: #93c5fd;
         font: inherit;
         font-size: 0.8rem;
         font-weight: 600;
         cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          color 0.2s ease;
       }
 
       .calc-mode-toggle:hover {
+        border-color: var(--primary-color);
+        background: rgba(59, 130, 246, 0.1);
+        color: #fff;
+      }
+
+      .calc-mode-toggle[aria-expanded="true"] {
+        border-color: var(--primary-color);
+        background: rgba(59, 130, 246, 0.14);
         color: #fff;
       }
 
