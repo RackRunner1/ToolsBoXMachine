@@ -161,6 +161,69 @@
         "changefreq": "monthly",
         "priority": "0.5"
       }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-fr",
+      "name": "Compte à rebours Nouvel An 2027 (FR)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-es",
+      "name": "Cuenta atrás Año Nuevo 2027 (ES)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-pt",
+      "name": "Contagem regressiva Ano Novo 2027 (PT-BR)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-tr",
+      "name": "Yeni Yıl Geri Sayımı 2027 (TR)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-id",
+      "name": "Hitung Mundur Tahun Baru 2027 (ID)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-ru",
+      "name": "Обратный отсчёт до Нового года 2027 (RU)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
+    },
+    {
+      "url": "/tools/new-year-countdown/new-year-countdown-zh",
+      "name": "2027 新年倒计时 (ZH-CN)",
+      "sitemap": {
+        "lastmod": "2026-12-18",
+        "changefreq": "daily",
+        "priority": "0.8"
+      }
     }
   ],
   "tools": [
@@ -289,17 +352,17 @@
       "id": "new-year-countdown",
       "name": "New Year Countdown",
       "emoji": "🎆",
-      "description": "Live countdown with the days, hours, minutes and seconds until January 1st, in your timezone",
+      "description": "Live countdown with the days, hours, minutes and seconds until January 1, 2027, in your timezone",
       "url": "/tools/new-year-countdown/new-year-countdown",
       "category": "productivity",
       "clientSide": true,
-      "keywords": ["new year countdown", "countdown to new year", "days until new year", "new year timer", "january 1", "time since new year", "celebration", "new years eve", "fireworks"],
+      "keywords": ["new year countdown 2027", "new year countdown", "countdown to new year", "days until new year", "new years countdown", "new year timer", "january 1 2027", "time since new year", "new years eve countdown", "fullscreen countdown", "new year countdown widget"],
       "details": {
-        "Features": "Timezone-aware countdown, time since New Year, year progress bar, fullscreen mode",
-        "Content": "New Year dates from 2026 to 2036, start times by timezone, FAQ"
+        "Features": "Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export, embeddable widget",
+        "Content": "New Year dates from 2027 to 2037, start times by timezone, fullscreen and calendar guides, FAQ, localized pages in 8 languages"
       },
       "sitemap": {
-        "lastmod": "2026-11-25",
+        "lastmod": "2026-12-18",
         "changefreq": "daily",
         "priority": "0.9"
       }

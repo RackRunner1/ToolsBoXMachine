@@ -80,11 +80,11 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 
 ### New Year Countdown
 - **URL:** /tools/new-year-countdown/new-year-countdown
-- **Description:** Live countdown with the days, hours, minutes and seconds until January 1st, in your timezone
+- **Description:** Live countdown with the days, hours, minutes and seconds until January 1, 2027, in your timezone
 - **Category:** Productivity
 - **Client-side:** Yes
-- **Features:** Timezone-aware countdown, time since New Year, year progress bar, fullscreen mode
-- **Content:** New Year dates from 2026 to 2036, start times by timezone, FAQ
+- **Features:** Timezone-aware countdown, weeks/hours/minutes/seconds, sleeps and weekdays metrics, time since New Year, year progress bar, fullscreen mode, .ics calendar export, embeddable widget
+- **Content:** New Year dates from 2027 to 2037, start times by timezone, fullscreen and calendar guides, FAQ, localized pages in 8 languages
 
 ### Typing Speed Test
 - **URL:** /tools/keyboard-speed/keyboard-speed

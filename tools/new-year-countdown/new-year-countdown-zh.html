@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="2027 新年于您所在时区的 1 月 1 日星期五 00:00 开始。实时查看距离新年的剩余天数、小时、分钟和秒数。" />
+    <title>2027 新年倒计时 – 剩余天数、小时和秒数</title>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="../../.assets/logo/fav.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="./new-year-countdown.css" />
+    <link rel="canonical" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" />
+    <link rel="alternate" hreflang="en" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown" />
+    <link rel="alternate" hreflang="fr" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-fr" />
+    <link rel="alternate" hreflang="es" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-es" />
+    <link rel="alternate" hreflang="pt-BR" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-pt" />
+    <link rel="alternate" hreflang="tr" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-tr" />
+    <link rel="alternate" hreflang="id" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-id" />
+    <link rel="alternate" hreflang="ru" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-ru" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" />
+    <link rel="alternate" hreflang="x-default" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 新年倒计时",
+  "url": "https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh",
+  "description": "2027 新年于您所在时区的 1 月 1 日星期五 00:00 开始。实时查看距离新年的剩余天数、小时、分钟和秒数。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "RackRunner"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ToolsBoXMachine",
+    "url": "https://www.tbxm.org"
+  },
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-12-18",
+  "screenshot": "https://www.tbxm.org/og/new-year-countdown.png",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ToolsBoXMachine",
+    "url": "https://www.tbxm.org"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.tbxm.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "2027 新年倒计时",
+      "item": "https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "距离新年还有多少天？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "上方倒计时显示您所在时区距离新年的准确天数、小时、分钟和秒数。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "距离新年还有多少周？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "周数指标将剩余时间除以七天，并自动更新。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "距离新年还有多少小时？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "计时器显示完整天数之后剩余的小时数；12 月 31 日请关注小时数直到午夜。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "距离新年还有多少个工作日？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "计数器统计新年之前剩余的星期一至星期五日期，不扣除法定节假日，因为各国规定不同。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "倒计时使用我的时区吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的。页面读取浏览器报告的时区，并根据您设备的时钟计算，不会请求您的位置。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "新年以来过了多少天？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 月 1 日之后的头 48 小时，页面显示新年已过去多久；“新年以来天数”指标会在全年持续计数。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "倒计时免费且私密吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的。它免费、无广告、无需注册，完全在您的浏览器中运行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以在电视或派对上使用全屏吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。卡片右上角的按钮可开启全屏模式，适合电视、投影仪或副屏。"
+      }
+    }
+  ]
+}
+    </script>
+    <meta name="content-signal" content="ai-train, ai-input, search" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://www.tbxm.org/og/new-year-countdown.png" />
+    <meta property="og:site_name" content="ToolsBoXMachine" />
+    <meta property="og:title" content="2027 新年倒计时 – 剩余天数、小时和秒数" />
+    <meta property="og:url" content="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2027 新年倒计时 – 剩余天数、小时和秒数" />
+    <meta name="twitter:image" content="https://www.tbxm.org/og/new-year-countdown.png" />
+    <meta property="og:description" content="2027 新年于您所在时区的 1 月 1 日星期五 00:00 开始。实时查看距离新年的剩余天数、小时、分钟和秒数。" />
+    <meta name="twitter:description" content="2027 新年于您所在时区的 1 月 1 日星期五 00:00 开始。实时查看距离新年的剩余天数、小时、分钟和秒数。" />
+  </head>
+
+  <body class="tool-page">
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+      <h1 class="page-title">2027 新年倒计时</h1>
+      <p class="subtitle">距离 2027 年 1 月 1 日的剩余天数、小时、分钟和秒数（按您的时区）。</p>
+    </div>
+
+    <nav class="ny-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">首页</a></li>
+        <li aria-current="page">2027 新年倒计时</li>
+      </ol>
+    </nav>
+
+    <main class="ny-wrap">
+      <div class="ny-card" id="ny-card">
+        <button
+          class="ny-fullscreen-btn"
+          id="ny-fullscreen-btn"
+          type="button"
+          title="全屏"
+          aria-label="全屏显示倒计时"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+            ></path>
+          </svg>
+        </button>
+        <div class="ny-status" id="ny-status">
+          <span class="ny-status-dot"></span>
+          <span id="ny-status-text">距离新年的倒计时</span>
+        </div>
+
+        <div class="ny-year" id="ny-year-label">距离 <strong>2027</strong> 年倒计时</div>
+
+        <div class="ny-grid" role="timer" aria-live="off" aria-label="2027 新年倒计时">
+          <div class="ny-unit">
+            <div class="ny-value" id="ny-days">–</div>
+            <div class="ny-label">天</div>
+          </div>
+          <div class="ny-unit">
+            <div class="ny-value" id="ny-hours">–</div>
+            <div class="ny-label">小时</div>
+          </div>
+          <div class="ny-unit">
+            <div class="ny-value" id="ny-minutes">–</div>
+            <div class="ny-label">分钟</div>
+          </div>
+          <div class="ny-unit">
+            <div class="ny-value" id="ny-seconds">–</div>
+            <div class="ny-label">秒</div>
+          </div>
+        </div>
+
+        <div class="ny-meta">
+          <div id="ny-target-line">新年：<strong>…</strong></div>
+        </div>
+
+        <div class="ny-progress-wrap">
+          <span class="ny-progress-label" id="ny-progress-label">年度进度</span>
+          <div class="ny-progress">
+            <div class="ny-progress-fill" id="ny-progress-fill"></div>
+          </div>
+          <span class="ny-progress-pct" id="ny-progress-pct">…</span>
+        </div>
+
+        <a class="ny-embed-credit" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" target="_blank" rel="noopener">TBXM 新年倒计时</a>
+      </div>
+
+      <p class="ny-static-answer" id="ny-static-answer">
+        2027 年新年是 2027 年 1 月 1 日星期五。上方倒计时显示您所在时区距离新年的准确剩余天数、小时、分钟和秒数。
+      </p>
+
+      <div class="ny-actions">
+        <button class="ny-action-btn" id="ny-calendar-btn" type="button">
+          添加到日历 (.ics)
+        </button>
+        <a class="ny-action-btn" href="#embed-countdown">嵌入倒计时</a>
+      </div>
+
+      <section class="ny-metrics-section" aria-labelledby="ny-metrics-title">
+        <h2 id="ny-metrics-title">距离 2027 新年剩余多少周、小时、分钟和秒</h2>
+        <p>这些数值与主倒计时一起每秒更新。它们使用浏览器提供的时区，与您的本地新年保持一致。</p>
+        <div class="ny-metrics-grid">
+          <div class="ny-metric">
+            <strong id="ny-metric-days">–</strong>
+            <span>剩余天数</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-weeks">–</strong>
+            <span>剩余周数</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-hours">–</strong>
+            <span>剩余小时</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-minutes">–</strong>
+            <span>剩余分钟</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-seconds">–</strong>
+            <span>剩余秒数</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-sleeps">–</strong>
+            <span>剩余夜晚</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-weekdays">–</strong>
+            <span>剩余工作日</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-days-since">–</strong>
+            <span>新年以来天数</span>
+          </div>
+        </div>
+        <p class="ny-metrics-note">工作日只统计新年之前的星期一至星期五，不排除法定节假日，因为各国假日不同。夜晚数表示距离新年还有多少个夜晚。</p>
+      </section>
+
+      <section class="ny-info">
+        <h2>新年倒计时如何工作</h2>
+        <p>这个免费的新年倒计时显示距离您本地时区 1 月 1 日 00:00 的准确剩余时间。计时器每秒更新，显示距离新年的天数、小时、分钟和秒数，并附带当前年份的进度条。所有内容都在浏览器中运行：无需注册账号，也不会跟踪任何数据。</p>
+
+        <h2>距离 2027 新年还有多少天？</h2>
+        <p>2027 新年于您本地时区的 <strong>2027 年 1 月 1 日星期五</strong> 00:00 开始。上方倒计时使用您设备报告的时区，精确到秒地倒数到下一个 1 月 1 日。</p>
+        <p><strong>天</strong> 的数值是剩余的完整天数。请注意日历天数：一天从午夜到午夜计算，因此完整天数可能比今天与 1 月 1 日之间的日期差少一天。十二月最后一周天数下降很快，12 月 31 日计时器主要显示小时、分钟和秒。</p>
+
+        <h2>距离新年还有多少周、小时、分钟和秒？</h2>
+        <h3>距离新年还有多少周？</h3>
+        <p>上方数值将剩余时间除以七天，得到完整的剩余周数。在十二月最后一周该数值降为零，而天、小时、分钟和秒仍继续倒数。</p>
+        <h3>距离新年还有多少小时？</h3>
+        <p>剩余小时是在完整天数之后计算的，12 月 31 日最值得关注小时数。计时器每秒更新，直到午夜。</p>
+        <h3>距离新年还有多少分钟和秒？</h3>
+        <p>剩余的总分钟和总秒数显示在上方指标网格中，并在您所在时区 1 月 1 日午夜归零。</p>
+        <h3>距离新年还有多少个夜晚？</h3>
+        <p>夜晚数是距离新年还有多少个夜晚。如果在 12 月 31 日倒数，还剩一个夜晚：今晚。</p>
+        <h3>距离新年还有多少个工作日？</h3>
+        <p>工作日计数器统计新年之前剩余的星期一至星期五日期。它不扣除法定节假日，因为各国规定不同。</p>
+        <h3>新年以来过了多少天？</h3>
+        <p>1 月 1 日之后的头 48 小时，页面会切换到“新年已过去多久”模式。“新年以来天数”指标会在全年持续计数。</p>
+
+        <h2>各年份新年日期</h2>
+        <p>新年总是在 1 月 1 日，但星期几每年不同。下表列出未来几年的日期、星期和全年天数。</p>
+        <div class="ny-table-wrap">
+          <table class="ny-table">
+            <caption>2027 至 2037 年新年日期和星期</caption>
+            <thead>
+              <tr>
+                <th scope="col">年份</th>
+                <th scope="col">新年日期</th>
+                <th scope="col">星期</th>
+                <th scope="col">全年天数</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2027</strong></td><td>2027年1月1日</td><td>星期五</td><td>365</td></tr>
+              <tr><td><strong>2028</strong></td><td>2028年1月1日</td><td>星期六</td><td>366（闰年）</td></tr>
+              <tr><td><strong>2029</strong></td><td>2029年1月1日</td><td>星期一</td><td>365</td></tr>
+              <tr><td><strong>2030</strong></td><td>2030年1月1日</td><td>星期二</td><td>365</td></tr>
+              <tr><td><strong>2031</strong></td><td>2031年1月1日</td><td>星期三</td><td>365</td></tr>
+              <tr><td><strong>2032</strong></td><td>2032年1月1日</td><td>星期四</td><td>366（闰年）</td></tr>
+              <tr><td><strong>2033</strong></td><td>2033年1月1日</td><td>星期六</td><td>365</td></tr>
+              <tr><td><strong>2034</strong></td><td>2034年1月1日</td><td>星期日</td><td>365</td></tr>
+              <tr><td><strong>2035</strong></td><td>2035年1月1日</td><td>星期一</td><td>365</td></tr>
+              <tr><td><strong>2036</strong></td><td>2036年1月1日</td><td>星期二</td><td>366（闰年）</td></tr>
+              <tr><td><strong>2037</strong></td><td>2037年1月1日</td><td>星期四</td><td>365</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>跨年夜倒计时</h2>
+        <p>跨年夜是 12 月 31 日，即一年的最后一天。本页面也是实时的跨年夜倒计时：计时器归零时就是午夜，新的一年开始。您可以把页面保持在手机、电脑、电视或投影仪上打开，一起迎接最后几秒。</p>
+
+        <h2>按时间和城市查看新年倒计时</h2>
+        <p>新年并不会在所有地方同时开始。1 月 1 日午夜首先到达太平洋，然后在大约 26 小时内绕地球一圈。倒计时使用您设备的时区；下表列出一些主要城市的新年开始时间（UTC）。</p>
+        <div class="ny-table-wrap">
+          <table class="ny-table">
+            <caption>不同城市的新年开始时间（UTC）</caption>
+            <thead>
+              <tr>
+                <th scope="col">城市</th>
+                <th scope="col">UTC 偏移</th>
+                <th scope="col">新年开始时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>基里蒂马蒂，基里巴斯</strong></td><td>UTC+14</td><td>12 月 31 日 10:00</td></tr>
+              <tr><td><strong>奥克兰，新西兰</strong></td><td>UTC+13</td><td>12 月 31 日 11:00</td></tr>
+              <tr><td><strong>悉尼，澳大利亚</strong></td><td>UTC+11</td><td>12 月 31 日 13:00</td></tr>
+              <tr><td><strong>东京，日本</strong></td><td>UTC+9</td><td>12 月 31 日 15:00</td></tr>
+              <tr><td><strong>巴黎，法国</strong></td><td>UTC+1</td><td>12 月 31 日 23:00</td></tr>
+              <tr><td><strong>伦敦，英国</strong></td><td>UTC+0</td><td>1 月 1 日 00:00</td></tr>
+              <tr><td><strong>纽约，美国</strong></td><td>UTC−5</td><td>1 月 1 日 05:00</td></tr>
+              <tr><td><strong>洛杉矶，美国</strong></td><td>UTC−8</td><td>1 月 1 日 08:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>基里蒂马蒂是第一个迎来新年的有人居住地，美属萨摩亚则是最后一个。贝克岛（UTC−12）更晚迎来新年，但岛上没有常住人口。</p>
+
+        <h2>电视和派对用的全屏倒计时</h2>
+        <p>点击卡片右上角的全屏按钮，让计时器铺满整个屏幕。全屏模式会隐藏周围文字，并继续更新天、小时、分钟和秒，非常适合电视、投影仪、副屏或跨年派对。按 Esc 或再次点击按钮即可退出。</p>
+
+        <h2>将新年添加到日历</h2>
+        <p>点击上方的 <strong>添加到日历 (.ics)</strong> 按钮，下载新年日历文件。事件会在您的浏览器中生成，使用您本地时区的下一个新年日期；可导入 Apple 日历、Google 日历、Outlook 或其他日历应用。</p>
+
+        <h2 id="embed-countdown">嵌入新年倒计时小部件</h2>
+        <p>使用下方代码将实时倒计时添加到您的博客、活动页面或社区网站。小部件完全在访客浏览器中运行，并包含指向 TBXM 的链接。</p>
+        <textarea class="ny-embed-code" id="ny-embed-code" readonly rows="5">&lt;iframe src=&quot;https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh?embed=1&quot; title=&quot;2027 新年倒计时&quot; width=&quot;100%&quot; height=&quot;420&quot; loading=&quot;lazy&quot; style=&quot;border:0;border-radius:16px;&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh&quot;&gt;TBXM 新年倒计时&lt;/a&gt;&lt;/p&gt;</textarea>
+        <div class="ny-actions">
+          <button class="ny-action-btn" id="ny-copy-embed-btn" type="button">
+            复制代码
+          </button>
+          <span class="ny-copy-status" id="ny-copy-status" aria-live="polite"></span>
+        </div>
+
+        <h2>常见问题</h2>
+        <div class="ny-faq">
+          <h3>距离新年还有多少天？</h3>
+          <p id="ny-faq-answer">上方倒计时显示您所在时区距离新年的准确天数、小时、分钟和秒数。</p>
+          <h3>距离新年还有多少周？</h3>
+          <p>周数指标将剩余时间除以七天，并自动更新。</p>
+          <h3>距离新年还有多少小时？</h3>
+          <p>计时器显示完整天数之后剩余的小时数；12 月 31 日请关注小时数直到午夜。</p>
+          <h3>距离新年还有多少个工作日？</h3>
+          <p>计数器统计新年之前剩余的星期一至星期五日期，不扣除法定节假日，因为各国规定不同。</p>
+          <h3>倒计时使用我的时区吗？</h3>
+          <p>是的。页面读取浏览器报告的时区，并根据您设备的时钟计算，不会请求您的位置。</p>
+          <h3>新年以来过了多少天？</h3>
+          <p>1 月 1 日之后的头 48 小时，页面显示新年已过去多久；“新年以来天数”指标会在全年持续计数。</p>
+          <h3>倒计时免费且私密吗？</h3>
+          <p>是的。它免费、无广告、无需注册，完全在您的浏览器中运行。</p>
+          <h3>可以在电视或派对上使用全屏吗？</h3>
+          <p>可以。卡片右上角的按钮可开启全屏模式，适合电视、投影仪或副屏。</p>
+        </div>
+
+        <h2>语言</h2>
+        <nav class="ny-languages" aria-label="语言">
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown" hreflang="en">English</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-fr" hreflang="fr">Français</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-es" hreflang="es">Español</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-pt" hreflang="pt-BR">Português</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-tr" hreflang="tr">Türkçe</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-id" hreflang="id">Bahasa Indonesia</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-ru" hreflang="ru">Русский</a>
+          <a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh" aria-current="page">中文</a>
+        </nav>
+      </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="./new-year-countdown.js"></script>
+    <script src="/ui/include.js"></script>
+    <script src="/ui/navbar.js"></script>
+  </body>
+</html>

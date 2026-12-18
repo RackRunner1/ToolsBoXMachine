@@ -5,389 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Count down to New Year in your timezone and see the exact days, hours, minutes and seconds left until January 1st. Free, instant and private — no sign-up."
+      content="New Year 2027 starts Friday, January 1 at 00:00 in your timezone. See the live countdown with days, hours, minutes and seconds left — free, no sign-up."
     />
-    <title>New Year Countdown – Live Timer &amp; Days Until New Year</title>
+    <title>New Year Countdown 2027 – Live Days, Hours &amp; Seconds Left</title>
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href="../../.assets/logo/fav.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../style.css" />
-    <style>
-      .ny-wrap {
-        width: 100%;
-        max-width: 900px;
-        padding: 0 2rem;
-        margin: 1rem auto 4rem;
-        flex: 1;
-      }
-
-      .ny-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 1.25rem;
-        padding: 2.5rem 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.75rem;
-        box-shadow:
-          0 20px 50px rgba(0, 0, 0, 0.3),
-          inset 0 0 40px rgba(255, 255, 255, 0.02);
-        position: relative;
-      }
-
-      .ny-fullscreen-btn {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #94a3b8;
-        border-radius: 0.5rem;
-        width: 36px;
-        height: 36px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        transition: all 0.2s;
-        z-index: 20;
-      }
-
-      .ny-fullscreen-btn:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-
-      .ny-card.ny-fullscreen {
-        position: fixed;
-        inset: 0;
-        height: 100%;
-        z-index: 9998;
-        background: #020617;
-        border: none;
-        border-radius: 0;
-        justify-content: center;
-        min-height: 100vh;
-        width: 100%;
-        max-width: none;
-        margin: 0;
-      }
-
-      .ny-card.ny-fullscreen .ny-value {
-        font-size: min(5rem, 10vw);
-      }
-
-      .ny-card.ny-fullscreen .ny-status,
-      .ny-card.ny-fullscreen .ny-meta {
-        display: none;
-      }
-
-      .ny-card.ny-fullscreen .ny-progress-wrap {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 1rem;
-        max-width: 640px;
-      }
-
-      .ny-card.ny-fullscreen .ny-progress {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .ny-card.ny-fullscreen .ny-progress-label,
-      .ny-card.ny-fullscreen .ny-progress-pct {
-        white-space: nowrap;
-      }
-
-      .ny-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.4rem 1rem;
-        border-radius: 2rem;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: rgba(59, 130, 246, 0.12);
-        border: 1px solid rgba(59, 130, 246, 0.3);
-        color: #93c5fd;
-      }
-
-      .ny-status.elapsed {
-        background: rgba(16, 185, 129, 0.12);
-        border-color: rgba(16, 185, 129, 0.3);
-        color: #6ee7b7;
-      }
-
-      .ny-status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: currentColor;
-        animation: ny-pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes ny-pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
-      }
-
-      .ny-year {
-        font-size: 1.1rem;
-        color: #94a3b8;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-      }
-
-      .ny-year strong {
-        color: #fff;
-        font-size: 1.4rem;
-        font-weight: 800;
-      }
-
-      .ny-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-        width: 100%;
-        max-width: 640px;
-      }
-
-      .ny-unit {
-        background: rgba(15, 23, 42, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 1rem;
-        padding: 1.5rem 0.5rem 1.25rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .ny-value {
-        font-size: 3.2rem;
-        font-weight: 800;
-        line-height: 1;
-        color: #fff;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: -0.02em;
-      }
-
-      .ny-label {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        color: #94a3b8;
-        font-weight: 600;
-      }
-
-      .ny-meta {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 0.9rem;
-        color: #94a3b8;
-        text-align: center;
-      }
-
-      .ny-meta strong {
-        color: #cbd5e1;
-        font-weight: 600;
-      }
-
-      .ny-progress-wrap {
-        width: 100%;
-        max-width: 640px;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        column-gap: 0.5rem;
-        row-gap: 0.5rem;
-      }
-
-      .ny-progress-label {
-        grid-column: 1;
-        grid-row: 1;
-        font-size: 0.75rem;
-        color: #64748b;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-weight: 600;
-      }
-
-      .ny-progress-pct {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-        color: var(--primary-color);
-        font-family: var(--font-mono, monospace);
-        font-size: 0.75rem;
-        font-weight: 600;
-      }
-
-      .ny-progress {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        height: 8px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.06);
-        overflow: hidden;
-      }
-
-      .ny-progress-fill {
-        height: 100%;
-        width: 0%;
-        border-radius: 4px;
-        background: linear-gradient(90deg, #3b82f6, #a78bfa);
-        transition: width 1s linear;
-      }
-
-      .ny-info {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 1.25rem;
-        padding: 2rem;
-        margin-top: 1.5rem;
-        color: #94a3b8;
-        line-height: 1.7;
-      }
-
-      .ny-wrap .suggestions-panel {
-        margin: 1.5rem 0 0;
-      }
-
-      .ny-info h2 {
-        color: #fff;
-        font-size: 1.5rem;
-        margin: 0 0 0.75rem;
-      }
-
-      .ny-info h2:not(:first-child) {
-        margin-top: 2.5rem;
-      }
-
-      .ny-info h3 {
-        color: #cbd5e1;
-        font-size: 1.1rem;
-        margin: 1.5rem 0 0.5rem;
-      }
-
-      .ny-info p {
-        margin: 0 0 0.75rem;
-      }
-
-      .ny-info ul {
-        margin: 0 0 0.75rem;
-        padding-left: 1.25rem;
-      }
-
-      .ny-table-wrap {
-        margin: 0.5rem 0 1.25rem;
-        overflow-x: auto;
-      }
-
-      .ny-table {
-        width: 100%;
-        min-width: 420px;
-        border-collapse: collapse;
-        font-size: 0.95rem;
-      }
-
-      .ny-table caption {
-        padding-bottom: 0.5rem;
-        color: #64748b;
-        font-size: 0.8rem;
-        text-align: left;
-        caption-side: top;
-      }
-
-      .ny-table th,
-      .ny-table td {
-        padding: 0.6rem 0.75rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-        text-align: left;
-      }
-
-      .ny-table th {
-        color: #e2e8f0;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .ny-table td {
-        color: #94a3b8;
-      }
-
-      .ny-table td strong {
-        color: #e2e8f0;
-        font-weight: 600;
-      }
-
-      .ny-table tbody tr:last-child td {
-        border-bottom: none;
-      }
-
-      .ny-faq p {
-        margin-bottom: 0;
-      }
-
-      @media (max-width: 640px) {
-        .ny-info {
-          padding: 1.5rem 1rem;
-        }
-
-        .ny-wrap {
-          padding: 0 1rem;
-        }
-
-        .ny-card {
-          padding: 1.75rem 1rem;
-          gap: 1.25rem;
-        }
-
-        .ny-grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 0.5rem;
-        }
-
-        .ny-unit {
-          padding: 1rem 0.25rem 0.75rem;
-          gap: 0.35rem;
-          min-width: 0;
-        }
-
-        .ny-value {
-          font-size: 1.5rem;
-        }
-
-        .ny-label {
-          font-size: 0.6rem;
-          letter-spacing: 0.12em;
-        }
-      }
-
-      @media (max-width: 360px) {
-        .ny-value {
-          font-size: 1.25rem;
-        }
-
-        .ny-grid {
-          gap: 0.35rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./new-year-countdown.css" />
+    <link
+      rel="canonical"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-fr"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-es"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-tr"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-id"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-ru"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown-zh"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
+    />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "New Year Countdown",
+  "name": "New Year Countdown 2027",
   "url": "https://www.tbxm.org/tools/new-year-countdown/new-year-countdown",
   "description": "Live New Year countdown showing the days, hours, minutes and seconds left until January 1st, automatically in your timezone.",
   "applicationCategory": "UtilitiesApplication",
@@ -397,53 +76,188 @@
   "isAccessibleForFree": true,
   "isFamilyFriendly": true,
   "featureList": [
-    "Countdown to New Year",
+    "Countdown to New Year 2027",
     "Days, hours, minutes and seconds until January 1st",
+    "Weeks, sleeps and weekdays until New Year",
     "Time since New Year",
     "Year progress bar",
     "Fullscreen countdown",
-    "Timezone-aware"
+    "Timezone-aware",
+    "Add to calendar",
+    "Embeddable countdown widget"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "creator": { "@type": "Person", "name": "RackRunner" },
   "publisher": { "@type": "Organization", "name": "ToolsBoXMachine", "url": "https://www.tbxm.org" },
   "datePublished": "2026-11-11",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-18",
   "screenshot": "https://www.tbxm.org/og/new-year-countdown.png",
   "isPartOf": { "@type": "WebSite", "name": "ToolsBoXMachine", "url": "https://www.tbxm.org" }
 }
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.tbxm.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New Year Countdown 2027",
+      "item": "https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many days until New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The countdown above shows the exact number of days, hours, minutes and seconds until New Year in your timezone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many weeks until New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The weeks value divides the time left until New Year by seven days, so it updates automatically as the countdown ticks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many hours until New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The timer counts the hours left after the whole days, so on December 31st the hours value is the one to watch. It updates every second, including the final countdown to midnight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many business days until New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The weekdays value counts Monday to Friday days remaining before New Year. It does not exclude public holidays, because holidays vary by country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long until New Year's Eve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New Year's Eve is December 31st. This countdown is also the countdown to the end of New Year's Eve: when the timer reaches zero, it is midnight and the new year has begun."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time does New Year start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New Year starts at 00:00 on January 1st in your local timezone. Because the world uses different timezones, it happens at a different UTC moment in each country; the table above gives a few examples."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the countdown use my timezone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The page reads the timezone reported by your browser and calculates the countdown from your device's clock. It does not ask for your location and does not send your timezone anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many days since New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the first 48 hours after January 1st, the page switches to a time since New Year mode and shows how long ago the new year started. The metrics section also keeps a running count of days since New Year all year long."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the New Year countdown free and private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free, has no ads and no sign-up, and runs entirely in your browser. Nothing you do on the page is tracked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the countdown fullscreen on a TV or at a party?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use the fullscreen button in the top-right corner of the timer card. The countdown fills the screen and keeps updating, which works well on a TV, a projector or a second monitor."
+      }
+    }
+  ]
+}
+    </script>
     <meta name="content-signal" content="ai-train, ai-input, search" />
-    <link rel="canonical" href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.tbxm.org/og/new-year-countdown.png" />
     <meta property="og:site_name" content="ToolsBoXMachine" />
-    <meta property="og:title" content="New Year Countdown – Live Timer &amp; Days Until New Year" />
+    <meta
+      property="og:title"
+      content="New Year Countdown 2027 – Live Days, Hours &amp; Seconds Left"
+    />
     <meta property="og:url" content="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="New Year Countdown – Live Timer &amp; Days Until New Year" />
+    <meta
+      name="twitter:title"
+      content="New Year Countdown 2027 – Live Days, Hours &amp; Seconds Left"
+    />
     <meta name="twitter:image" content="https://www.tbxm.org/og/new-year-countdown.png" />
-    <meta property="og:description" content="Count down to New Year in your timezone and see the exact days, hours, minutes and seconds left until January 1st. Free, instant and private — no sign-up." />
-    <meta name="twitter:description" content="Count down to New Year in your timezone and see the exact days, hours, minutes and seconds left until January 1st. Free, instant and private — no sign-up." />
+    <meta
+      property="og:description"
+      content="New Year 2027 starts Friday, January 1 at 00:00 in your timezone. See the live countdown with days, hours, minutes and seconds left — free, no sign-up."
+    />
+    <meta
+      name="twitter:description"
+      content="New Year 2027 starts Friday, January 1 at 00:00 in your timezone. See the live countdown with days, hours, minutes and seconds left — free, no sign-up."
+    />
   </head>
 
   <body class="tool-page">
     <div id="navbar-placeholder"></div>
 
     <div class="hero-section">
-      <h1 class="page-title">New Year Countdown</h1>
-      <p class="subtitle">Live days, hours, minutes and seconds until January 1st, in your timezone.</p>
+      <h1 class="page-title">New Year Countdown 2027</h1>
+      <p class="subtitle">
+        Live days, hours, minutes and seconds until January 1, 2027, in your
+        timezone.
+      </p>
     </div>
+
+    <nav class="ny-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">New Year Countdown 2027</li>
+      </ol>
+    </nav>
 
     <main class="ny-wrap">
       <div class="ny-card" id="ny-card">
         <button
           class="ny-fullscreen-btn"
           id="ny-fullscreen-btn"
+          type="button"
           title="Toggle Fullscreen"
+          aria-label="Toggle fullscreen countdown"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -455,6 +269,7 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <path
               d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
@@ -466,7 +281,7 @@
           <span id="ny-status-text">Time until New Year</span>
         </div>
 
-        <div class="ny-year" id="ny-year-label">Counting down to <strong>…</strong></div>
+        <div class="ny-year" id="ny-year-label">Counting down to <strong>2027</strong></div>
 
         <div class="ny-grid" role="timer" aria-live="off" aria-label="New Year countdown">
           <div class="ny-unit">
@@ -498,45 +313,157 @@
           </div>
           <span class="ny-progress-pct" id="ny-progress-pct">…</span>
         </div>
+
+        <a
+          class="ny-embed-credit"
+          href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"
+          target="_blank"
+          rel="noopener"
+          >New Year Countdown by TBXM</a
+        >
       </div>
+
+      <p class="ny-static-answer" id="ny-static-answer">
+        New Year 2027 is on Friday, January 1, 2027. The live countdown above
+        shows exactly how many days, hours, minutes and seconds are left until
+        New Year in your timezone.
+      </p>
+
+      <div class="ny-actions">
+        <button class="ny-action-btn" id="ny-calendar-btn" type="button">
+          Add to calendar (.ics)
+        </button>
+        <a class="ny-action-btn" href="#embed-countdown">Embed countdown</a>
+      </div>
+
+      <section class="ny-metrics-section" aria-labelledby="ny-metrics-title">
+        <h2 id="ny-metrics-title">
+          Time left until New Year 2027 in weeks, hours, minutes and seconds
+        </h2>
+        <p>
+          These values update every second alongside the main countdown. They
+          use the same timezone reported by your browser, so they always match
+          your local New Year.
+        </p>
+        <div class="ny-metrics-grid">
+          <div class="ny-metric">
+            <strong id="ny-metric-days">–</strong>
+            <span>Days left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-weeks">–</strong>
+            <span>Weeks left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-hours">–</strong>
+            <span>Hours left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-minutes">–</strong>
+            <span>Minutes left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-seconds">–</strong>
+            <span>Seconds left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-sleeps">–</strong>
+            <span>Sleeps left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-weekdays">–</strong>
+            <span>Weekdays left</span>
+          </div>
+          <div class="ny-metric">
+            <strong id="ny-metric-days-since">–</strong>
+            <span>Days since New Year</span>
+          </div>
+        </div>
+        <p class="ny-metrics-note">
+          Weekdays count Monday to Friday days before New Year and do not
+          exclude public holidays, because holidays vary by country. Sleeps are
+          the number of nights until New Year's Day.
+        </p>
+      </section>
 
       <section class="ny-info">
         <h2>How the New Year countdown works</h2>
         <p>
-          This free New Year countdown shows the exact time left until January 1st
-          at 00:00 in your local timezone. The timer updates every second and
-          counts down the days, hours, minutes and seconds until the new year
-          begins, with a progress bar for the current year. It runs entirely in
-          your browser, so there is no account to create and nothing on this page
-          is tracked.
+          This free New Year countdown shows the exact time left until January
+          1st at 00:00 in your local timezone. The timer updates every second
+          and counts down the days, hours, minutes and seconds until the new
+          year begins, with a progress bar for the current year. It runs
+          entirely in your browser, so there is no account to create and
+          nothing on this page is tracked.
         </p>
 
-        <h2>How many days until New Year?</h2>
+        <h2>How many days until New Year 2027?</h2>
         <p>
-          The countdown above is the most precise answer: it uses the timezone
-          reported by your device and counts down to the next January 1st, down to
-          the second. The <strong>Days</strong> value is the number of whole days
-          left, which is the number most people mean when they ask how many days
-          until New Year.
+          New Year 2027 starts on <strong>Friday, January 1, 2027</strong> at
+          00:00 in your local timezone. The countdown above is the most precise
+          answer: it uses the timezone reported by your device and counts down
+          to the next January 1st, down to the second.
         </p>
         <p>
-          Be careful with calendar days: a day is counted from midnight to
-          midnight, so the number of whole days left can be one less than the
-          difference between today's date and January 1st. In the last week of
-          December the days value drops quickly, and on December 31st the timer
-          shows hours, minutes and seconds only. For the exact moment, read all
-          four values together.
+          The <strong>Days</strong> value is the number of whole days left,
+          which is the number most people mean when they ask how many days
+          until New Year. Be careful with calendar days: a day is counted from
+          midnight to midnight, so the number of whole days left can be one
+          less than the difference between today's date and January 1st. In the
+          last week of December the days value drops quickly, and on December
+          31st the timer shows hours, minutes and seconds only. For the exact
+          moment, read all four values together.
+        </p>
+
+        <h2>How many weeks, hours, minutes and seconds until New Year?</h2>
+        <h3>How many weeks until New Year?</h3>
+        <p>
+          The metrics above divide the time remaining by seven days, giving the
+          number of whole weeks left until New Year. In the final week of
+          December this value drops to zero while the days, hours, minutes and
+          seconds counters keep running.
+        </p>
+        <h3>How many hours until New Year?</h3>
+        <p>
+          The hours left are counted after the whole days, so on December 31st
+          the hours value is the one to watch. The timer updates every second
+          through the final countdown to midnight.
+        </p>
+        <h3>How many minutes and seconds until New Year?</h3>
+        <p>
+          Total minutes and seconds left are shown in the metrics grid above.
+          They count down live and reach zero at midnight on January 1st in
+          your timezone.
+        </p>
+        <h3>How many sleeps until New Year?</h3>
+        <p>
+          Sleeps are the number of nights until New Year's Day. If you are
+          counting down on December 31st, there is one sleep left: tonight.
+        </p>
+        <h3>How many business days until New Year?</h3>
+        <p>
+          The weekdays counter shows how many Monday-to-Friday dates remain
+          before New Year. It does not remove public holidays because they
+          differ from country to country.
+        </p>
+        <h3>How many days since New Year?</h3>
+        <p>
+          During the first 48 hours after January 1st, the page switches to a
+          "time since New Year" mode. The "Days since New Year" metric keeps
+          counting for the rest of the year, so you can always see how far into
+          the current year you are.
         </p>
 
         <h2>New Year countdown by year</h2>
         <p>
-          New Year's Day always falls on January 1st, but the weekday changes from
-          year to year. This table shows the date, the weekday and the length of
-          the coming years, so you can check when New Year starts next.
+          New Year's Day always falls on January 1st, but the weekday changes
+          from year to year. This table shows the date, the weekday and the
+          length of the coming years, so you can check when New Year starts
+          next.
         </p>
         <div class="ny-table-wrap">
           <table class="ny-table">
-            <caption>New Year's Day dates and weekdays, 2026 to 2036</caption>
+            <caption>New Year's Day dates and weekdays, 2027 to 2037</caption>
             <thead>
               <tr>
                 <th scope="col">Year</th>
@@ -546,7 +473,6 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>2026</strong></td><td>January 1, 2026</td><td>Thursday</td><td>365</td></tr>
               <tr><td><strong>2027</strong></td><td>January 1, 2027</td><td>Friday</td><td>365</td></tr>
               <tr><td><strong>2028</strong></td><td>January 1, 2028</td><td>Saturday</td><td>366 (leap year)</td></tr>
               <tr><td><strong>2029</strong></td><td>January 1, 2029</td><td>Monday</td><td>365</td></tr>
@@ -557,17 +483,26 @@
               <tr><td><strong>2034</strong></td><td>January 1, 2034</td><td>Sunday</td><td>365</td></tr>
               <tr><td><strong>2035</strong></td><td>January 1, 2035</td><td>Monday</td><td>365</td></tr>
               <tr><td><strong>2036</strong></td><td>January 1, 2036</td><td>Tuesday</td><td>366 (leap year)</td></tr>
+              <tr><td><strong>2037</strong></td><td>January 1, 2037</td><td>Thursday</td><td>365</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>New Year in other timezones</h2>
+        <h2>New Year's Eve countdown</h2>
+        <p>
+          New Year's Eve is December 31st, the last day of the year. This page
+          is also a live New Year's Eve countdown: when the timer reaches zero,
+          it is midnight and the new year has begun. You can keep the page open
+          on a phone, laptop, TV or projector to watch the final seconds.
+        </p>
+
+        <h2>New Year countdown by timezone and city</h2>
         <p>
           New Year does not begin at the same moment everywhere. Midnight on
           January 1st reaches the Pacific first and crosses the globe over about
-          26 hours. The countdown uses your device's timezone, so it always matches
-          your local clock; this table shows when the new year starts in a few
-          major cities, expressed in UTC.
+          26 hours. The countdown uses your device's timezone, so it always
+          matches your local clock; this table shows when the new year starts
+          in a few major cities, expressed in UTC.
         </p>
         <div class="ny-table-wrap">
           <table class="ny-table">
@@ -600,62 +535,124 @@
           even later, but it has no permanent population.
         </p>
 
+        <h2>New Year countdown fullscreen for TV and parties</h2>
+        <p>
+          Use the fullscreen button in the top-right corner of the countdown
+          card to fill the screen with the timer. The fullscreen view hides the
+          surrounding text and keeps the days, hours, minutes and seconds
+          updating, which works well on a TV, a projector, a second monitor or
+          at a New Year's Eve party. Press Escape or the button again to leave
+          fullscreen.
+        </p>
+
+        <h2>Add New Year to your calendar</h2>
+        <p>
+          Use the <strong>Add to calendar (.ics)</strong> button above to
+          download a calendar file for New Year's Day. The event is created in
+          your browser and uses the next New Year date for your local timezone;
+          you can import it into Apple Calendar, Google Calendar, Outlook or
+          any other calendar app.
+        </p>
+
+        <h2 id="embed-countdown">Embed the New Year countdown widget</h2>
+        <p>
+          Add the live countdown to your blog, event page or community site
+          with the embed code below. The widget runs entirely in the visitor's
+          browser and includes a link back to TBXM.
+        </p>
+        <textarea class="ny-embed-code" id="ny-embed-code" readonly rows="5">
+&lt;iframe src="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown?embed=1" title="New Year Countdown 2027" width="100%" height="420" loading="lazy" style="border:0;border-radius:16px;"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://www.tbxm.org/tools/new-year-countdown/new-year-countdown"&gt;New Year Countdown by TBXM&lt;/a&gt;&lt;/p&gt;</textarea>
+        <div class="ny-actions">
+          <button class="ny-action-btn" id="ny-copy-embed-btn" type="button">
+            Copy embed code
+          </button>
+          <span class="ny-copy-status" id="ny-copy-status" aria-live="polite"></span>
+        </div>
+
         <h2>Frequently asked questions</h2>
         <div class="ny-faq">
           <h3>How many days until New Year?</h3>
           <p id="ny-faq-answer">
-            The countdown above shows the exact number of days, hours, minutes and
-            seconds until New Year in your timezone.
+            The countdown above shows the exact number of days, hours, minutes
+            and seconds until New Year in your timezone.
+          </p>
+
+          <h3>How many weeks until New Year?</h3>
+          <p>
+            The weeks value divides the time left until New Year by seven days,
+            so it updates automatically as the countdown ticks.
           </p>
 
           <h3>How many hours until New Year?</h3>
           <p>
-            The timer counts the hours left after the whole days, so on December
-            31st the hours value is the one to watch. It updates every second,
-            including the final countdown to midnight.
+            The timer counts the hours left after the whole days, so on
+            December 31st the hours value is the one to watch. It updates every
+            second, including the final countdown to midnight.
+          </p>
+
+          <h3>How many business days until New Year?</h3>
+          <p>
+            The weekdays value counts Monday to Friday days remaining before New
+            Year. It does not exclude public holidays, because holidays vary by
+            country.
           </p>
 
           <h3>How long until New Year's Eve?</h3>
           <p>
-            New Year's Eve is December 31st. This countdown is also the countdown
-            to the end of New Year's Eve: when the timer reaches zero, it is
-            midnight and the new year has begun.
+            New Year's Eve is December 31st. This countdown is also the
+            countdown to the end of New Year's Eve: when the timer reaches zero,
+            it is midnight and the new year has begun.
           </p>
 
           <h3>What time does New Year start?</h3>
           <p>
             New Year starts at 00:00 on January 1st in your local timezone.
-            Because the world uses different timezones, it happens at a different
-            UTC moment in each country; the table above gives a few examples.
+            Because the world uses different timezones, it happens at a
+            different UTC moment in each country; the table above gives a few
+            examples.
           </p>
 
           <h3>Does the countdown use my timezone?</h3>
           <p>
             Yes. The page reads the timezone reported by your browser and
-            calculates the countdown from your device's clock. It does not ask for
-            your location and does not send your timezone anywhere.
+            calculates the countdown from your device's clock. It does not ask
+            for your location and does not send your timezone anywhere.
           </p>
 
           <h3>How many days since New Year?</h3>
           <p>
-            For the first 48 hours after January 1st, the page switches to a "time
-            since New Year" mode and shows how long ago the new year started.
-            After that window it goes back to counting down to the next one.
+            For the first 48 hours after January 1st, the page switches to a
+            "time since New Year" mode and shows how long ago the new year
+            started. The metrics section also keeps a running count of days
+            since New Year all year long.
           </p>
 
           <h3>Is the New Year countdown free and private?</h3>
           <p>
-            Yes. It is free, has no ads and no sign-up, and runs entirely in your
-            browser. Nothing you do on the page is tracked.
+            Yes. It is free, has no ads and no sign-up, and runs entirely in
+            your browser. Nothing you do on the page is tracked.
           </p>
 
           <h3>Can I use the countdown fullscreen on a TV or at a party?</h3>
           <p>
             Yes. Use the fullscreen button in the top-right corner of the timer
-            card. The countdown fills the screen and keeps updating, which works
-            well on a TV, a projector or a second monitor.
+            card. The countdown fills the screen and keeps updating, which
+            works well on a TV, a projector or a second monitor.
           </p>
         </div>
+
+        <h2>Languages</h2>
+        <nav class="ny-languages" aria-label="Available languages">
+          <a href="/tools/new-year-countdown/new-year-countdown" aria-current="page">English</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-fr" hreflang="fr">Français</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-es" hreflang="es">Español</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-pt" hreflang="pt-BR">Português</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-tr" hreflang="tr">Türkçe</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-id" hreflang="id">Bahasa Indonesia</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-ru" hreflang="ru">Русский</a>
+          <a href="/tools/new-year-countdown/new-year-countdown-zh" hreflang="zh-CN">中文</a>
+        </nav>
       </section>
     </main>
 
