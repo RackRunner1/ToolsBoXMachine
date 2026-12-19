@@ -195,6 +195,7 @@ const el = {
   logoName: document.getElementById("qr-logo-name"),
   logoRemove: document.getElementById("qr-logo-remove"),
   resolutionGroup: document.getElementById("qr-resolution"),
+  resolutionThumb: document.getElementById("qr-resolution-thumb"),
   summaryType: document.getElementById("qr-summary-type"),
   summaryContent: document.getElementById("qr-summary-content"),
   summaryColors: document.getElementById("qr-summary-colors"),
@@ -942,11 +943,42 @@ function updateSummary() {
 }
 
 function updateResolutionUI() {
-  Array.from(el.resolutionGroup.children).forEach((button) => {
+  const buttons = Array.from(
+    el.resolutionGroup.querySelectorAll("button[data-resolution]"),
+  );
+  let activeButton = null;
+
+  buttons.forEach((button) => {
     const active = Number(button.dataset.resolution) === state.resolution;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
+    if (active) activeButton = button;
   });
+
+  const thumb = el.resolutionThumb;
+  if (!thumb || !activeButton) return;
+
+  const groupRect = el.resolutionGroup.getBoundingClientRect();
+  const buttonRect = activeButton.getBoundingClientRect();
+
+  // Skip while the control is hidden (the step isn't visible yet).
+  if (!buttonRect.width) return;
+
+  const offset =
+    buttonRect.left - groupRect.left - el.resolutionGroup.clientLeft;
+  const firstPlacement = !thumb.dataset.ready;
+
+  // Place the thumb without animating the very first time it appears.
+  if (firstPlacement) thumb.style.transition = "none";
+
+  thumb.style.width = `${buttonRect.width}px`;
+  thumb.style.transform = `translateX(${offset}px)`;
+
+  if (firstPlacement) {
+    void thumb.offsetWidth;
+    thumb.style.transition = "";
+    thumb.dataset.ready = "true";
+  }
 }
 
 el.resolutionGroup.addEventListener("click", (event) => {
@@ -956,6 +988,8 @@ el.resolutionGroup.addEventListener("click", (event) => {
   state.resolution = Number(button.dataset.resolution);
   updateResolutionUI();
 });
+
+window.addEventListener("resize", updateResolutionUI);
 
 function buildExportQR() {
   const text = state.content.trim();

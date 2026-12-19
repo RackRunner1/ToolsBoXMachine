@@ -660,15 +660,38 @@
       .qr-segmented {
         --qr-segmented-radius: 0.75rem;
         --qr-segmented-padding: 0.25rem;
+        position: relative;
         display: inline-flex;
         gap: var(--qr-segmented-padding);
         padding: var(--qr-segmented-padding);
         background: rgba(2, 6, 23, 0.45);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: var(--qr-segmented-radius);
+        isolation: isolate;
+      }
+
+      .qr-segmented-thumb {
+        position: absolute;
+        top: var(--qr-segmented-padding);
+        bottom: var(--qr-segmented-padding);
+        left: 0;
+        width: 0;
+        background: rgba(59, 130, 246, 0.2);
+        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+        /* Nested border radius: inner = outer radius - control padding */
+        border-radius: calc(
+          var(--qr-segmented-radius) - var(--qr-segmented-padding)
+        );
+        transform: translateX(0);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+        z-index: 0;
       }
 
       .qr-segmented button {
+        position: relative;
+        z-index: 1;
         padding: 0.45rem 0.8rem;
         background: transparent;
         border: 0;
@@ -689,9 +712,7 @@
       }
 
       .qr-segmented button.is-active {
-        background: rgba(59, 130, 246, 0.2);
         color: #dbeafe;
-        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
       }
 
       .qr-summary {
@@ -1650,6 +1671,7 @@
             <div class="qr-export-top">
               <span class="qr-field-label" id="qr-resolution-label">Resolution</span>
               <div class="qr-segmented" id="qr-resolution" role="group" aria-labelledby="qr-resolution-label">
+                <span class="qr-segmented-thumb" id="qr-resolution-thumb" aria-hidden="true"></span>
                 <button type="button" data-resolution="512">512 px</button>
                 <button type="button" data-resolution="1024" class="is-active">1024 px</button>
                 <button type="button" data-resolution="2048">2048 px</button>
