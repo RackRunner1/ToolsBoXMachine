@@ -954,11 +954,13 @@
       }
 
       .context-menu {
+        --context-menu-radius: 0.75rem;
+        --context-menu-padding: 0.4rem;
         position: fixed;
         background: #1e293b;
         border: 1px solid var(--card-border);
-        border-radius: 0.75rem;
-        padding: 0.4rem;
+        border-radius: var(--context-menu-radius);
+        padding: var(--context-menu-padding);
         min-width: 180px;
         z-index: 200000;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -974,7 +976,10 @@
         align-items: center;
         gap: 0.6rem;
         padding: 0.6rem 0.85rem;
-        border-radius: 0.5rem;
+        /* Nested border radius: inner = outer radius - menu padding */
+        border-radius: calc(
+          var(--context-menu-radius) - var(--context-menu-padding)
+        );
         color: #e2e8f0;
         font-size: 0.9rem;
         font-weight: 500;

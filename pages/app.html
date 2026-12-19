@@ -141,23 +141,30 @@
         border-radius: 0.75rem;
       }
       .platform-tabs {
+        --platform-tabs-radius: 0.875rem;
+        --platform-tabs-padding: 0.35rem;
         position: relative;
         display: flex;
-        gap: 0.35rem;
-        padding: 0.35rem;
+        gap: var(--platform-tabs-padding);
+        padding: var(--platform-tabs-padding);
         margin-bottom: 1.25rem;
         background: #020617;
         border: 1px solid var(--card-border);
-        border-radius: 0.875rem;
+        border-radius: var(--platform-tabs-radius);
       }
       .platform-indicator {
         position: absolute;
-        top: 0.35rem;
-        bottom: 0.35rem;
-        left: 0.35rem;
-        width: calc((100% - 0.7rem - 0.35rem) / 2);
+        top: var(--platform-tabs-padding);
+        bottom: var(--platform-tabs-padding);
+        left: var(--platform-tabs-padding);
+        width: calc(
+          (100% - var(--platform-tabs-padding) * 3) / 2
+        );
         background: var(--primary-color);
-        border-radius: 0.6rem;
+        /* Nested border radius: inner = outer radius - tabs padding */
+        border-radius: calc(
+          var(--platform-tabs-radius) - var(--platform-tabs-padding)
+        );
         transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       }
       .platform-tab {
@@ -170,7 +177,10 @@
         font-weight: 600;
         flex: 1;
         padding: 0.6rem 1.5rem;
-        border-radius: 0.6rem;
+        /* Nested border radius: inner = outer radius - tabs padding */
+        border-radius: calc(
+          var(--platform-tabs-radius) - var(--platform-tabs-padding)
+        );
         cursor: pointer;
         transition: color 0.35s ease;
       }

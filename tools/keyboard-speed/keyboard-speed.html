@@ -412,7 +412,10 @@
         padding: 0.55rem 0.65rem;
         background: transparent;
         border: none;
-        border-radius: 0.6rem;
+        /* Nested border radius: inner = outer radius - menu padding */
+        border-radius: calc(
+          var(--lang-menu-radius) - var(--lang-menu-padding)
+        );
         color: #cbd5e1;
         font: inherit;
         font-size: 0.95rem;

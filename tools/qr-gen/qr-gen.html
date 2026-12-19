@@ -581,13 +581,15 @@
       }
 
       .qr-logo-card {
+        --qr-logo-card-radius: 0.9rem;
+        --qr-logo-card-padding: 0.75rem;
         display: flex;
         align-items: center;
         gap: 0.85rem;
-        padding: 0.75rem;
+        padding: var(--qr-logo-card-padding);
         background: rgba(255, 255, 255, 0.03);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 0.9rem;
+        border-radius: var(--qr-logo-card-radius);
       }
 
       .qr-logo-card img {
@@ -596,7 +598,10 @@
         object-fit: contain;
         padding: 4px;
         background: #fff;
-        border-radius: 0.6rem;
+        /* Nested border radius: inner = outer radius - card padding */
+        border-radius: calc(
+          var(--qr-logo-card-radius) - var(--qr-logo-card-padding)
+        );
       }
 
       .qr-logo-meta {
@@ -625,7 +630,10 @@
         padding: 0.45rem 0.7rem;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 0.55rem;
+        /* Nested border radius: inner = outer radius - card padding */
+        border-radius: calc(
+          var(--qr-logo-card-radius) - var(--qr-logo-card-padding)
+        );
         color: #cbd5e1;
         font: inherit;
         font-size: 0.72rem;
@@ -650,19 +658,24 @@
       }
 
       .qr-segmented {
+        --qr-segmented-radius: 0.75rem;
+        --qr-segmented-padding: 0.25rem;
         display: inline-flex;
-        gap: 0.25rem;
-        padding: 0.25rem;
+        gap: var(--qr-segmented-padding);
+        padding: var(--qr-segmented-padding);
         background: rgba(2, 6, 23, 0.45);
         border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 0.75rem;
+        border-radius: var(--qr-segmented-radius);
       }
 
       .qr-segmented button {
         padding: 0.45rem 0.8rem;
         background: transparent;
         border: 0;
-        border-radius: 0.55rem;
+        /* Nested border radius: inner = outer radius - control padding */
+        border-radius: calc(
+          var(--qr-segmented-radius) - var(--qr-segmented-padding)
+        );
         color: #94a3b8;
         font: inherit;
         font-size: 0.78rem;
@@ -859,14 +872,16 @@
       }
 
       .qr-preview-frame {
+        --qr-preview-frame-radius: 1.35rem;
+        --qr-preview-frame-padding: 1.15rem;
         display: grid;
         place-items: center;
         width: min(100%, 380px);
         aspect-ratio: 1;
-        padding: 1.15rem;
+        padding: var(--qr-preview-frame-padding);
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 1.35rem;
+        border-radius: var(--qr-preview-frame-radius);
         box-shadow: 0 30px 60px -35px rgba(15, 23, 42, 0.5);
         transition: border-color 0.25s ease, box-shadow 0.25s ease;
       }
@@ -887,7 +902,13 @@
         max-width: 100%;
         height: auto;
         cursor: default;
-        border-radius: 0.4rem;
+        /* Nested border radius: inner = outer radius - frame padding */
+        border-radius: max(
+          0px,
+          calc(
+            var(--qr-preview-frame-radius) - var(--qr-preview-frame-padding)
+          )
+        );
       }
 
       .qr-export-btn .copy-icon-wrapper {

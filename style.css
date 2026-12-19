@@ -172,12 +172,14 @@ h1 {
 }
 
 .search-dropdown {
+  --search-dropdown-radius: 1.25rem;
+  --search-dropdown-padding: 0.5rem;
   position: fixed;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(40px) saturate(200%);
   -webkit-backdrop-filter: blur(40px) saturate(200%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.25rem;
+  border-radius: var(--search-dropdown-radius);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
   z-index: 9999;
   display: none;
@@ -191,7 +193,7 @@ h1 {
 .search-results-list {
   max-height: 300px;
   overflow-y: auto;
-  padding: 0.5rem;
+  padding: var(--search-dropdown-padding);
 }
 
 .search-result-item {
@@ -201,7 +203,10 @@ h1 {
   padding: 0.75rem 1rem;
   text-decoration: none;
   color: var(--text-color);
-  border-radius: 0.75rem;
+  /* Nested border radius: inner = outer radius - dropdown padding */
+  border-radius: calc(
+    var(--search-dropdown-radius) - var(--search-dropdown-padding)
+  );
   transition: all 0.2s ease;
 }
 
@@ -632,10 +637,12 @@ input[type="range"]:focus::-webkit-slider-runnable-track {
 }
 
 .blur-main {
+  --blur-main-radius: 1.25rem;
+  --blur-main-padding: 1rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 1.25rem;
-  padding: 1rem;
+  border-radius: var(--blur-main-radius);
+  padding: var(--blur-main-padding);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -650,7 +657,10 @@ input[type="range"]:focus::-webkit-slider-runnable-track {
 .canvas-container {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
+  /* Nested border radius: inner = outer radius - panel padding */
+  border-radius: calc(
+    var(--blur-main-radius) - var(--blur-main-padding)
+  );
   width: 100%;
   min-height: 300px;
   display: flex;
@@ -934,7 +944,7 @@ canvas {
   }
 
   .blur-main {
-    padding: 0.75rem;
+    --blur-main-padding: 0.75rem;
   }
 
   .canvas-container {
@@ -1137,8 +1147,8 @@ canvas {
   }
 
   .blur-main {
-    padding: 0.5rem;
-    border-radius: 1rem;
+    --blur-main-radius: 1rem;
+    --blur-main-padding: 0.5rem;
   }
 
   .canvas-container {

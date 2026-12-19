@@ -21,14 +21,19 @@
 
     <style>
       .qr-reader-stage {
+        /* Nested border radius: inner of .blur-main = outer radius - panel padding */
+        --qr-reader-stage-radius: calc(
+          var(--blur-main-radius, 1.25rem) - var(--blur-main-padding, 1rem)
+        );
+        --qr-reader-stage-padding: 1rem;
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         min-height: 360px;
-        padding: 1rem;
+        padding: var(--qr-reader-stage-padding);
         border: 2px dashed var(--card-border);
-        border-radius: 1rem;
+        border-radius: var(--qr-reader-stage-radius);
         background:
           radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 45%),
           rgba(15, 23, 42, 0.45);
@@ -57,12 +62,17 @@
         height: auto;
         max-height: 560px;
         object-fit: contain;
-        border-radius: 0.75rem;
+        /* Nested border radius: inner = outer radius - stage padding */
+        border-radius: max(
+          0px,
+          calc(var(--qr-reader-stage-radius) - var(--qr-reader-stage-padding))
+        );
         background: #fff;
         cursor: default;
       }
 
       .qr-reader-stage.regenerated {
+        --qr-reader-stage-padding: 1rem;
         padding: 1rem 1.5rem;
         border-color: #ffffff;
         background: #ffffff;
@@ -549,8 +559,7 @@
 
       @media (max-width: 480px) {
         .qr-reader-stage {
-          padding: 0.5rem;
-          border-radius: 0.85rem;
+          --qr-reader-stage-padding: 0.5rem;
         }
         .qr-reader-stage.regenerated {
           padding: 1rem;
