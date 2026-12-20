@@ -282,6 +282,7 @@ async function includeHTML() {
       <a href="/pages/privacy" class="footer-link">Privacy Policy</a>
       <a href="/pages/legal" class="footer-link">Legal Notice</a>
       <a href="/pages/terms" class="footer-link">Terms of Service</a>
+      <a href="https://status.tbxm.org" class="footer-link">Status</a>
     </div>
   </div>
 </footer>`;
