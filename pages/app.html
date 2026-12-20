@@ -163,8 +163,9 @@
         );
         background: var(--primary-color);
         /* Nested border radius: inner = outer radius - tabs padding */
-        border-radius: calc(
-          var(--platform-tabs-radius) - var(--platform-tabs-padding)
+        border-radius: max(
+          var(--radius-control),
+          calc(var(--platform-tabs-radius) - var(--platform-tabs-padding))
         );
         transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       }
@@ -179,8 +180,9 @@
         flex: 1;
         padding: 0.6rem 1.5rem;
         /* Nested border radius: inner = outer radius - tabs padding */
-        border-radius: calc(
-          var(--platform-tabs-radius) - var(--platform-tabs-padding)
+        border-radius: max(
+          var(--radius-control),
+          calc(var(--platform-tabs-radius) - var(--platform-tabs-padding))
         );
         cursor: pointer;
         transition: color 0.35s ease;

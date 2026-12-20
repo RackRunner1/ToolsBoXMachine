@@ -23,8 +23,9 @@
     <style>
       .qr-reader-stage {
         /* Nested border radius: inner of .blur-main = outer radius - panel padding */
-        --qr-reader-stage-radius: calc(
-          var(--blur-main-radius, 1.25rem) - var(--blur-main-padding, 1rem)
+        --qr-reader-stage-radius: max(
+          var(--radius-control),
+          calc(var(--blur-main-radius, 1.25rem) - var(--blur-main-padding, 1rem))
         );
         --qr-reader-stage-padding: 1rem;
         position: relative;

@@ -978,8 +978,9 @@
         gap: 0.6rem;
         padding: 0.6rem 0.85rem;
         /* Nested border radius: inner = outer radius - menu padding */
-        border-radius: calc(
-          var(--context-menu-radius) - var(--context-menu-padding)
+        border-radius: max(
+          var(--radius-control),
+          calc(var(--context-menu-radius) - var(--context-menu-padding))
         );
         color: #e2e8f0;
         font-size: 0.9rem;

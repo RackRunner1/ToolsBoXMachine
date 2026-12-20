@@ -10,6 +10,8 @@
   --glass-bg: rgba(15, 23, 42, 0.7);
   --glass-border: rgba(255, 255, 255, 0.1);
   --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+  /* Minimum radius for nested controls so they never look square */
+  --radius-control: 0.5rem;
 }
 
 * {
@@ -204,8 +206,9 @@ h1 {
   text-decoration: none;
   color: var(--text-color);
   /* Nested border radius: inner = outer radius - dropdown padding */
-  border-radius: calc(
-    var(--search-dropdown-radius) - var(--search-dropdown-padding)
+  border-radius: max(
+    var(--radius-control),
+    calc(var(--search-dropdown-radius) - var(--search-dropdown-padding))
   );
   transition: all 0.2s ease;
 }
