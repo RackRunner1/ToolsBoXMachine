@@ -21,7 +21,7 @@ A project by the ToolsBoXCompany.
 - **Python** (dev only): Pillow script for generating Open Graph banner images
 - **GitHub Actions**: CI for OG image generation and releases
 
-No `package.json`, no build step, no dependencies. Open `index.html` in a browser and it works.
+No `package.json`, no build step, no dependencies. Serve the folder with any static HTTP server (see [Local Development](#local-development)): the shared UI and catalog are loaded with `fetch` and root-relative paths, so opening `index.html` directly via `file://` does not work.
 
 ## Tools
 
