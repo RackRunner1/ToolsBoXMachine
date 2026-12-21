@@ -66,14 +66,18 @@ Then open `http://localhost:8000`.
 
 ## Dependencies and external fetches
 
-**Strictly refused**: any addition or modification that introduces a `fetch` (or equivalent) of an external library, a remote resource, a font, an image, or any external asset.
+The no-external-fetch rule applies to **client-side code**: anything served to and executed by the user's browser (HTML, CSS, and JavaScript of the site, tools, and pages).
 
-- No CDN, no `npm`, no `package.json`, no bundler, no transpiler.
+**Strictly refused on the client side**: any addition or modification that introduces a `fetch` (or equivalent) of an external library, a remote resource, a font, an image, or any external asset.
+
+- No CDN, no `npm`, no `package.json`, no bundler, no transpiler on the shipped site.
 - No Google Fonts, no externally hosted images, no third-party scripts.
-- Everything must be embedded in the repository and loaded relatively.
+- Everything the browser loads must be embedded in the repository and loaded relatively.
 - If you need a feature, reimplement it in vanilla JS or vendor the resource into the repo (with a compatible license).
 
-This rule applies to **all** external resources, without exception.
+**Allowed outside the client**: network fetches executed only in CI or build/maintenance tooling, such as GitHub Actions workflows or scripts run locally (for example, `scripts/generate-og.py` downloading assets to generate Open Graph images). These requests never reach the user's browser; any resulting file used by the site must still be committed to the repository and loaded relatively.
+
+This rule applies to **all** client-side external resources, without exception.
 
 ## Branches (conventional branch)
 
