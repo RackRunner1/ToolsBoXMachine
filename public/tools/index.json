@@ -131,7 +131,7 @@
       "name": "ToolsBoXApp",
       "llms": {
         "title": "ToolsBoXApp",
-        "description": "TBXM as a local Linux app, works offline"
+        "description": "TBXM as a local Linux and Windows app, works offline"
       },
       "sitemap": {
         "changefreq": "monthly",
