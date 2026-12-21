@@ -269,26 +269,6 @@ async function includeHTML() {
           void footerEl.offsetHeight;
           stickFooterToBottom();
         })
-        .catch(() => {
-          // Fallback so the footer still shows if the fetch fails.
-          footerEl.innerHTML = `<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-copyright">
-      Created by Drayko and maintained by RackRunner. Project under Unlicense.
-    </div>
-    <div class="footer-links">
-      <a href="/pages/about" class="footer-link">About</a>
-      <a href="/pages/philosophy" class="footer-link">Philosophy</a>
-      <a href="/pages/privacy" class="footer-link">Privacy Policy</a>
-      <a href="/pages/legal" class="footer-link">Legal Notice</a>
-      <a href="/pages/terms" class="footer-link">Terms of Service</a>
-      <a href="https://status.tbxm.org" class="footer-link">Status</a>
-    </div>
-  </div>
-</footer>`;
-          void footerEl.offsetHeight;
-          stickFooterToBottom();
-        })
     );
   }
 
