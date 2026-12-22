@@ -202,6 +202,7 @@ Not mandatory, but encouraged: correct HTML semantics, labels on inputs, suffici
 - Use the issue templates (bug report available).
 - For a feature, open a discussion issue before coding (recommended).
 - Include: description, reproduction steps, expected vs observed behavior, environment (browser, OS, device, resolution), screenshots.
+- **Security vulnerabilities must not be reported in public issues.** Follow the [Security Policy](SECURITY.md) instead.
 
 ## License
 
