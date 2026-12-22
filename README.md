@@ -84,6 +84,10 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 - Use Conventional Commits (`feat:`, `fix:`, `chore:`, etc.)
 - One tool = one folder in `tools/`
 
+## Security
+
+To report a vulnerability, please follow the [Security Policy](SECURITY.md) and report it privately. Do not open a public issue for unfixed security problems.
+
 ## License
 
 [Unlicense](LICENSE): public domain.
