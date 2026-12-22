@@ -102,7 +102,13 @@ document.addEventListener("components-loaded", async () => {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && searchDropdown)
-      searchDropdown.classList.remove("active");
+    if (e.key !== "Escape") return;
+
+    if (searchDropdown) searchDropdown.classList.remove("active");
+
+    if (searchInput && document.activeElement === searchInput) {
+      searchInput.value = "";
+      searchInput.blur();
+    }
   });
 });
