@@ -1,31 +1,65 @@
 (function() {
 const DATA_PATH = "./data/";
 
+const SUPPORT_CANVAS_SIZE = 48;
 const supportCanvas = document.createElement("canvas");
-supportCanvas.width = 20;
-supportCanvas.height = 20;
-const supportCtx = supportCanvas.getContext("2d");
-supportCtx.textBaseline = "top";
-supportCtx.font = "16px sans-serif";
+supportCanvas.width = SUPPORT_CANVAS_SIZE;
+supportCanvas.height = SUPPORT_CANVAS_SIZE;
+const supportCtx = supportCanvas.getContext("2d", { willReadFrequently: true });
+const EMOJI_FONT =
+  '32px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif';
 const supportedCache = new Map();
 
-function isEmojiSupported(char) {
-  if (supportedCache.has(char)) return supportedCache.get(char);
+function drawEmojiForSupport(emoji, color) {
+  supportCtx.clearRect(0, 0, SUPPORT_CANVAS_SIZE, SUPPORT_CANVAS_SIZE);
+  supportCtx.fillStyle = color;
+  supportCtx.fillText(emoji, 4, 4);
+  return supportCtx.getImageData(0, 0, SUPPORT_CANVAS_SIZE, SUPPORT_CANVAS_SIZE).data;
+}
+
+function isEmojiSupported(emoji) {
+  if (supportedCache.has(emoji)) return supportedCache.get(emoji);
+
+  let supported = false;
   try {
-    supportCtx.clearRect(0, 0, 20, 20);
-    supportCtx.fillText(char, 0, 0);
-    const data = supportCtx.getImageData(0, 0, 20, 20).data;
-    let nonZero = 0;
-    for (let i = 3; i < data.length; i += 4) {
-      if (data[i] !== 0) nonZero++;
+    supportCtx.textBaseline = "top";
+    supportCtx.font = EMOJI_FONT;
+
+    // Unsupported sequences often fall back to their separate components.
+    const singleEmojiWidth = supportCtx.measureText("\u{1F600}").width;
+    if (
+      singleEmojiWidth > 0 &&
+      supportCtx.measureText(emoji).width > singleEmojiWidth * 1.4
+    ) {
+      supported = false;
+    } else {
+      // Color emoji glyphs ignore fillStyle; missing glyph boxes use it.
+      const red = drawEmojiForSupport(emoji, "#f00");
+      const blue = drawEmojiForSupport(emoji, "#00f");
+      let hasInk = false;
+      let usesFillColor = false;
+
+      for (let i = 0; i < red.length; i += 4) {
+        if (red[i + 3] !== 0 || blue[i + 3] !== 0) hasInk = true;
+        if (
+          red[i] !== blue[i] ||
+          red[i + 1] !== blue[i + 1] ||
+          red[i + 2] !== blue[i + 2] ||
+          red[i + 3] !== blue[i + 3]
+        ) {
+          usesFillColor = true;
+          break;
+        }
+      }
+
+      supported = hasInk && !usesFillColor;
     }
-    const supported = nonZero > 4;
-    supportedCache.set(char, supported);
-    return supported;
   } catch {
-    supportedCache.set(char, true);
-    return true;
+    supported = true;
   }
+
+  supportedCache.set(emoji, supported);
+  return supported;
 }
 
 const grid = document.getElementById("emoji-grid");
@@ -107,13 +141,6 @@ function copyEmoji(emoji, cell) {
   });
 }
 
-let supportRenderId = 0;
-
-function scheduleIdle(callback) {
-  if ("requestIdleCallback" in window) requestIdleCallback(callback, { timeout: 300 });
-  else setTimeout(callback, 16);
-}
-
 function buildEmojiCell(emoji) {
   const cell = document.createElement("div");
   cell.className = "emoji-cell";
@@ -122,33 +149,15 @@ function buildEmojiCell(emoji) {
   return cell;
 }
 
-function scheduleSupportCheck(items, cells, id) {
-  let index = 0;
-  const step = () => {
-    if (id !== supportRenderId) return;
-    const end = Math.min(index + 50, items.length);
-    for (; index < end; index++) {
-      if (!isEmojiSupported(items[index])) {
-        cells[index].classList.add("unsupported");
-      }
-    }
-    if (index < items.length) scheduleIdle(step);
-  };
-  scheduleIdle(step);
-}
-
 function renderGrid(items) {
-  const id = ++supportRenderId;
   const fragment = document.createDocumentFragment();
-  const cells = new Array(items.length);
-  for (let i = 0; i < items.length; i++) {
-    const cell = buildEmojiCell(items[i]);
-    cells[i] = cell;
-    fragment.appendChild(cell);
+  for (const emoji of items) {
+    if (isEmojiSupported(emoji)) {
+      fragment.appendChild(buildEmojiCell(emoji));
+    }
   }
   grid.innerHTML = "";
   grid.appendChild(fragment);
-  scheduleSupportCheck(items, cells, id);
 }
 
 grid.addEventListener("click", (event) => {
@@ -158,7 +167,6 @@ grid.addEventListener("click", (event) => {
 });
 
 function renderMessage(text) {
-  supportRenderId++;
   pager.hidden = true;
   grid.innerHTML = '<div class="emoji-grid-message">' + text + "</div>";
 }
@@ -303,7 +311,6 @@ function filterEmojis(query) {
   }
 
   const id = ++viewId;
-  supportRenderId++;
   pager.hidden = true;
   grid.innerHTML = '<div class="emoji-grid-message">Loading search data...</div>';
   Promise.all([loadEmojiNames(), loadAllEmojis()]).then(() => {
@@ -317,11 +324,11 @@ function filterEmojis(query) {
 function doFilter(q) {
   const filtered = [];
   for (const emoji of allEmojis) {
-    if (
+    const matches =
       emoji.includes(q) ||
       emoji.codePointAt(0).toString(16).includes(q) ||
-      getEmojiName(emoji).includes(q)
-    ) {
+      getEmojiName(emoji).includes(q);
+    if (matches && isEmojiSupported(emoji)) {
       filtered.push(emoji);
     }
   }
