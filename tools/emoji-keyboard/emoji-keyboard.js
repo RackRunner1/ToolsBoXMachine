@@ -9,12 +9,39 @@ const supportCtx = supportCanvas.getContext("2d", { willReadFrequently: true });
 const EMOJI_FONT =
   '32px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif';
 const supportedCache = new Map();
+const missingGlyphMasks = new Map();
 
 function drawEmojiForSupport(emoji, color) {
   supportCtx.clearRect(0, 0, SUPPORT_CANVAS_SIZE, SUPPORT_CANVAS_SIZE);
   supportCtx.fillStyle = color;
   supportCtx.fillText(emoji, 4, 4);
   return supportCtx.getImageData(0, 0, SUPPORT_CANVAS_SIZE, SUPPORT_CANVAS_SIZE).data;
+}
+
+function getGlyphMask(pixels) {
+  const mask = new Uint8Array(SUPPORT_CANVAS_SIZE * SUPPORT_CANVAS_SIZE);
+  for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
+    mask[p] = pixels[i + 3] > 50 ? 1 : 0;
+  }
+  return mask;
+}
+
+function getMissingGlyphMask(emoji) {
+  const sample = emoji.codePointAt(0) > 0xffff ? "\u{1EFFF}" : "\u{0378}";
+  if (!missingGlyphMasks.has(sample)) {
+    missingGlyphMasks.set(sample, getGlyphMask(drawEmojiForSupport(sample, "#000")));
+  }
+  return missingGlyphMasks.get(sample);
+}
+
+function maskSimilarity(a, b) {
+  let intersection = 0;
+  let total = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] && b[i]) intersection++;
+    total += a[i] + b[i];
+  }
+  return total === 0 ? 0 : (2 * intersection) / total;
 }
 
 function isEmojiSupported(emoji) {
@@ -52,7 +79,13 @@ function isEmojiSupported(emoji) {
         }
       }
 
-      supported = hasInk && !usesFillColor;
+      if (hasInk && !usesFillColor) {
+        // Some fallbacks draw the missing-glyph box as a color glyph, ignoring
+        // fillStyle. Compare its shape against a known missing glyph.
+        const mask = getGlyphMask(red);
+        const missingMask = getMissingGlyphMask(emoji);
+        supported = maskSimilarity(mask, missingMask) < 0.88;
+      }
     }
   } catch {
     supported = true;
