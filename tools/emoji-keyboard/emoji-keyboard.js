@@ -347,6 +347,7 @@ searchInput.addEventListener("input", () => {
   clearTimeout(searchDebounce);
   searchDebounce = setTimeout(() => filterEmojis(searchInput.value), 150);
 });
+searchInput.focus();
 
 document.getElementById("tab-arrow-left").addEventListener("click", () => {
   tabsContainer.scrollBy({ left: -200, behavior: "smooth" });
