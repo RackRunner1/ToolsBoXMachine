@@ -76,7 +76,15 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Contributing
+## Getting Help and Contributing
+
+| Topic | Where |
+| --- | --- |
+| Ideas | [GitHub Discussions](https://github.com/RackRunner1/ToolsBoXMachine/discussions) on `RackRunner1/ToolsBoXMachine` |
+| Help and other questions | [GitHub Discussions](https://github.com/RackRunner1/ToolsBoXMachine/discussions) on `RackRunner1/ToolsBoXMachine` |
+| Bugs | [Issues](https://github.com/RackRunner1/ToolsBoXMachine/issues) on `RackRunner1/ToolsBoXMachine` |
+| Fixes and features | [Pull requests](https://github.com/RackRunner1/ToolsBoXMachine/pulls) on `RackRunner1/ToolsBoXMachine` |
+| Security reports | Email [rackrunner@proton.me](mailto:rackrunner@proton.me) or use the [Security tab](https://github.com/RackRunner1/ToolsBoXMachine/security) of `RackRunner1/ToolsBoXMachine` |
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
 
