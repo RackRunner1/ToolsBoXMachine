@@ -480,10 +480,21 @@ function hideTooltips() {
 }
 
 function escapeHTML(str) {
-  if (!str) return "";
-  const div = document.createElement("div");
-  div.innerText = str;
-  return div.innerHTML;
+  if (str === null || str === undefined) return "";
+  return String(str).replace(/[&<>"']/g, (ch) => {
+    switch (ch) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      default:
+        return "&#39;";
+    }
+  });
 }
 
 function selectNote(id) {
@@ -1891,9 +1902,15 @@ function renderMoveSection(target) {
     return;
   }
 
-  section.innerHTML = options
-    .map((o) => `<div class="context-menu-item" data-folder-id="${o.id}">${o.id ? FOLDER_ICON : ""}${escapeHTML(o.label)}</div>`)
-    .join("");
+  section.innerHTML = "";
+  options.forEach((o) => {
+    const item = document.createElement("div");
+    item.className = "context-menu-item";
+    item.dataset.folderId = o.id;
+    if (o.id) item.innerHTML = FOLDER_ICON;
+    item.appendChild(document.createTextNode(o.label));
+    section.appendChild(item);
+  });
   elements.ctxMoveTrigger.style.display = "flex";
 }
 
