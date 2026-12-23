@@ -367,8 +367,8 @@
   text-transform: uppercase;
 }
 
-.ny-metrics-note {
-  margin: 1rem 0 0;
+.ny-metrics-section .ny-metrics-note {
+  margin: 1.25rem 0 0;
   font-size: 0.85rem;
   color: #64748b;
 }
