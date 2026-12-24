@@ -58,6 +58,13 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 - **Client-side:** Yes
 - **Features:** Countdown display, fullscreen mode, alarm sounds, volume control and local stats
 
+### Stopwatch
+- **URL:** /tools/stopwatch/stopwatch
+- **Description:** Measure elapsed time with lap times, fullscreen mode and themes
+- **Category:** Productivity
+- **Client-side:** Yes
+- **Features:** Centisecond precision, start/pause, lap and reset, best lap highlight, fullscreen mode, themes and keyboard shortcuts
+
 ### Emoji Keyboard
 - **URL:** /tools/emoji-keyboard/emoji-keyboard
 - **Description:** Browse and copy emojis with one click

@@ -38,6 +38,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.tbxm.org/tools/stopwatch/stopwatch</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.tbxm.org/tools/emoji-keyboard/emoji-keyboard</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

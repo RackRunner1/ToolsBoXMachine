@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Measure elapsed time with a precise online stopwatch: centisecond accuracy, lap times, fullscreen mode and themes. Free, private and runs entirely in your browser."
+    />
+    <title>Stopwatch: Free Online Stopwatch with Lap Times (TBXM)</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stopwatch: Free Online Stopwatch with Lap Times (TBXM)" />
+    <meta property="og:url" content="https://www.tbxm.org/tools/stopwatch/stopwatch" />
+    <meta property="og:image" content="https://www.tbxm.org/og/stopwatch.png" />
+    <meta property="og:description" content="Measure elapsed time with a precise online stopwatch: centisecond accuracy, lap times, fullscreen mode and themes. Free, private and runs entirely in your browser." />
+
+    <link rel="icon" href="../../.assets/logo/fav.png" />
+    <script src="/ui/favicon.js"></script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../style.css" />
+
+    <style>
+      .stopwatch-card[data-stopwatch-theme="blue"] {
+        --card-bg: #0f172a;
+        --card-border: #1e293b;
+        --primary-color: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-glow: rgba(59, 130, 246, 0.5);
+        --stopwatch-accent-rgb: 59, 130, 246;
+        --stopwatch-accent-text: #93c5fd;
+        --stopwatch-fullscreen-bg: #020617;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="nebula"] {
+        --card-bg: #130f2a;
+        --card-border: #2b2150;
+        --primary-color: #a78bfa;
+        --primary-hover: #8b5cf6;
+        --primary-glow: rgba(167, 139, 250, 0.5);
+        --stopwatch-accent-rgb: 167, 139, 250;
+        --stopwatch-accent-text: #c4b5fd;
+        --stopwatch-fullscreen-bg: #060217;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="ocean"] {
+        --card-bg: #08202a;
+        --card-border: #123845;
+        --primary-color: #06b6d4;
+        --primary-hover: #0891b2;
+        --primary-glow: rgba(6, 182, 212, 0.5);
+        --stopwatch-accent-rgb: 6, 182, 212;
+        --stopwatch-accent-text: #67e8f9;
+        --stopwatch-fullscreen-bg: #011018;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="forest"] {
+        --card-bg: #0a1f1a;
+        --card-border: #17382f;
+        --primary-color: #10b981;
+        --primary-hover: #059669;
+        --primary-glow: rgba(16, 185, 129, 0.5);
+        --stopwatch-accent-rgb: 16, 185, 129;
+        --stopwatch-accent-text: #6ee7b7;
+        --stopwatch-fullscreen-bg: #02100c;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="sunset"] {
+        --card-bg: #21120a;
+        --card-border: #3b2416;
+        --primary-color: #f97316;
+        --primary-hover: #ea580c;
+        --primary-glow: rgba(249, 115, 22, 0.5);
+        --stopwatch-accent-rgb: 249, 115, 22;
+        --stopwatch-accent-text: #fdba74;
+        --stopwatch-fullscreen-bg: #120601;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="sakura"] {
+        --card-bg: #21101a;
+        --card-border: #3b1c2b;
+        --primary-color: #ec4899;
+        --primary-hover: #db2777;
+        --primary-glow: rgba(236, 72, 153, 0.5);
+        --stopwatch-accent-rgb: 236, 72, 153;
+        --stopwatch-accent-text: #f9a8d4;
+        --stopwatch-fullscreen-bg: #15040e;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="crimson"] {
+        --card-bg: #220c0c;
+        --card-border: #3d1818;
+        --primary-color: #ef4444;
+        --primary-hover: #dc2626;
+        --primary-glow: rgba(239, 68, 68, 0.5);
+        --stopwatch-accent-rgb: 239, 68, 68;
+        --stopwatch-accent-text: #fca5a5;
+        --stopwatch-fullscreen-bg: #140303;
+      }
+
+      .stopwatch-card[data-stopwatch-theme="mono"] {
+        --card-bg: #151b23;
+        --card-border: #2a3441;
+        --primary-color: #94a3b8;
+        --primary-hover: #64748b;
+        --primary-glow: rgba(148, 163, 184, 0.5);
+        --stopwatch-accent-rgb: 148, 163, 184;
+        --stopwatch-accent-text: #e2e8f0;
+        --stopwatch-fullscreen-bg: #080b10;
+      }
+
+      .stopwatch-layout {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 1120px;
+        padding: 0 2rem;
+        margin: 1rem auto 4rem;
+        flex: 1;
+      }
+
+      .stopwatch-card {
+        --stopwatch-accent-rgb: 59, 130, 246;
+        --stopwatch-accent-text: #93c5fd;
+        --stopwatch-fullscreen-bg: #020617;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.25rem;
+        width: 100%;
+        min-height: 540px;
+        padding: 4.75rem 3rem 3rem;
+        background:
+          radial-gradient(120% 90% at 50% 0%, rgba(var(--stopwatch-accent-rgb), 0.13), transparent 60%),
+          var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.75rem;
+        box-shadow:
+          0 35px 80px -40px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      }
+
+      .stopwatch-corner {
+        position: absolute;
+        top: 1.15rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 20;
+      }
+
+      .stopwatch-corner-left {
+        left: 1.15rem;
+      }
+
+      .stopwatch-corner-right {
+        right: 1.15rem;
+      }
+
+      .stopwatch-icon-btn,
+      .stopwatch-text-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.65rem;
+        color: #94a3b8;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .stopwatch-icon-btn {
+        width: 38px;
+        padding: 0;
+      }
+
+      .stopwatch-text-btn {
+        padding: 0 0.8rem;
+      }
+
+      .stopwatch-icon-btn:hover,
+      .stopwatch-text-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #f8fafc;
+        transform: translateY(-1px);
+      }
+
+      .stopwatch-icon-btn:focus-visible,
+      .stopwatch-text-btn:focus-visible,
+      .stopwatch-btn:focus-visible,
+      .stopwatch-modal-close:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      .stopwatch-display {
+        width: 100%;
+        max-width: 960px;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: clamp(2.1rem, 10vw, 7rem);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow: 0 0 46px rgba(var(--stopwatch-accent-rgb), 0.18);
+      }
+
+      .stopwatch-controls {
+        display: flex;
+        gap: 0.8rem;
+        width: 100%;
+        max-width: 620px;
+      }
+
+      .stopwatch-btn {
+        display: inline-flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 1rem 1.05rem;
+        border: 1px solid transparent;
+        border-radius: 0.8rem;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          filter 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .stopwatch-btn svg[hidden] {
+        display: none;
+      }
+
+      .stopwatch-btn-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+        color: #fff;
+        box-shadow: 0 12px 28px -14px rgba(var(--stopwatch-accent-rgb), 0.9);
+      }
+
+      .stopwatch-btn-primary:hover:not(:disabled) {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .stopwatch-btn-secondary {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #e2e8f0;
+      }
+
+      .stopwatch-btn-secondary:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .stopwatch-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        filter: grayscale(0.5);
+        box-shadow: none;
+        transform: none;
+      }
+
+      .stopwatch-shortcuts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.35rem 1.1rem;
+        margin-top: -0.9rem;
+        color: #64748b;
+        font-size: 0.74rem;
+      }
+
+      .stopwatch-shortcuts span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .stopwatch-shortcuts kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.45rem;
+        padding: 0.12rem 0.38rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 0.35rem;
+        color: #cbd5e1;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        line-height: 1.2;
+      }
+
+      /* ---------- Laps ---------- */
+
+      .stopwatch-laps {
+        width: 100%;
+        max-width: 620px;
+        max-height: 230px;
+        margin-top: -0.4rem;
+        padding: 0 0.9rem 0.35rem;
+        overflow-y: auto;
+        background: rgba(2, 6, 23, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stopwatch-laps[hidden] {
+        display: none;
+      }
+
+      .stopwatch-laps-head,
+      .stopwatch-lap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .stopwatch-laps-head {
+        padding: 0.65rem 0.15rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #64748b;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stopwatch-laps-head span:nth-child(2),
+      .stopwatch-laps-head span:nth-child(3),
+      .stopwatch-lap-time,
+      .stopwatch-lap-total {
+        text-align: right;
+      }
+
+      .stopwatch-lap-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .stopwatch-lap {
+        padding: 0.58rem 0.15rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+        font-size: 0.86rem;
+      }
+
+      .stopwatch-lap:last-child {
+        border-bottom: 0;
+      }
+
+      .stopwatch-lap-number {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+
+      .stopwatch-lap-time {
+        color: #f8fafc;
+        font-weight: 600;
+      }
+
+      .stopwatch-lap-total {
+        color: #94a3b8;
+      }
+
+      .stopwatch-lap.is-best .stopwatch-lap-time {
+        color: var(--stopwatch-accent-text);
+      }
+
+      .stopwatch-best-badge {
+        padding: 0.08rem 0.38rem;
+        background: rgba(var(--stopwatch-accent-rgb), 0.16);
+        border: 1px solid rgba(var(--stopwatch-accent-rgb), 0.35);
+        border-radius: 999px;
+        color: var(--stopwatch-accent-text);
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- Fullscreen ---------- */
+
+      .stopwatch-card.is-fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 5rem clamp(0.75rem, 3vw, 2rem) 2.5rem;
+        overflow-y: auto;
+        background:
+          radial-gradient(90% 70% at 50% 0%, rgba(var(--stopwatch-accent-rgb), 0.18), transparent 60%),
+          var(--stopwatch-fullscreen-bg);
+        border: none;
+        border-radius: 0;
+      }
+
+      .stopwatch-card.is-fullscreen .stopwatch-display {
+        max-width: 1400px;
+        font-size: clamp(2rem, 12vw, 10rem);
+      }
+
+      .stopwatch-card.is-fullscreen .stopwatch-controls,
+      .stopwatch-card.is-fullscreen .stopwatch-laps {
+        max-width: 720px;
+      }
+
+      .stopwatch-card.is-fullscreen .stopwatch-laps {
+        max-height: 30vh;
+      }
+
+      body.stopwatch-fullscreen-open {
+        overflow: hidden;
+      }
+
+      /* ---------- Modal ---------- */
+
+      .stopwatch-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        background: rgba(0, 0, 0, 0.66);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+
+      .stopwatch-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .stopwatch-modal-box {
+        width: 100%;
+        max-width: 440px;
+        padding: 1.75rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.35rem;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 0.28s ease;
+      }
+
+      .stopwatch-modal.is-open .stopwatch-modal-box {
+        transform: translateY(0) scale(1);
+      }
+
+      .stopwatch-modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .stopwatch-modal-title {
+        color: #f8fafc;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .stopwatch-modal-subtitle {
+        margin-top: 0.25rem;
+        color: #64748b;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .stopwatch-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.55rem;
+        color: #94a3b8;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .stopwatch-modal-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+      }
+
+      #theme-modal .stopwatch-modal-box {
+        max-width: 960px;
+        padding: 2rem 2.25rem 2.25rem;
+      }
+
+      .stopwatch-theme-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.15rem;
+        margin-top: 1.5rem;
+        padding: 4px;
+        overflow-y: auto;
+        max-height: 560px;
+      }
+
+      .stopwatch-theme-option {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0.8rem;
+        color: #cbd5e1;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .stopwatch-theme-option:hover,
+      .stopwatch-theme-option.is-active {
+        color: #f8fafc;
+      }
+
+      .stopwatch-theme-option:focus-visible {
+        outline: none;
+      }
+
+      .stopwatch-theme-preview {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background:
+          radial-gradient(
+            110% 85% at 50% 0%,
+            var(--preview-glow, rgba(59, 130, 246, 0.45)),
+            transparent 65%
+          ),
+          var(--preview-bg, #0f172a);
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.8rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .stopwatch-theme-option:hover .stopwatch-theme-preview {
+        border-color: rgba(255, 255, 255, 0.24);
+        transform: translateY(-1px);
+      }
+
+      .stopwatch-theme-option.is-active .stopwatch-theme-preview,
+      .stopwatch-theme-option:focus-visible .stopwatch-theme-preview {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--primary-color);
+      }
+
+      .stopwatch-theme-option[data-theme="blue"] .stopwatch-theme-preview {
+        --preview-bg: #0f172a;
+        --preview-glow: rgba(59, 130, 246, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="nebula"] .stopwatch-theme-preview {
+        --preview-bg: #130f2a;
+        --preview-glow: rgba(167, 139, 250, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="ocean"] .stopwatch-theme-preview {
+        --preview-bg: #08202a;
+        --preview-glow: rgba(6, 182, 212, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="forest"] .stopwatch-theme-preview {
+        --preview-bg: #0a1f1a;
+        --preview-glow: rgba(16, 185, 129, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="sunset"] .stopwatch-theme-preview {
+        --preview-bg: #21120a;
+        --preview-glow: rgba(249, 115, 22, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="sakura"] .stopwatch-theme-preview {
+        --preview-bg: #21101a;
+        --preview-glow: rgba(236, 72, 153, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="crimson"] .stopwatch-theme-preview {
+        --preview-bg: #220c0c;
+        --preview-glow: rgba(239, 68, 68, 0.45);
+      }
+
+      .stopwatch-theme-option[data-theme="mono"] .stopwatch-theme-preview {
+        --preview-bg: #151b23;
+        --preview-glow: rgba(148, 163, 184, 0.4);
+      }
+
+      .stopwatch-theme-meta {
+        display: block;
+        padding: 0 0.15rem 0.15rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      /* ---------- SEO content ---------- */
+
+      .stopwatch-info-wrap {
+        width: 100%;
+        max-width: 1120px;
+        margin: 1.5rem auto 4rem;
+        padding: 0 2rem;
+      }
+
+      .stopwatch-info {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        color: #94a3b8;
+        line-height: 1.7;
+      }
+
+      .stopwatch-info h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .stopwatch-info h2:not(:first-child) {
+        margin-top: 2.5rem;
+      }
+
+      .stopwatch-info h3 {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .stopwatch-info p {
+        margin: 0 0 0.75rem;
+      }
+
+      .stopwatch-info ol,
+      .stopwatch-info ul {
+        margin: 0 0 0.75rem;
+        padding-left: 1.25rem;
+      }
+
+      .stopwatch-info li {
+        margin-bottom: 0.5rem;
+      }
+
+      .stopwatch-info strong {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      body > .suggestions-panel {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 1024px) {
+        .stopwatch-info-wrap {
+          padding: 0 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .stopwatch-layout {
+          padding: 0 1.25rem;
+          margin-bottom: 3rem;
+        }
+
+        .stopwatch-card {
+          min-height: 0;
+          padding: 4.5rem 1.35rem 2.25rem;
+          gap: 2rem;
+        }
+
+        .stopwatch-display {
+          font-size: clamp(2rem, 11.5vw, 4.5rem);
+        }
+
+        .stopwatch-controls {
+          gap: 0.65rem;
+        }
+
+        .stopwatch-btn {
+          padding: 0.9rem 0.75rem;
+          font-size: 0.92rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .stopwatch-info-wrap {
+          margin: 1.5rem auto 3rem;
+          padding: 0 0.75rem;
+        }
+
+        .stopwatch-info {
+          padding: 1.5rem 1rem;
+          border-radius: 1rem;
+        }
+
+        .stopwatch-info h2 {
+          font-size: 1.25rem;
+        }
+
+        .stopwatch-info h2:not(:first-child) {
+          margin-top: 2rem;
+        }
+
+        .stopwatch-layout {
+          padding: 0 0.9rem;
+        }
+
+        .stopwatch-card {
+          border-radius: 1.4rem;
+          padding: 4.2rem 1.1rem 1.85rem;
+        }
+
+        .stopwatch-corner {
+          gap: 0.35rem;
+        }
+
+        .stopwatch-icon-btn {
+          width: 34px;
+          height: 34px;
+        }
+
+        .stopwatch-text-btn {
+          height: 34px;
+          padding: 0 0.55rem;
+          gap: 0.3rem;
+          font-size: 0.74rem;
+        }
+
+        .stopwatch-display {
+          font-size: clamp(1.75rem, 11vw, 3.25rem);
+        }
+
+        .stopwatch-controls {
+          gap: 0.5rem;
+        }
+
+        .stopwatch-btn {
+          padding: 0.8rem 0.5rem;
+          gap: 0.35rem;
+          font-size: 0.82rem;
+        }
+
+        .stopwatch-laps {
+          padding: 0 0.7rem 0.3rem;
+          max-height: 200px;
+        }
+
+        .stopwatch-lap {
+          font-size: 0.78rem;
+        }
+
+        .stopwatch-shortcuts {
+          display: none;
+        }
+
+        .stopwatch-modal-box {
+          padding: 1.35rem;
+        }
+
+        #theme-modal .stopwatch-modal-box {
+          padding: 1.5rem 1.15rem 1.5rem;
+        }
+
+        .stopwatch-theme-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          max-height: 68vh;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stopwatch-modal,
+        .stopwatch-modal-box,
+        .stopwatch-card,
+        .stopwatch-btn,
+        .stopwatch-icon-btn,
+        .stopwatch-text-btn {
+          transition: none;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stopwatch",
+  "url": "https://www.tbxm.org/tools/stopwatch/stopwatch",
+  "description": "Measure elapsed time with a precise online stopwatch with lap times, fullscreen mode and themes.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "creator": { "@type": "Person", "name": "RackRunner" }
+}
+</script>
+    <meta name="content-signal" content="ai-train, ai-input, search" />
+    <link rel="canonical" href="https://www.tbxm.org/tools/stopwatch/stopwatch" />
+    <meta property="og:site_name" content="ToolsBoXMachine" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stopwatch: Free Online Stopwatch with Lap Times (TBXM)" />
+    <meta name="twitter:image" content="https://www.tbxm.org/og/stopwatch.png" />
+    <meta name="twitter:description" content="Measure elapsed time with a precise online stopwatch: centisecond accuracy, lap times, fullscreen mode and themes. Free, private and runs entirely in your browser." />
+  </head>
+
+  <body class="tool-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="navbar-placeholder"></div>
+
+    <div class="hero-section">
+      <h1 class="page-title">Stopwatch</h1>
+      <p class="subtitle">A precise stopwatch with lap times, fullscreen mode and themes.</p>
+    </div>
+
+    <main id="main-content" tabindex="-1" class="stopwatch-layout">
+      <section class="stopwatch-card" id="stopwatch-card" aria-label="Stopwatch">
+        <div class="stopwatch-corner stopwatch-corner-left">
+          <button
+            type="button"
+            class="stopwatch-icon-btn"
+            id="stopwatch-fullscreen"
+            aria-label="Enter fullscreen"
+            title="Fullscreen"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="stopwatch-corner stopwatch-corner-right">
+          <button type="button" class="stopwatch-text-btn" id="stopwatch-theme-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </svg>
+            <span>Theme</span>
+          </button>
+        </div>
+
+        <div
+          class="stopwatch-display"
+          id="stopwatch-display"
+          role="timer"
+          aria-label="Elapsed time"
+          aria-live="off"
+        >00:00:00.00</div>
+
+        <div class="stopwatch-controls">
+          <button type="button" class="stopwatch-btn stopwatch-btn-primary" id="stopwatch-toggle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              id="stopwatch-play-icon"
+            >
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              id="stopwatch-pause-icon"
+              hidden
+            >
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <span id="stopwatch-toggle-label">Start</span>
+          </button>
+
+          <button type="button" class="stopwatch-btn stopwatch-btn-secondary" id="stopwatch-lap" disabled>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" x2="4" y1="22" y2="15" />
+            </svg>
+            <span>Lap</span>
+          </button>
+
+          <button type="button" class="stopwatch-btn stopwatch-btn-secondary" id="stopwatch-reset" disabled>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="stopwatch-shortcuts" aria-hidden="true">
+          <span><kbd>Space</kbd> Start / Pause</span>
+          <span><kbd>L</kbd> Lap</span>
+          <span><kbd>R</kbd> Reset</span>
+        </div>
+
+        <div class="stopwatch-laps" id="stopwatch-laps-wrap" hidden>
+          <div class="stopwatch-laps-head" aria-hidden="true">
+            <span>Lap</span>
+            <span>Lap time</span>
+            <span>Total</span>
+          </div>
+          <ol class="stopwatch-lap-list" id="stopwatch-laps" aria-label="Laps"></ol>
+        </div>
+      </section>
+    </main>
+
+    <section class="stopwatch-info-wrap" id="stopwatch-info" aria-labelledby="stopwatch-info-title">
+      <article class="stopwatch-info">
+        <h2 id="stopwatch-info-title">Free online stopwatch</h2>
+        <p>
+          <strong>Stopwatch</strong> measures elapsed time right in your
+          browser, with centisecond precision. Start it, pause it when needed,
+          record laps as you go and reset it for the next run. Everything is
+          displayed on a large, clear screen that stays readable from across
+          the room.
+        </p>
+        <p>
+          The tool runs entirely on your device. No account, installation or
+          internet connection is required once the page is loaded, and no
+          timing data is ever sent to a server.
+        </p>
+
+        <h2>How to use the stopwatch</h2>
+        <ol>
+          <li>
+            <strong>Start or pause:</strong> press <strong>Start</strong> to
+            begin counting. Press <strong>Pause</strong> at any time to freeze
+            the display, then press <strong>Start</strong> again to resume from
+            the same point.
+          </li>
+          <li>
+            <strong>Record a lap:</strong> while the stopwatch is running,
+            press <strong>Lap</strong> to save the current split. Each lap
+            shows its own duration and the total elapsed time, and the fastest
+            lap is highlighted as <strong>Best</strong>.
+          </li>
+          <li>
+            <strong>Reset:</strong> press <strong>Reset</strong> to set the
+            timer back to zero and clear all laps.
+          </li>
+          <li>
+            <strong>Go fullscreen or change the theme:</strong> use the
+            fullscreen button in the top-left corner, or open
+            <strong>Theme</strong> to pick one of eight color schemes.
+          </li>
+          <li>
+            <strong>Keyboard shortcuts:</strong> press <kbd>Space</kbd> to
+            start or pause, <kbd>L</kbd> to record a lap and <kbd>R</kbd> to
+            reset.
+          </li>
+        </ol>
+
+        <h2>Stopwatch features</h2>
+        <ul>
+          <li>
+            <strong>Centisecond precision:</strong> the display updates every
+            hundredth of a second as time passes.
+          </li>
+          <li>
+            <strong>Lap times:</strong> record as many splits as you need and
+            automatically see your fastest lap.
+          </li>
+          <li>
+            <strong>Fullscreen mode:</strong> expand the stopwatch to fill the
+            screen, convenient for workouts, presentations and the classroom.
+          </li>
+          <li>
+            <strong>Themes and keyboard shortcuts:</strong> choose a color
+            scheme that fits your setup and control the stopwatch without
+            reaching for the mouse.
+          </li>
+          <li>
+            <strong>Private by design:</strong> timing, laps and preferences
+            stay in the current tab and are never uploaded anywhere.
+          </li>
+        </ul>
+
+        <h2>What can you use a stopwatch for?</h2>
+        <ul>
+          <li>Interval training, running, swimming and workout sets.</li>
+          <li>Timing recipes, brewing coffee and baking.</li>
+          <li>Study sessions, reading sprints and focus exercises.</li>
+          <li>Timing experiments, tests and coding challenges.</li>
+          <li>Board games, quiz rounds and presentation rehearsals.</li>
+          <li>Tracking how long a task really takes.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Is this stopwatch free to use?</h3>
+        <p>
+          Yes. Stopwatch is completely free, has no ads and does not require an
+          account or sign-up.
+        </p>
+
+        <h3>Does the stopwatch keep running in the background?</h3>
+        <p>
+          Yes. Elapsed time is calculated from your device's clock, so
+          switching tabs or minimising the browser does not stop or slow down
+          the stopwatch. The display catches up as soon as the tab is visible
+          again.
+        </p>
+
+        <h3>Are my lap times saved?</h3>
+        <p>
+          Laps stay in the current page only. Reloading the page or pressing
+          <strong>Reset</strong> clears them, and nothing is written to a
+          server.
+        </p>
+
+        <h3>Is my stopwatch data private?</h3>
+        <p>
+          Yes. The stopwatch, your laps and your theme choice are processed
+          locally in your browser and are never uploaded to a server.
+        </p>
+      </article>
+    </section>
+
+    <div class="stopwatch-modal" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title" aria-hidden="true">
+      <div class="stopwatch-modal-box">
+        <div class="stopwatch-modal-head">
+          <div>
+            <h2 class="stopwatch-modal-title" id="theme-modal-title">Theme</h2>
+            <p class="stopwatch-modal-subtitle">Choose the background and accent color of the stopwatch.</p>
+          </div>
+          <button type="button" class="stopwatch-modal-close" id="theme-close" aria-label="Close themes">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="stopwatch-theme-list" id="stopwatch-theme-list" role="radiogroup" aria-label="Theme"></div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="./stopwatch.js"></script>
+    <script src="/ui/include.js"></script>
+    <script src="/ui/navbar.js"></script>
+  </body>
+</html>

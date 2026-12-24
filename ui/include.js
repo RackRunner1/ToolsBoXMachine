@@ -150,6 +150,11 @@ const TOOL_LAYOUTS = {
   password: { selector: ".blur-tool-layout", contentBox: true },
   qr: { selector: ".qr-studio" },
   "qr-reader": { selector: ".blur-tool-layout", contentBox: true },
+  stopwatch: {
+    selector: ".stopwatch-layout",
+    contentBox: true,
+    insertBefore: ".stopwatch-info-wrap",
+  },
   timer: {
     selector: ".timer-layout",
     contentBox: true,

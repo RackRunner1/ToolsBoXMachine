@@ -316,6 +316,19 @@
       }
     },
     {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "emoji": "⏲️",
+      "description": "Measure elapsed time with lap times, fullscreen mode and themes",
+      "url": "/tools/stopwatch/stopwatch",
+      "category": "productivity",
+      "clientSide": true,
+      "keywords": ["stopwatch", "chronometer", "chronometre", "elapsed time", "lap", "split", "time", "measure", "fullscreen", "productivity"],
+      "details": {
+        "Features": "Centisecond precision, start/pause, lap and reset, best lap highlight, fullscreen mode, themes and keyboard shortcuts"
+      }
+    },
+    {
       "id": "emoji",
       "name": "Emoji Keyboard",
       "emoji": "😀",
@@ -391,13 +404,14 @@
   "suggestions": {
     "blur": ["password", "qr"],
     "calculator": ["note"],
-    "clock": ["timer", "new-year-countdown"],
+    "clock": ["timer", "stopwatch", "new-year-countdown"],
     "keyboard-speed": ["note", "emoji"],
     "new-year-countdown": ["clock", "timer", "note"],
     "note": ["emoji", "keyboard-speed", "timer", "calculator"],
     "password": ["blur", "qr"],
     "qr": ["qr-reader", "blur", "password", "note"],
     "qr-reader": ["qr", "blur", "note"],
-    "timer": ["clock", "new-year-countdown", "keyboard-speed", "note"]
+    "stopwatch": ["timer", "clock", "new-year-countdown", "keyboard-speed"],
+    "timer": ["stopwatch", "clock", "new-year-countdown", "keyboard-speed", "note"]
   }
 }
