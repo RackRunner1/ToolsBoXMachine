@@ -33,6 +33,7 @@ No `package.json`, no build step, no dependencies. Serve the folder with any sta
 | QR Code Generator | Create custom QR codes for any link or text |
 | QR Code Reader | Scan and decode QR codes to see what is inside |
 | Timer | Set a countdown timer with fullscreen mode, alarm sounds and stats |
+| Stopwatch | Measure elapsed time with lap times, fullscreen mode and themes |
 | Emoji Keyboard | Browse and copy emojis with one click |
 | Notes | Create, save, and manage notes locally |
 | Clock | A customizable clock with analog and digital display |
@@ -56,6 +57,7 @@ tbxm/
 │   ├── password-gen/
 │   ├── qr-gen/
 │   ├── qr-reader/
+│   ├── stopwatch/
 │   └── timer/
 ├── pages/                  # Static pages (about, privacy, terms, philosophy)
 ├── public/                 # Machine-readable endpoints (JSON, MCP, agent-skills)

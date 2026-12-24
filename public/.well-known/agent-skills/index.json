@@ -50,6 +50,14 @@
       "tags": ["timer", "countdown", "alarm", "fullscreen", "time"]
     },
     {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "description": "Measure elapsed time with centisecond precision and record lap times",
+      "url": "/tools/stopwatch/stopwatch",
+      "category": "productivity",
+      "tags": ["stopwatch", "chronometer", "time", "lap", "timer"]
+    },
+    {
       "id": "emoji-keyboard",
       "name": "Emoji Keyboard",
       "description": "Browse and copy emojis with one click",
