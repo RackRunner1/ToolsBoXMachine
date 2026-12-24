@@ -285,37 +285,6 @@
         transform: none;
       }
 
-      .stopwatch-shortcuts {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.35rem 1.1rem;
-        margin-top: -0.9rem;
-        color: #64748b;
-        font-size: 0.74rem;
-      }
-
-      .stopwatch-shortcuts span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-      }
-
-      .stopwatch-shortcuts kbd {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 1.45rem;
-        padding: 0.12rem 0.38rem;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 0.35rem;
-        color: #cbd5e1;
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        line-height: 1.2;
-      }
-
       /* ---------- Laps ---------- */
 
       .stopwatch-laps {
@@ -806,10 +775,6 @@
           font-size: 0.78rem;
         }
 
-        .stopwatch-shortcuts {
-          display: none;
-        }
-
         .stopwatch-modal-box {
           padding: 1.35rem;
         }
@@ -997,12 +962,6 @@
           </button>
         </div>
 
-        <div class="stopwatch-shortcuts" aria-hidden="true">
-          <span><kbd>Space</kbd> Start / Pause</span>
-          <span><kbd>L</kbd> Lap</span>
-          <span><kbd>R</kbd> Reset</span>
-        </div>
-
         <div class="stopwatch-laps" id="stopwatch-laps-wrap" hidden>
           <div class="stopwatch-laps-head" aria-hidden="true">
             <span>Lap</span>
@@ -1053,11 +1012,6 @@
             fullscreen button in the top-left corner, or open
             <strong>Theme</strong> to pick one of eight color schemes.
           </li>
-          <li>
-            <strong>Keyboard shortcuts:</strong> press <kbd>Space</kbd> to
-            start or pause, <kbd>L</kbd> to record a lap and <kbd>R</kbd> to
-            reset.
-          </li>
         </ol>
 
         <h2>Stopwatch features</h2>
@@ -1075,9 +1029,8 @@
             screen, convenient for workouts, presentations and the classroom.
           </li>
           <li>
-            <strong>Themes and keyboard shortcuts:</strong> choose a color
-            scheme that fits your setup and control the stopwatch without
-            reaching for the mouse.
+            <strong>Themes:</strong> choose a color scheme that fits your
+            setup and keeps the display easy to read.
           </li>
           <li>
             <strong>Private by design:</strong> timing, laps and preferences

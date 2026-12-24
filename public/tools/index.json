@@ -325,7 +325,7 @@
       "clientSide": true,
       "keywords": ["stopwatch", "chronometer", "chronometre", "elapsed time", "lap", "split", "time", "measure", "fullscreen", "productivity"],
       "details": {
-        "Features": "Centisecond precision, start/pause, lap and reset, best lap highlight, fullscreen mode, themes and keyboard shortcuts"
+        "Features": "Centisecond precision, start/pause, lap and reset, best lap highlight, fullscreen mode and themes"
       }
     },
     {
