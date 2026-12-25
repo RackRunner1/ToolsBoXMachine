@@ -15,6 +15,7 @@ const PRIVACY_KEY = "tbxm_notes_privacy";
 const PRIVACY_CHECK_TEXT = "tbxm-notes-check";
 const PBKDF2_ITERATIONS = 600000;
 const PASSWORD_RETRY_DELAY_MS = 1000;
+const MIN_PASSWORD_LENGTH = 8;
 
 const FOLDER_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
 const CHEVRON_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -92,6 +93,14 @@ const elements = {
   passwordPromptError: document.getElementById("password-prompt-error"),
   passwordPromptCancel: document.getElementById("password-prompt-cancel"),
   passwordPromptConfirm: document.getElementById("password-prompt-confirm"),
+  passwordMigrationModal: document.getElementById("password-migration-modal"),
+  passwordMigrationTitle: document.getElementById("password-migration-title"),
+  passwordMigrationMessage: document.getElementById("password-migration-message"),
+  passwordMigrationInput: document.getElementById("password-migration-input"),
+  passwordMigrationConfirm: document.getElementById("password-migration-confirm-input"),
+  passwordMigrationError: document.getElementById("password-migration-error"),
+  passwordMigrationCancel: document.getElementById("password-migration-cancel"),
+  passwordMigrationSubmit: document.getElementById("password-migration-submit"),
   incognitoBlockedModal: document.getElementById("incognito-blocked-modal"),
   incognitoBlockedOk: document.getElementById("incognito-blocked-ok"),
 };
@@ -116,6 +125,7 @@ let passwordPromptSubmit = null;
 let passwordPromptDismissable = true;
 let passwordPromptAttemptId = 0;
 let passwordNextAttemptAt = 0;
+let passwordMigrationOnSuccess = null;
 
 function getContent() {
   return elements.contentInput.value;
@@ -172,8 +182,30 @@ function showUnlockPrompt() {
       const key = meta ? await verifyPassword(password, meta) : null;
       if (!key) return "Wrong password";
       passwordState = { key, salt: meta.salt };
-      locked = false;
       await loadAll();
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        showPasswordMigrationModal({
+          title: "Update your password",
+          message:
+            "Your password is shorter than 8 characters. Choose a new password with at least 8 characters. If you forget it, your data cannot be recovered.",
+          onSuccess: async (newPassword) => {
+            locked = false;
+            try {
+              await enablePassword(newPassword);
+            } catch (e) {
+              locked = true;
+              throw e;
+            }
+            renderPrivacyState();
+            renderList();
+            finishInit();
+            showNotification("Password updated");
+          },
+        });
+        return null;
+      }
+      locked = false;
+      renderList();
       finishInit();
       return null;
     }
@@ -1255,13 +1287,59 @@ function renderPrivacyState() {
 }
 
 function validatePassword(password) {
-  if (password.length < 4) return "Password must be at least 4 characters";
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+  }
   if (/\s/.test(password)) return "Password cannot contain spaces";
   return null;
 }
 
 function setModalError(el, message) {
   el.textContent = message || "";
+}
+
+function showPasswordMigrationModal({ title, message, onSuccess, cancellable = false }) {
+  passwordMigrationOnSuccess = onSuccess;
+  elements.passwordMigrationTitle.textContent = title;
+  elements.passwordMigrationMessage.textContent = message;
+  elements.passwordMigrationCancel.style.display = cancellable ? "" : "none";
+  elements.passwordMigrationInput.value = "";
+  elements.passwordMigrationConfirm.value = "";
+  elements.passwordMigrationSubmit.disabled = false;
+  setModalError(elements.passwordMigrationError, "");
+  elements.passwordMigrationModal.classList.add("show");
+  elements.passwordMigrationInput.focus();
+}
+
+function hidePasswordMigrationModal() {
+  passwordMigrationOnSuccess = null;
+  elements.passwordMigrationModal.classList.remove("show");
+  elements.passwordMigrationInput.value = "";
+  elements.passwordMigrationConfirm.value = "";
+}
+
+async function submitPasswordMigration() {
+  if (elements.passwordMigrationSubmit.disabled) return;
+  const onSuccess = passwordMigrationOnSuccess;
+  if (!onSuccess) return;
+  const password = elements.passwordMigrationInput.value;
+  const error =
+    validatePassword(password) ||
+    (password !== elements.passwordMigrationConfirm.value ? "Passwords do not match" : null);
+  if (error) {
+    setModalError(elements.passwordMigrationError, error);
+    return;
+  }
+
+  elements.passwordMigrationSubmit.disabled = true;
+  try {
+    await onSuccess(password);
+    hidePasswordMigrationModal();
+  } catch (e) {
+    console.error("Failed to update password", e);
+    setModalError(elements.passwordMigrationError, "Could not update the password");
+    elements.passwordMigrationSubmit.disabled = false;
+  }
 }
 
 function showSetPasswordModal() {
@@ -1382,14 +1460,30 @@ function requestEncryptedImport(text) {
       confirmLabel: "Open",
     },
     async (password) => {
-      const key = await deriveKey(password, base64ToBytes(envelope.salt));
+      const envelopeSalt = base64ToBytes(envelope.salt);
+      const key = await deriveKey(password, envelopeSalt);
       let json;
       try {
         json = await decryptText(envelope, key);
       } catch {
         return "Wrong password";
       }
-      requestImport(parseImportJson(json), { key, salt: envelope.salt });
+      const data = parseImportJson(json);
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        showPasswordMigrationModal({
+          title: "Update file password",
+          message:
+            "This file is protected by a password shorter than 8 characters. Choose a new password with at least 8 characters. If you forget it, your data cannot be recovered.",
+          cancellable: true,
+          onSuccess: async (newPassword) => {
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const newKey = await deriveKey(newPassword, salt);
+            requestImport(data, { key: newKey, salt: bytesToBase64(salt) });
+          },
+        });
+        return null;
+      }
+      requestImport(data, { key, salt: envelope.salt });
       return null;
     }
   );
@@ -1737,6 +1831,21 @@ function setupEventListeners() {
   });
   closeOnBackdropClick(elements.passwordPromptModal, () => {
     if (passwordPromptDismissable) hidePasswordPrompt();
+  });
+
+  elements.passwordMigrationCancel.addEventListener("click", hidePasswordMigrationModal);
+  elements.passwordMigrationSubmit.addEventListener("click", submitPasswordMigration);
+  elements.passwordMigrationInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      elements.passwordMigrationConfirm.focus();
+    }
+  });
+  elements.passwordMigrationConfirm.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submitPasswordMigration();
+    }
   });
 
   elements.incognitoBlockedOk.addEventListener("click", hideIncognitoBlockedModal);

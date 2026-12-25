@@ -1484,7 +1484,7 @@
           Your notes, folders and .tbxm exports will be encrypted with this password.
           <strong>If you forget it, your data cannot be recovered.</strong>
         </p>
-        <p>At least 4 characters, no spaces.</p>
+        <p>At least 8 characters, no spaces.</p>
         <input type="password" id="set-password-input" class="modal-input" placeholder="Password" autocomplete="new-password" />
         <input type="password" id="set-password-confirm-input" class="modal-input" placeholder="Confirm password" autocomplete="new-password" />
         <div id="set-password-error" class="modal-error"></div>
@@ -1504,6 +1504,21 @@
         <div class="modal-actions">
           <button class="modal-btn" id="password-prompt-cancel">Cancel</button>
           <button class="modal-btn primary" id="password-prompt-confirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="password-migration-modal" role="dialog" aria-modal="true" aria-labelledby="password-migration-title">
+      <div class="modal-box">
+        <h2 id="password-migration-title">Update your password</h2>
+        <p id="password-migration-message"></p>
+        <p>At least 8 characters, no spaces.</p>
+        <input type="password" id="password-migration-input" class="modal-input" placeholder="New password" autocomplete="new-password" />
+        <input type="password" id="password-migration-confirm-input" class="modal-input" placeholder="Confirm new password" autocomplete="new-password" />
+        <div id="password-migration-error" class="modal-error"></div>
+        <div class="modal-actions">
+          <button class="modal-btn" id="password-migration-cancel">Cancel</button>
+          <button class="modal-btn primary" id="password-migration-submit">Update password</button>
         </div>
       </div>
     </div>
