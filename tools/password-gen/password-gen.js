@@ -330,6 +330,25 @@ function scheduleStrengthUpdate(password) {
   strengthTimer = setTimeout(() => updateStrength(password), 300);
 }
 
+function randomIndex(maxExclusive) {
+  if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) {
+    throw new RangeError("maxExclusive must be a positive integer");
+  }
+  if (maxExclusive === 1) return 0;
+
+  const range = 0x100000000;
+  const limit = Math.floor(range / maxExclusive) * maxExclusive;
+  const buffer = new Uint32Array(1);
+  let value;
+
+  do {
+    window.crypto.getRandomValues(buffer);
+    value = buffer[0];
+  } while (value >= limit);
+
+  return value % maxExclusive;
+}
+
 function generatePassword() {
   const mode = document.querySelector('input[name="genMode"]:checked').value;
   const length = parseInt(lengthInput.value);
@@ -354,28 +373,20 @@ function generatePassword() {
       return;
     }
 
-    const randomValues = new Uint32Array(length);
-    window.crypto.getRandomValues(randomValues);
-
     for (let i = 0; i < length; i++) {
-      password += charSet.charAt(randomValues[i] % charSet.length);
+      password += charSet.charAt(randomIndex(charSet.length));
     }
   } else {
     const separator = phraseSeparator.value;
     let chosenWords = [];
 
-    const randomWordIndices = new Uint32Array(length);
-    const randomDigitIndices = new Uint32Array(length);
-    window.crypto.getRandomValues(randomWordIndices);
-    window.crypto.getRandomValues(randomDigitIndices);
-
     for (let i = 0; i < length; i++) {
-      let word = words[randomWordIndices[i] % words.length];
+      let word = words[randomIndex(words.length)];
       if (capitalizePhrase.checked) {
         word = word.charAt(0).toUpperCase() + word.slice(1);
       }
       if (includeNumbersPhrase.checked) {
-        word += randomDigitIndices[i] % 10;
+        word += randomIndex(10);
       }
       chosenWords.push(word);
     }
