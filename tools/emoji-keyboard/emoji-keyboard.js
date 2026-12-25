@@ -201,7 +201,11 @@ grid.addEventListener("click", (event) => {
 
 function renderMessage(text) {
   pager.hidden = true;
-  grid.innerHTML = '<div class="emoji-grid-message">' + text + "</div>";
+  grid.textContent = "";
+  const message = document.createElement("div");
+  message.className = "emoji-grid-message";
+  message.textContent = typeof text === "string" ? text : String(text ?? "");
+  grid.appendChild(message);
 }
 
 function renderPager() {
@@ -344,8 +348,7 @@ function filterEmojis(query) {
   }
 
   const id = ++viewId;
-  pager.hidden = true;
-  grid.innerHTML = '<div class="emoji-grid-message">Loading search data...</div>';
+  renderMessage("Loading search data...");
   Promise.all([loadEmojiNames(), loadAllEmojis()]).then(() => {
     if (id !== viewId) return;
     doFilter(q);

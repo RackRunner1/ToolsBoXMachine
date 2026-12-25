@@ -289,9 +289,59 @@
     setText(document.getElementById(id), value);
   }
 
-  function setHTML(el, value) {
-    if (el) {
-      el.innerHTML = value;
+  function appendTemplateText(parent, text, values) {
+    var token = /\{(\w+)\}/g;
+    var lastIndex = 0;
+    var match;
+    while ((match = token.exec(text))) {
+      if (match.index > lastIndex) {
+        parent.appendChild(
+          document.createTextNode(text.slice(lastIndex, match.index)),
+        );
+      }
+      var value = Object.prototype.hasOwnProperty.call(values, match[1])
+        ? values[match[1]]
+        : match[0];
+      parent.appendChild(document.createTextNode(String(value)));
+      lastIndex = token.lastIndex;
+    }
+    if (lastIndex < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  // Templates are trusted constants that may contain <strong> wrappers.
+  // Dynamic values are always inserted as text nodes, never parsed as HTML.
+  function setTemplate(el, template, values) {
+    if (!el) return;
+    el.textContent = "";
+    var stack = [el];
+    var tag = /<strong>|<\/strong>/g;
+    var lastIndex = 0;
+    var match;
+    while ((match = tag.exec(template))) {
+      if (match.index > lastIndex) {
+        appendTemplateText(
+          stack[stack.length - 1],
+          template.slice(lastIndex, match.index),
+          values,
+        );
+      }
+      if (match[0] === "<strong>") {
+        var strong = document.createElement("strong");
+        stack[stack.length - 1].appendChild(strong);
+        stack.push(strong);
+      } else if (stack.length > 1) {
+        stack.pop();
+      }
+      lastIndex = tag.lastIndex;
+    }
+    if (lastIndex < template.length) {
+      appendTemplateText(
+        stack[stack.length - 1],
+        template.slice(lastIndex),
+        values,
+      );
     }
   }
 
@@ -479,16 +529,12 @@
         }),
       );
       setText(elStatusText, i18n.statusElapsed);
-      setHTML(
-        elYearLabel,
-        formatTemplate(i18n.yearElapsed, { year: state.targetYear }),
-      );
-      setHTML(
-        elTargetLine,
-        formatTemplate(i18n.targetElapsed, {
-          date: formatTargetDate(state.yearStart, tz),
-        }),
-      );
+      setTemplate(elYearLabel, i18n.yearElapsed, {
+        year: state.targetYear,
+      });
+      setTemplate(elTargetLine, i18n.targetElapsed, {
+        date: formatTargetDate(state.yearStart, tz),
+      });
       setText(
         elStaticAnswer,
         formatTemplate(i18n.staticElapsed, {
@@ -507,16 +553,12 @@
         }),
       );
       setText(elStatusText, i18n.statusCountdown);
-      setHTML(
-        elYearLabel,
-        formatTemplate(i18n.yearCountdown, { year: state.targetYear }),
-      );
-      setHTML(
-        elTargetLine,
-        formatTemplate(i18n.targetCountdown, {
-          date: formatTargetDate(state.yearEnd, tz),
-        }),
-      );
+      setTemplate(elYearLabel, i18n.yearCountdown, {
+        year: state.targetYear,
+      });
+      setTemplate(elTargetLine, i18n.targetCountdown, {
+        date: formatTargetDate(state.yearEnd, tz),
+      });
       setText(
         elStaticAnswer,
         formatTemplate(i18n.staticCountdown, {

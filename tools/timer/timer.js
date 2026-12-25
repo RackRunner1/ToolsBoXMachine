@@ -614,14 +614,26 @@ document.addEventListener("DOMContentLoaded", () => {
       const active = settings.sound === sound.id;
       option.setAttribute("aria-checked", String(active));
       option.classList.toggle("is-active", active);
-      option.innerHTML = `
-        <span class="timer-sound-check" aria-hidden="true">${CHECK_ICON}</span>
-        <span class="timer-sound-info">
-          <strong>${sound.name}</strong>
-          <small>${sound.description}</small>
-        </span>
-        <span class="timer-sound-play" aria-hidden="true">${PLAY_ICON}</span>
-      `;
+
+      const check = document.createElement("span");
+      check.className = "timer-sound-check";
+      check.setAttribute("aria-hidden", "true");
+      check.innerHTML = CHECK_ICON;
+
+      const info = document.createElement("span");
+      info.className = "timer-sound-info";
+      const soundName = document.createElement("strong");
+      soundName.textContent = sound.name;
+      const soundDescription = document.createElement("small");
+      soundDescription.textContent = sound.description;
+      info.append(soundName, soundDescription);
+
+      const play = document.createElement("span");
+      play.className = "timer-sound-play";
+      play.setAttribute("aria-hidden", "true");
+      play.innerHTML = PLAY_ICON;
+
+      option.append(check, info, play);
       option.addEventListener("click", () => selectSound(sound.id, true));
       soundList.appendChild(option);
     });
@@ -671,10 +683,14 @@ document.addEventListener("DOMContentLoaded", () => {
       option.classList.toggle("is-active", active);
       option.setAttribute("aria-label", theme.name);
       option.title = theme.name;
-      option.innerHTML = `
-        <span class="timer-theme-preview" aria-hidden="true"></span>
-        <span class="timer-theme-meta">${theme.name}</span>
-      `;
+
+      const preview = document.createElement("span");
+      preview.className = "timer-theme-preview";
+      preview.setAttribute("aria-hidden", "true");
+      const meta = document.createElement("span");
+      meta.className = "timer-theme-meta";
+      meta.textContent = theme.name;
+      option.append(preview, meta);
       option.addEventListener("click", () => selectTheme(theme.id));
       themeList.appendChild(option);
     });

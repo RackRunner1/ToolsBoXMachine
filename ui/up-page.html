@@ -46,33 +46,3 @@
     <path d="m18 15-6-6-6 6"></path>
   </svg>
 </button>
-
-<script>
-  (() => {
-    const btn = document.getElementById("up-page-btn");
-    const baseBottom = parseFloat(getComputedStyle(btn).bottom);
-
-    const toggle = () => {
-      btn.classList.toggle("visible", window.scrollY > 300);
-    };
-
-    const pushAboveFooter = () => {
-      const footer = document.querySelector(".footer");
-      const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
-      btn.style.bottom = overlap > 0 ? `${baseBottom + overlap}px` : "";
-    };
-
-    const update = () => {
-      toggle();
-      pushAboveFooter();
-    };
-
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    document.addEventListener("components-loaded", update);
-    btn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    update();
-  })();
-</script>

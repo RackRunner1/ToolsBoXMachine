@@ -171,35 +171,84 @@ function getCurrentTool(catalog) {
   return catalog.tools.find((tool) => tool.url === path) || null;
 }
 
+function isSafeInternalUrl(value) {
+  if (typeof value !== "string" || value.length === 0) return false;
+  if (value.charAt(0) !== "/" || value.startsWith("//")) return false;
+  if (value.includes("\\")) return false;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return false;
+
+  let decoded = value;
+  try {
+    decoded = decodeURIComponent(value);
+  } catch {
+    return false;
+  }
+  if (decoded.startsWith("//")) return false;
+  if (decoded.includes("\\")) return false;
+  if (/[\u0000-\u001f\u007f]/.test(decoded)) return false;
+  if (/^\/*(?:javascript|data|vbscript|file):/i.test(decoded)) return false;
+
+  return true;
+}
+
+function safeCatalogText(value, fallback = "") {
+  return typeof value === "string" ? value : fallback;
+}
+
 function renderToolSuggestions(catalog) {
   const footerEl = document.getElementById("footer-placeholder");
   const tool = getCurrentTool(catalog);
   if (!footerEl || !tool) return;
 
-  const relatedIds = catalog.suggestions?.[tool.id] || [];
-  const toolsById = new Map(catalog.tools.map((item) => [item.id, item]));
+  const relatedIds = Array.isArray(catalog.suggestions?.[tool.id])
+    ? catalog.suggestions[tool.id]
+    : [];
+  const toolsById = new Map(
+    catalog.tools
+      .filter((item) => item && typeof item === "object")
+      .map((item) => [item.id, item])
+  );
   const cards = relatedIds
     .map((id) => toolsById.get(id))
-    .filter(Boolean)
-    .map(
-      (item) => `
-        <a class="suggestion-card" href="${item.url}">
-          <span class="suggestion-card-emoji" aria-hidden="true">${item.emoji}</span>
-          <span class="suggestion-card-title">${item.name}</span>
-          <span class="suggestion-card-desc">${item.description}</span>
-        </a>`
-    )
-    .join("");
+    .filter((item) => item && isSafeInternalUrl(item.url))
+    .map((item) => {
+      const card = document.createElement("a");
+      card.className = "suggestion-card";
+      card.href = item.url;
 
-  if (!cards) return;
+      const emoji = document.createElement("span");
+      emoji.className = "suggestion-card-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = safeCatalogText(item.emoji, "🧰") || "🧰";
+
+      const title = document.createElement("span");
+      title.className = "suggestion-card-title";
+      title.textContent = safeCatalogText(item.name, "Untitled tool") || "Untitled tool";
+
+      const desc = document.createElement("span");
+      desc.className = "suggestion-card-desc";
+      desc.textContent = safeCatalogText(item.description);
+
+      card.append(emoji, title, desc);
+      return card;
+    });
+
+  if (cards.length === 0) return;
 
   const section = document.createElement("section");
   section.className = "suggestions-panel";
   section.setAttribute("aria-labelledby", "suggestions-title");
-  section.innerHTML = `
-    <h2 class="suggestions-title" id="suggestions-title">Suggestions</h2>
-    <div class="suggestions-grid">${cards}</div>
-  `;
+
+  const heading = document.createElement("h2");
+  heading.className = "suggestions-title";
+  heading.id = "suggestions-title";
+  heading.textContent = "Suggestions";
+
+  const grid = document.createElement("div");
+  grid.className = "suggestions-grid";
+  cards.forEach((card) => grid.appendChild(card));
+
+  section.append(heading, grid);
 
   const layoutConfig = TOOL_LAYOUTS[tool.id];
   const layout = layoutConfig
@@ -237,6 +286,38 @@ function renderToolSuggestions(catalog) {
   } else {
     window.addEventListener("resize", syncPanelWidth);
   }
+}
+
+function initUpPageButton() {
+  const btn = document.getElementById("up-page-btn");
+  if (!btn) return;
+
+  const baseBottom = parseFloat(getComputedStyle(btn).bottom) || 0;
+
+  const toggle = () => {
+    btn.classList.toggle("visible", window.scrollY > 300);
+  };
+
+  const pushAboveFooter = () => {
+    const footer = document.querySelector(".footer");
+    const overlap = footer
+      ? window.innerHeight - footer.getBoundingClientRect().top
+      : 0;
+    btn.style.bottom = overlap > 0 ? `${baseBottom + overlap}px` : "";
+  };
+
+  const update = () => {
+    toggle();
+    pushAboveFooter();
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  document.addEventListener("components-loaded", update);
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  update();
 }
 
 async function includeHTML() {
@@ -282,6 +363,7 @@ async function includeHTML() {
       .then((r) => r.text())
       .then((html) => {
         document.body.append(document.createRange().createContextualFragment(html));
+        initUpPageButton();
       })
   );
 

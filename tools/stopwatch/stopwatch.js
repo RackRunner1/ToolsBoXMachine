@@ -301,10 +301,14 @@ document.addEventListener("DOMContentLoaded", () => {
       option.classList.toggle("is-active", active);
       option.setAttribute("aria-label", theme.name);
       option.title = theme.name;
-      option.innerHTML = `
-        <span class="stopwatch-theme-preview" aria-hidden="true"></span>
-        <span class="stopwatch-theme-meta">${theme.name}</span>
-      `;
+
+      const preview = document.createElement("span");
+      preview.className = "stopwatch-theme-preview";
+      preview.setAttribute("aria-hidden", "true");
+      const meta = document.createElement("span");
+      meta.className = "stopwatch-theme-meta";
+      meta.textContent = theme.name;
+      option.append(preview, meta);
       option.addEventListener("click", () => selectTheme(theme.id));
       themeList.appendChild(option);
     });

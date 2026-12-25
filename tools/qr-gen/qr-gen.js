@@ -386,7 +386,13 @@ function buildTypeOptions() {
     const icon = document.createElement("span");
     icon.className = "qr-type-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${type.icon}</svg>`;
+    const parsed = new DOMParser().parseFromString(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${type.icon}</svg>`,
+      "image/svg+xml"
+    );
+    if (parsed.documentElement && parsed.documentElement.nodeName !== "parsererror") {
+      icon.appendChild(document.importNode(parsed.documentElement, true));
+    }
 
     const label = document.createElement("span");
     label.className = "qr-type-label";

@@ -406,10 +406,16 @@ function createFolderGroup(folder) {
   header.setAttribute("aria-expanded", String(!folder.collapsed));
   header.tabIndex = 0;
   header.draggable = true;
-  header.innerHTML = `
-    <span class="folder-chevron">${CHEVRON_ICON}</span>
-    <span class="folder-name">${escapeHTML(folder.name)}</span>
-  `;
+
+  const chevron = document.createElement("span");
+  chevron.className = "folder-chevron";
+  chevron.innerHTML = CHEVRON_ICON;
+
+  const folderName = document.createElement("span");
+  folderName.className = "folder-name";
+  folderName.textContent = typeof folder.name === "string" ? folder.name : "";
+
+  header.append(chevron, folderName);
 
   header.addEventListener("click", () => toggleFolder(folder.id));
   header.addEventListener("keydown", (e) => {
@@ -457,18 +463,29 @@ function createNoteItem(note) {
     month: "short", day: "numeric", year: "numeric",
   });
 
-  item.innerHTML = `
-    <div class="note-item-title">${escapeHTML(note.title) || "Untitled Note"}</div>
-    <div class="note-tooltip">
-      <div class="note-tooltip-preview">${escapeHTML(preview)}</div>
-      <div class="note-tooltip-dates">
-        <span>Created: ${createdDate}</span>
-        <span>Modified: ${modifiedDate}</span>
-      </div>
-    </div>
-  `;
+  const title = document.createElement("div");
+  title.className = "note-item-title";
+  title.textContent =
+    (typeof note.title === "string" ? note.title : "") || "Untitled Note";
 
-  const tooltip = item.querySelector(".note-tooltip");
+  const tooltip = document.createElement("div");
+  tooltip.className = "note-tooltip";
+
+  const tooltipPreview = document.createElement("div");
+  tooltipPreview.className = "note-tooltip-preview";
+  tooltipPreview.textContent = typeof preview === "string" ? preview : "";
+
+  const tooltipDates = document.createElement("div");
+  tooltipDates.className = "note-tooltip-dates";
+
+  const created = document.createElement("span");
+  created.textContent = `Created: ${createdDate}`;
+  const modified = document.createElement("span");
+  modified.textContent = `Modified: ${modifiedDate}`;
+  tooltipDates.append(created, modified);
+  tooltip.append(tooltipPreview, tooltipDates);
+
+  item.append(title, tooltip);
   let tooltipTimer = null;
 
   item.addEventListener("click", () => selectNote(note.id));
@@ -512,24 +529,6 @@ function createNoteItem(note) {
 
 function hideTooltips() {
   document.querySelectorAll(".note-tooltip.visible").forEach((t) => t.classList.remove("visible"));
-}
-
-function escapeHTML(str) {
-  if (str === null || str === undefined) return "";
-  return String(str).replace(/[&<>"']/g, (ch) => {
-    switch (ch) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      default:
-        return "&#39;";
-    }
-  });
 }
 
 function selectNote(id) {
