@@ -14,6 +14,7 @@ const TBXM_ENCRYPTED_MAGIC = "TBXM2";
 const PRIVACY_KEY = "tbxm_notes_privacy";
 const PRIVACY_CHECK_TEXT = "tbxm-notes-check";
 const PBKDF2_ITERATIONS = 600000;
+const PASSWORD_RETRY_DELAY_MS = 1000;
 
 const FOLDER_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
 const CHEVRON_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -113,6 +114,8 @@ let passwordState = null;
 let persistQueue = Promise.resolve();
 let passwordPromptSubmit = null;
 let passwordPromptDismissable = true;
+let passwordPromptAttemptId = 0;
+let passwordNextAttemptAt = 0;
 
 function getContent() {
   return elements.contentInput.value;
@@ -1298,11 +1301,13 @@ async function submitSetPassword() {
 }
 
 function showPasswordPrompt({ title, message, confirmLabel = "Confirm", dismissable = true }, onSubmit) {
+  passwordPromptAttemptId++;
   passwordPromptSubmit = onSubmit;
   passwordPromptDismissable = dismissable;
   elements.passwordPromptTitle.textContent = title;
   elements.passwordPromptMessage.textContent = message;
   elements.passwordPromptConfirm.textContent = confirmLabel;
+  elements.passwordPromptConfirm.disabled = false;
   elements.passwordPromptCancel.style.display = dismissable ? "" : "none";
   elements.passwordPromptInput.value = "";
   setModalError(elements.passwordPromptError, "");
@@ -1311,14 +1316,24 @@ function showPasswordPrompt({ title, message, confirmLabel = "Confirm", dismissa
 }
 
 function hidePasswordPrompt() {
+  passwordPromptAttemptId++;
   elements.passwordPromptModal.classList.remove("show");
+  elements.passwordPromptConfirm.disabled = false;
   passwordPromptSubmit = null;
 }
 
 async function submitPasswordPrompt() {
   const submit = passwordPromptSubmit;
-  if (!submit) return;
+  if (!submit || elements.passwordPromptConfirm.disabled) return;
+  const attemptId = ++passwordPromptAttemptId;
   elements.passwordPromptConfirm.disabled = true;
+
+  const cooldown = passwordNextAttemptAt - Date.now();
+  if (cooldown > 0) {
+    await new Promise((resolve) => setTimeout(resolve, cooldown));
+    if (attemptId !== passwordPromptAttemptId) return;
+  }
+
   let error = null;
   try {
     error = await submit(elements.passwordPromptInput.value);
@@ -1326,10 +1341,15 @@ async function submitPasswordPrompt() {
     console.error("Password prompt failed", e);
     error = "Something went wrong";
   }
-  elements.passwordPromptConfirm.disabled = false;
+  if (attemptId !== passwordPromptAttemptId) return;
+
   if (error) {
     setModalError(elements.passwordPromptError, error);
     elements.passwordPromptInput.select();
+    passwordNextAttemptAt = Date.now() + PASSWORD_RETRY_DELAY_MS;
+    await new Promise((resolve) => setTimeout(resolve, PASSWORD_RETRY_DELAY_MS));
+    if (attemptId !== passwordPromptAttemptId) return;
+    elements.passwordPromptConfirm.disabled = false;
   } else {
     hidePasswordPrompt();
   }
