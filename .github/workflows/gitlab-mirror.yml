@@ -25,11 +25,11 @@ jobs:
       - name: Rewrite commit authors
         run: |
           FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --env-filter '
-          if [ "$GIT_AUTHOR_NAME" = "RackRunner1" ] && [ "$GIT_AUTHOR_EMAIL" = "325587735+RackRunner1@users.noreply.github.com" ]; then
+          if [ "$GIT_AUTHOR_NAME" = "ToolsBoXCompany" ] && [ "$GIT_AUTHOR_EMAIL" = "325587735+ToolsBoXCompany@users.noreply.github.com" ]; then
             export GIT_AUTHOR_NAME="RackRunner"
             export GIT_AUTHOR_EMAIL="44419098-RackRunner@users.noreply.gitlab.com"
           fi
-          if [ "$GIT_COMMITTER_NAME" = "RackRunner1" ] && [ "$GIT_COMMITTER_EMAIL" = "325587735+RackRunner1@users.noreply.github.com" ]; then
+          if [ "$GIT_COMMITTER_NAME" = "ToolsBoXCompany" ] && [ "$GIT_COMMITTER_EMAIL" = "325587735+ToolsBoXCompany@users.noreply.github.com" ]; then
             export GIT_COMMITTER_NAME="RackRunner"
             export GIT_COMMITTER_EMAIL="44419098-RackRunner@users.noreply.gitlab.com"
           fi

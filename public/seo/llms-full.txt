@@ -5,7 +5,7 @@
 ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utility tools. Every tool runs entirely client-side. No data is sent to any server. Built for privacy, speed, and simplicity.
 
 **Maintained by:** RackRunner
-**Source:** https://github.com/RackRunner1/ToolsBoXMachine
+**Source:** https://github.com/ToolsBoXCompany/ToolsBoXMachine
 **License:** Unlicense
 **Domain:** https://www.tbxm.org
 

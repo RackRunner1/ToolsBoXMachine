@@ -14,7 +14,7 @@ Please report security issues **privately**. Do not open a public GitHub issue, 
 
 You can use either of the following channels:
 
-- **GitHub Security Advisories (preferred):** [Report a vulnerability](https://github.com/RackRunner1/ToolsBoXMachine/security/advisories/new)
+- **GitHub Security Advisories (preferred):** [Report a vulnerability](https://github.com/ToolsBoXCompany/ToolsBoXMachine/security/advisories/new)
 - **Email:** [security@tbxm.org](mailto:security@tbxm.org)
 
 ### What to include

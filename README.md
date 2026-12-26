@@ -71,7 +71,7 @@ tbxm/
 No build tools required: just a static file server.
 
 ```bash
-git clone https://github.com/RackRunner1/ToolsBoXMachine.git
+git clone https://github.com/ToolsBoXCompany/ToolsBoXMachine.git
 cd ToolsBoXMachine
 python3 -m http.server 8000
 ```
@@ -82,11 +82,11 @@ Then open `http://localhost:8000`.
 
 | Topic | Where |
 | --- | --- |
-| Ideas | [GitHub Discussions](https://github.com/RackRunner1/ToolsBoXMachine/discussions) on `RackRunner1/ToolsBoXMachine` |
-| Help and other questions | [GitHub Discussions](https://github.com/RackRunner1/ToolsBoXMachine/discussions) on `RackRunner1/ToolsBoXMachine` |
-| Bugs | [Issues](https://github.com/RackRunner1/ToolsBoXMachine/issues) on `RackRunner1/ToolsBoXMachine` |
-| Fixes and features | [Pull requests](https://github.com/RackRunner1/ToolsBoXMachine/pulls) on `RackRunner1/ToolsBoXMachine` |
-| Security reports | Email [security@tbxm.org](mailto:security@tbxm.org) or use the [Security tab](https://github.com/RackRunner1/ToolsBoXMachine/security) of `RackRunner1/ToolsBoXMachine` |
+| Ideas | [GitHub Discussions](https://github.com/ToolsBoXCompany/ToolsBoXMachine/discussions) on `ToolsBoXCompany/ToolsBoXMachine` |
+| Help and other questions | [GitHub Discussions](https://github.com/ToolsBoXCompany/ToolsBoXMachine/discussions) on `ToolsBoXCompany/ToolsBoXMachine` |
+| Bugs | [Issues](https://github.com/ToolsBoXCompany/ToolsBoXMachine/issues) on `ToolsBoXCompany/ToolsBoXMachine` |
+| Fixes and features | [Pull requests](https://github.com/ToolsBoXCompany/ToolsBoXMachine/pulls) on `ToolsBoXCompany/ToolsBoXMachine` |
+| Security reports | Email [security@tbxm.org](mailto:security@tbxm.org) or use the [Security tab](https://github.com/ToolsBoXCompany/ToolsBoXMachine/security) of `ToolsBoXCompany/ToolsBoXMachine` |
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
 

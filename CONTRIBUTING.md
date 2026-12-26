@@ -43,7 +43,7 @@ This project adopts the [Contributor Covenant](CODE_OF_CONDUCT.md). By participa
 No build tools required.
 
 ```bash
-git clone https://github.com/RackRunner1/ToolsBoXMachine.git
+git clone https://github.com/ToolsBoXCompany/ToolsBoXMachine.git
 cd ToolsBoXMachine
 python3 -m http.server 8000
 ```

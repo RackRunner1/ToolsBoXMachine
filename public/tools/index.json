@@ -4,7 +4,7 @@
   "description": "A collection of free, privacy-first browser tools for everyday tasks.",
   "url": "https://www.tbxm.org",
   "maintainer": "RackRunner",
-  "repository": "https://github.com/RackRunner1/ToolsBoXMachine",
+  "repository": "https://github.com/ToolsBoXCompany/ToolsBoXMachine",
   "license": "Unlicense",
   "tagline": "No tracking, no accounts required.",
   "summary": "TBXM is an open-source toolbox running entirely client-side. All processing happens in the browser. No data ever leaves your device.",
