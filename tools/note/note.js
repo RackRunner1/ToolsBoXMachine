@@ -1017,7 +1017,7 @@ async function exportFile() {
 }
 
 let pendingImport = null;
-let pendingImportPassword = null;
+let pendingImportEncryption = null;
 
 function parseImportFile(text) {
   let json = text;
@@ -1058,11 +1058,11 @@ function parseImportJson(json) {
   };
 }
 
-async function applyImport(data, filePassword = null) {
-  if (filePassword) {
-    const check = await encryptText(PRIVACY_CHECK_TEXT, filePassword.key);
-    localStorage.setItem(PRIVACY_KEY, JSON.stringify({ v: 1, salt: filePassword.salt, check }));
-    passwordState = { key: filePassword.key, salt: filePassword.salt };
+async function applyImport(data, fileEncryption = null) {
+  if (fileEncryption) {
+    const check = await encryptText(PRIVACY_CHECK_TEXT, fileEncryption.key);
+    localStorage.setItem(PRIVACY_KEY, JSON.stringify({ v: 1, salt: fileEncryption.salt, check }));
+    passwordState = { key: fileEncryption.key, salt: fileEncryption.salt };
   }
 
   if (data.notes) {
@@ -1076,11 +1076,11 @@ async function applyImport(data, filePassword = null) {
     activeNoteId = null;
   }
 
-  if (filePassword && !data.notes) {
+  if (fileEncryption && !data.notes) {
     saveNotesToStorage();
     saveFoldersToStorage();
   }
-  if (filePassword) renderPrivacyState();
+  if (fileEncryption) renderPrivacyState();
 
   if (data.settings) {
     const s = data.settings;
@@ -1106,7 +1106,7 @@ async function applyImport(data, filePassword = null) {
   showNotification(`Imported ${imported.join(" and ")}`);
 }
 
-function requestImport(data, filePassword = null) {
+function requestImport(data, fileEncryption = null) {
   const lines = [];
   if (data.notes) {
     const noteCount = data.notes.length;
@@ -1129,7 +1129,7 @@ function requestImport(data, filePassword = null) {
   } else {
     lines.push("Your settings will be kept.");
   }
-  if (filePassword) {
+  if (fileEncryption) {
     lines.push(
       isPasswordEnabled()
         ? "The password of this file will replace your current password."
@@ -1139,13 +1139,13 @@ function requestImport(data, filePassword = null) {
   lines.push("This action cannot be undone.");
 
   pendingImport = data;
-  pendingImportPassword = filePassword;
+  pendingImportEncryption = fileEncryption;
   showDeleteModal(() => {
     const importData = pendingImport;
-    const importPassword = pendingImportPassword;
+    const importEncryption = pendingImportEncryption;
     pendingImport = null;
-    pendingImportPassword = null;
-    applyImport(importData, importPassword);
+    pendingImportEncryption = null;
+    applyImport(importData, importEncryption);
   }, {
     title: "Import file",
     message: lines.join(" "),
