@@ -812,7 +812,7 @@ canvas.addEventListener("touchmove", (e) => {
   }
 }, { passive: false });
 
-canvas.addEventListener("touchend", (e) => {
+canvas.addEventListener("touchend", () => {
   isPanning = false;
   isDrawing = false;
   isTouchEvent = false;

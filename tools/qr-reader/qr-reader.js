@@ -274,7 +274,7 @@ function drawFrame(source, width, height) {
   return { scale, drawWidth, drawHeight };
 }
 
-function drawLocationOverlay(location, width, height) {
+function drawLocationOverlay(location, width) {
   if (!location) return;
 
   const points = [
@@ -463,7 +463,7 @@ function showDecodedResult(raw, { location = null } = {}) {
   // If the payload cannot be re-encoded (extremely long content), keep the
   // original image with the detection frame as a fallback.
   if (!rebuilt && location) {
-    drawLocationOverlay(location, canvas.width, canvas.height);
+    drawLocationOverlay(location, canvas.width);
     setStageImageMode();
   }
 

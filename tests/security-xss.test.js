@@ -367,7 +367,7 @@ test("HTML pages using include.js have no inline executable scripts or handlers"
   ];
   for (const file of htmlFiles) {
     const html = read(file);
-    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       const attrs = match[1] || "";
       if (/\bsrc\s*=/i.test(attrs)) continue;
       if (/application\/ld\+json/i.test(attrs)) continue;
